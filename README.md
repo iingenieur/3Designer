@@ -40,6 +40,14 @@
 
 서버 포트를 바꿨다면(`PORT=<번호> npm start …`) MCP 서버에도 같은 `PORT`를 줘야 감시 중인 파일과 스크린샷을 찾을 수 있다. `.mcp.json`의 서버 항목에 `"env": {"PORT": "<번호>"}`를 추가한다.
 
+### 웹 채팅 (터미널 없이)
+
+뷰어 왼쪽 채팅창에 "바닥을 더 넓게 해줘"처럼 쓰면 서버가 Claude Code를 대신 실행하고(Claude Agent SDK), 모델이 바뀌는 대로 3D 뷰가 따라 바뀐다. API 키 없이 이 Mac에 로그인된 Claude 구독을 쓴다. 로그인이 안 되어 있으면 터미널에서 `claude`를 한 번 실행해 로그인한다.
+
+- 웹 채팅의 Claude는 3designer MCP 도구만 쓴다. 셸·파일 접근은 없다(STL 슬라이싱·프린터 전송은 터미널 Claude Code에서). 레포 `CLAUDE.md`만 읽고 사용자 전역 설정은 읽지 않는다.
+- 대화는 서버에 하나다. 다음 메시지는 앞 대화를 이어 가고, "새 대화"로 맥락을 버린다.
+- 헤더의 "🎬 촬영 모드"는 오른쪽 트리/인스펙터와 서버·커널 상태 표시를 숨기고 채팅 글자를 키운다(브라우저에 기억됨).
+
 ## 피처 (현재)
 
 box · cylinder · sphere · extrude(rect/circle/polygon, XY/XZ/YZ) · 선형/원형 pattern · hole · fillet · chamfer. 모든 치수는 `parameters` 변수를 참조하는 수식(`"D/2"`)을 쓸 수 있다.
@@ -50,7 +58,7 @@ box · cylinder · sphere · extrude(rect/circle/polygon, XY/XZ/YZ) · 선형/�
 - `src/kernel/` replicad(OpenCascade WASM) 피처 평가, Web Worker, 오류 변환
 - `src/state/` Zustand 스토어, WebSocket 연결
 - `src/ui/` React + Three.js 뷰포트, 피처 트리, 인스펙터
-- `server/` 파일 감시 + WebSocket 서버, MCP 서버(`mcp.ts` 진입점, `mcpServer.ts` 도구, `validate.ts` Node 검증, `relay.ts` 스크린샷 중계)
+- `server/` 파일 감시 + WebSocket 서버, 웹 채팅(`chat.ts`, Agent SDK), MCP 서버(`mcp.ts` 진입점, `mcpServer.ts` 도구, `validate.ts` Node 검증, `relay.ts` 스크린샷 중계)
 - `examples/` 예제 모델 (플랜지, 박스 뚜껑, 육각 비트 홀더, 폰 거치대, Raspberry Pi 플레이트·케이스·카메라 거치대) 와 내보낸 STL
 
 ## 개발

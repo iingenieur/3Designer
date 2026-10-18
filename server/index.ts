@@ -1,9 +1,11 @@
 import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { watch, type FSWatcher } from "chokidar";
 import { WebSocketServer, WebSocket } from "ws";
 import { ProjectFile } from "./projectFile";
 import { ScreenshotRelay, type Send } from "./relay";
 import { listModels, resolveModel, pickInitialModel } from "./modelDir";
+import { ChatSession } from "./chat";
 import type { ClientMessage, ServerMessage } from "./protocol";
 
 const PORT = Number(process.env.PORT ?? 5174);
@@ -23,6 +25,13 @@ const dir = dirname(initial);
 let file = new ProjectFile(initial);
 let fileWatcher: FSWatcher | null = null;
 const relay = new ScreenshotRelay();
+/** 채팅 이벤트를 받을 뷰어 연결들 (에이전트 연결은 받지 않는다) */
+const viewers = new Set<Send>();
+const chat = new ChatSession({
+  repoRoot: fileURLToPath(new URL("..", import.meta.url)),
+  port: PORT,
+  emit: (m) => viewers.forEach((send) => send(m)),
+});
 const wss = new WebSocketServer({
   port: PORT,
   // 다른 사이트의 페이지가 로컬 파일 서버에 붙지 못하게 한다. 브라우저가 보내는 Origin만 검사하고, 없으면(비브라우저 클라이언트) 통과.
@@ -102,6 +111,7 @@ wss.on("connection", (socket) => {
       case "hello":
         if (message.role === "viewer") {
           relay.addViewer(send);
+          viewers.add(send);
           console.log("뷰어 연결");
         } else if (message.role === "agent") {
           console.log("에이전트 연결");
@@ -125,6 +135,16 @@ wss.on("connection", (socket) => {
         sendFile();
         break;
       }
+      case "chat":
+        if (typeof message.text === "string" && message.text.trim()) {
+          console.log(`채팅: ${message.text.trim().slice(0, 60)}`);
+          void chat.send(message.text.trim(), file.path);
+        }
+        break;
+      case "chatReset":
+        chat.reset();
+        console.log("채팅 새 대화");
+        break;
       case "screenshotRequest":
         relay.request(send, message.id, message.text);
         break;
@@ -137,7 +157,10 @@ wss.on("connection", (socket) => {
       // 알 수 없는 kind는 무시
     }
   });
-  socket.on("close", () => relay.removeClient(send));
+  socket.on("close", () => {
+    relay.removeClient(send);
+    viewers.delete(send);
+  });
 });
 
 openFile(initial);

@@ -8,7 +8,15 @@ export type ServerMessage =
   | { kind: "screenshotRequest"; id: number; text?: string }
   /** 에이전트에게: 요청 결과 */
   | { kind: "screenshot"; id: number; dataUrl: string }
-  | { kind: "screenshotFailed"; id: number; message: string };
+  | { kind: "screenshotFailed"; id: number; message: string }
+  /** 뷰어에게: 채팅 답변 글자 조각. 같은 답변 안에서 이어 붙인다. */
+  | { kind: "chatDelta"; text: string }
+  /** 뷰어에게: 답변 중 Claude가 부른 도구. name은 `mcp__3designer__` 접두어를 뗀 이름. */
+  | { kind: "chatTool"; name: string; input: unknown }
+  /** 뷰어에게: 답변 끝 */
+  | { kind: "chatDone" }
+  /** 뷰어에게: 답변 실패. 이 답변도 끝난 것으로 본다. */
+  | { kind: "chatError"; message: string };
 
 /**
  * 클라이언트 → 서버
@@ -19,6 +27,8 @@ export type ServerMessage =
  * - open: 뷰어가 같은 폴더의 다른 모델로 감시 대상을 바꾼다. file은 `files` 목록에 있던 이름. 서버가 모두에게 새 `file`을 보낸다.
  * - screenshotRequest: 에이전트. id는 에이전트가 정한 값이고 응답에 그대로 돌아온다.
  * - screenshot / screenshotFailed: 뷰어가 screenshotRequest에 답한다. id는 서버가 준 값.
+ * - chat: 뷰어 채팅 입력. 서버가 Claude Code(Agent SDK)로 처리하고 chatDelta/chatTool/chatDone/chatError로 답한다.
+ * - chatReset: 진행 중인 답변을 멈추고 대화 맥락을 버린다.
  */
 export type ClientMessage =
   | { kind: "hello"; role: "viewer" | "agent" }
@@ -27,4 +37,6 @@ export type ClientMessage =
   | { kind: "open"; file: string }
   | { kind: "screenshotRequest"; id: number; text?: string }
   | { kind: "screenshot"; id: number; dataUrl: string }
-  | { kind: "screenshotFailed"; id: number; message: string };
+  | { kind: "screenshotFailed"; id: number; message: string }
+  | { kind: "chat"; text: string }
+  | { kind: "chatReset" };

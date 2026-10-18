@@ -6,10 +6,29 @@ import { KernelClient } from "../kernel/client";
 import type { MeshData } from "../kernel/protocol";
 import { Connection, type ConnectionStatus } from "./connection";
 import { prepareMatcher, isCurrentState, captureScreenshot, waitFor } from "./screenshot";
+import { toolLabel } from "../ui/toolLabels";
 
 export interface SchemaError {
   path: string;
   message: string;
+}
+
+/** 채팅 한 턴. assistant 턴의 tools는 화면에 보일 도구 호출 라벨. */
+export interface ChatTurn {
+  role: "user" | "assistant";
+  text: string;
+  tools: string[];
+  error?: string;
+}
+
+const FILMING_KEY = "3designer.filming";
+
+function loadFilming(): boolean {
+  try {
+    return localStorage.getItem(FILMING_KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
 interface State {
@@ -44,6 +63,15 @@ interface State {
   toggleSuppressed: (id: string) => void;
   /** STL 바이너리를 돌려준다. 실패하면 exportError를 채우고 null. */
   exportSTL: () => Promise<ArrayBuffer | null>;
+  /** 웹 채팅 대화 */
+  chat: ChatTurn[];
+  /** 답변을 기다리는 중 */
+  chatBusy: boolean;
+  /** 촬영 모드: 개발용 패널과 상태 표시를 숨긴다 */
+  filming: boolean;
+  sendChat: (text: string) => void;
+  resetChat: () => void;
+  setFilming: (on: boolean) => void;
 }
 
 let evaluationSeq = 0;
@@ -81,15 +109,43 @@ export const useStore = create<State>((set, get) => {
         case "screenshotRequest":
           void handleScreenshot(m.id, m.text);
           break;
+        case "chatDelta":
+          updateLastAnswer((t) => ({ ...t, text: t.text + m.text }));
+          break;
+        case "chatTool": {
+          const label = toolLabel(m.name, m.input);
+          if (label) updateLastAnswer((t) => ({ ...t, tools: [...t.tools, label] }));
+          break;
+        }
+        case "chatDone":
+          set({ chatBusy: false });
+          break;
+        case "chatError":
+          updateLastAnswer((t) => ({ ...t, error: m.message }));
+          set({ chatBusy: false });
+          break;
         // screenshot / screenshotFailed는 에이전트에게만 가므로 뷰어는 받지 않는다
       }
     },
     (status) => {
       // 역할을 알려야 서버가 스크린샷 요청을 보낸다. socket.onopen 안에서 불리므로 바로 보낼 수 있다.
       if (status === "open") connection.send({ kind: "hello", role: "viewer" });
+      // 끊기면 진행 중인 답변은 받을 수 없다
+      if (status === "closed" && get().chatBusy) {
+        updateLastAnswer((t) => ({ ...t, error: "서버 연결이 끊겼습니다" }));
+        set({ chatBusy: false });
+      }
       set({ connection: status });
     },
   );
+
+  /** 마지막 assistant 턴을 바꾼다. 없으면(새 대화 뒤 늦게 온 메시지) 무시한다. */
+  function updateLastAnswer(fn: (t: ChatTurn) => ChatTurn) {
+    const chat = get().chat;
+    const last = chat.at(-1);
+    if (last?.role !== "assistant") return;
+    set({ chat: [...chat.slice(0, -1), fn(last)] });
+  }
 
   const SAVE_DEBOUNCE_MS = 300;
   let saveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -236,6 +292,33 @@ export const useStore = create<State>((set, get) => {
     filePath: null,
     files: [],
     selectedFeatureId: null,
+    chat: [],
+    chatBusy: false,
+    filming: loadFilming(),
+
+    sendChat(text) {
+      const trimmed = text.trim();
+      if (!trimmed || get().chatBusy || get().connection !== "open") return;
+      set({
+        chat: [...get().chat, { role: "user", text: trimmed, tools: [] }, { role: "assistant", text: "", tools: [] }],
+        chatBusy: true,
+      });
+      connection.send({ kind: "chat", text: trimmed });
+    },
+
+    resetChat() {
+      set({ chat: [], chatBusy: false });
+      connection.send({ kind: "chatReset" });
+    },
+
+    setFilming(on) {
+      set({ filming: on });
+      try {
+        localStorage.setItem(FILMING_KEY, on ? "1" : "0");
+      } catch {
+        // 저장소를 못 쓰면 이번 탭에서만 유지
+      }
+    },
 
     openFile(name) {
       if (name === get().filePath?.split(/[\\/]/).pop()) return;
