@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "plateW": 80, "plateT": 4, "m": 1.5, "z2": 20, "d1": 15, "T": 6, "wheelY": 10, "axisZ": 16,
+   "postD": 5.8, "pillarD": 10, "holeD": 6.4, "upT": 4, "upW": 12, "upTop": 6, "leftIn": -16.5, "rightIn": 12.5 },
+ "features": [
+  { "id": "plate", "type": "extrude", "name": "받침판", "profile": { "kind": "rect", "width": "plateW", "height": "plateW", "cornerRadius": 6 }, "height": "plateT" },
+  { "id": "pillar", "type": "cylinder", "name": "휠 받침 기둥", "radius": "pillarD/2", "height": "axisZ - T/2", "transform": { "position": [0, "wheelY", 0] } },
+  { "id": "post", "type": "cylinder", "name": "휠 축", "radius": "postD/2", "height": "axisZ + T/2 + 1", "transform": { "position": [0, "wheelY", 0] } },
+  { "id": "upLeft", "type": "box", "name": "웜 받침 (손잡이 쪽)", "size": ["upT", "upW", "axisZ + upTop"],
+    "transform": { "position": ["leftIn - upT/2", "wheelY - (d1 + m*z2)/2", 0] } },
+  { "id": "upRight", "type": "box", "name": "웜 받침", "size": ["upT", "upW", "axisZ + upTop"],
+    "transform": { "position": ["rightIn + upT/2", "wheelY - (d1 + m*z2)/2", 0] } },
+  { "id": "axle", "type": "cylinder", "name": "웜 축 구멍", "op": "cut", "radius": "holeD/2", "height": "rightIn - leftIn + 2*upT + 2",
+    "transform": { "rotation": [0, 90, 0], "position": ["leftIn - upT - 1", "wheelY - (d1 + m*z2)/2", "axisZ"] } },
+  { "id": "tips", "type": "chamfer", "name": "축 끝 모따기", "distance": 0.5, "edges": "top" }
+ ]
+}

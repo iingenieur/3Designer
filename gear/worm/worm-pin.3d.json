@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "pinD": 5.8, "headD": 9, "headH": 2, "pinL": 38 },
+ "features": [
+  { "id": "head", "type": "cylinder", "name": "머리", "radius": "headD/2", "height": "headH" },
+  { "id": "rod", "type": "cylinder", "name": "웜 축", "radius": "pinD/2", "height": "headH + pinL" },
+  { "id": "tip", "type": "chamfer", "name": "끝 모따기", "distance": 0.5, "edges": "top" }
+ ]
+}

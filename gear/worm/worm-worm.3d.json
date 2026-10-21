@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "starts": 1, "d1": 15, "Lw": 24, "backlash": 0.15, "knobD": 18, "knobH": 4, "boreD": 6.4, "notchD": 3 },
+ "features": [
+  { "id": "knob", "type": "cylinder", "name": "손잡이", "radius": "knobD/2", "height": "knobH" },
+  { "id": "thread", "type": "extrude", "name": "웜 (1줄, 오른나사)",
+    "profile": { "kind": "worm", "module": "m", "starts": "starts", "diameter": "d1", "backlash": "backlash" },
+    "offset": "knobH", "height": "Lw", "twist": "360*Lw/(3.14159265*m*starts)" },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "knobH + Lw" },
+  { "id": "notch", "type": "cylinder", "name": "손잡이 표시 홈", "op": "cut", "radius": "notchD/2", "height": "knobH", "transform": { "position": ["knobD/2", 0, 0] } }
+ ]
+}

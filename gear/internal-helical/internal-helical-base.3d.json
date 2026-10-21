@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "plateW": 80, "plateT": 4, "m": 1.5, "zr": 36, "zp": 12, "H": 8, "postD": 5.8, "pillarD": 10, "collarD": 10, "collarH": 1, "gap": 0.5 },
+ "features": [
+  { "id": "plate", "type": "extrude", "name": "받침판", "profile": { "kind": "rect", "width": "plateW", "height": "plateW", "cornerRadius": 6 }, "height": "plateT" },
+  { "id": "pillar", "type": "cylinder", "name": "링 받침 기둥", "radius": "pillarD/2", "height": "plateT + collarH + H + gap" },
+  { "id": "ringPost", "type": "cylinder", "name": "링 축", "radius": "postD/2", "height": "plateT + collarH + H + gap + 4" },
+  { "id": "pinCollar", "type": "cylinder", "name": "피니언 와셔", "radius": "collarD/2", "height": "plateT + collarH", "transform": { "position": ["m*(zr - zp)/2", 0, 0] } },
+  { "id": "pinPost", "type": "cylinder", "name": "피니언 축", "radius": "postD/2", "height": "plateT + collarH + H + gap - 0.3", "transform": { "position": ["m*(zr - zp)/2", 0, 0] } },
+  { "id": "tips", "type": "chamfer", "name": "축 끝 모따기", "distance": 0.5, "edges": "top" }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "explode": 0
+ },
+ "features": [
+  {
+   "id": "base_plate",
+   "name": "[받침판] 받침판",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 80,
+    "height": 80,
+    "cornerRadius": 6
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 4,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "base_wall",
+   "name": "[받침판] 랙 안내 벽",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     -18.175,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    80,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "base_collar",
+   "name": "[받침판] 피니언 와셔",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5,
+   "height": 4.5
+  },
+  {
+   "id": "base_post",
+   "name": "[받침판] 피니언 축",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 12
+  },
+  {
+   "id": "rack_rack",
+   "name": "[랙] 랙 (16T)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rack",
+    "teeth": 16,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "base": 4
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 6,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     -10,
+     "4 + 15*explode"
+    ]
+   }
+  },
+  {
+   "id": "pinion_gear",
+   "name": "[피니언] 피니언 (12T)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 12,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 6,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     -90
+    ],
+    "position": [
+     0,
+     -1,
+     "4.5 + 30*explode"
+    ]
+   }
+  },
+  {
+   "id": "pinion_knob",
+   "name": "[피니언] 손잡이",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     -90
+    ],
+    "position": [
+     0,
+     -6.2,
+     "4.5 + 30*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2,
+   "height": 12
+  },
+  {
+   "id": "pinion_bore",
+   "name": "[피니언] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     -90
+    ],
+    "position": [
+     0,
+     -1,
+     "4.5 + 30*explode"
+    ]
+   }
+  }
+ ]
+}

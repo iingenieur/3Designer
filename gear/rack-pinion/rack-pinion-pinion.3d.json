@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "zp": 12, "T": 6, "backlash": 0.15, "boreD": 6.4, "knobD": 4, "knobH": 6, "knobR": 5.2 },
+ "features": [
+  { "id": "gear", "type": "extrude", "name": "피니언 (12T)", "profile": { "kind": "gear", "teeth": "zp", "module": "m", "backlash": "backlash" }, "height": "T" },
+  { "id": "knob", "type": "cylinder", "name": "손잡이", "radius": "knobD/2", "height": "T + knobH", "transform": { "position": ["knobR", 0, 0] } },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "T" }
+ ]
+}

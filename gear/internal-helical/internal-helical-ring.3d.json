@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "m": 1.5,
+  "zr": 36,
+  "H": 8,
+  "wallExtra": 1,
+  "rim": 5,
+  "roofT": 2,
+  "backlash": 0.15,
+  "hubR": 6,
+  "boreD": 6.4,
+  "winD": 14,
+  "winCount": 3,
+  "beta": 20,
+  "zp": 12
+ },
+ "features": [
+  {
+   "id": "roof",
+   "type": "cylinder",
+   "name": "지붕 (출력 시 바닥)",
+   "radius": "m*zr/2 + rim",
+   "height": "roofT"
+  },
+  {
+   "id": "windows",
+   "type": "cylinder",
+   "name": "들여다보는 창",
+   "op": "cut",
+   "radius": "winD/2",
+   "height": "roofT",
+   "pattern": {
+    "pattern": "circular",
+    "count": "winCount",
+    "diameter": "m*(zr - zp)",
+    "startAngle": 60
+   }
+  },
+  {
+   "id": "wall",
+   "type": "cylinder",
+   "name": "링 벽",
+   "radius": "m*zr/2 + rim",
+   "height": "H + wallExtra",
+   "transform": {
+    "position": [
+     0,
+     0,
+     "roofT"
+    ]
+   }
+  },
+  {
+   "id": "teeth",
+   "type": "extrude",
+   "name": "헬리컬 내접 이 (36T)",
+   "op": "cut",
+   "profile": {
+    "kind": "gear",
+    "teeth": "zr",
+    "module": "m",
+    "backlash": "backlash",
+    "internal": true
+   },
+   "offset": "roofT",
+   "height": "H + wallExtra",
+   "twist": "360*(H + wallExtra)*tan(beta)/(3.14159265*m*zr)"
+  },
+  {
+   "id": "hub",
+   "type": "cylinder",
+   "name": "허브",
+   "radius": "hubR",
+   "height": "roofT"
+  },
+  {
+   "id": "bore",
+   "type": "cylinder",
+   "name": "축 구멍",
+   "op": "cut",
+   "radius": "boreD/2",
+   "height": "roofT"
+  }
+ ]
+}

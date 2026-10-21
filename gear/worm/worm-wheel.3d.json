@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "z2": 20, "starts": 1, "d1": 15, "T": 6, "backlash": 0.15, "boreD": 6.4, "markD": 2.5, "markR": 9 },
+ "features": [
+  { "id": "gear", "type": "extrude", "name": "웜 휠 (20T, 오른나사 헬리컬)",
+    "profile": { "kind": "gear", "teeth": "z2", "module": "m", "backlash": "backlash" },
+    "height": "T", "twist": "360*T*starts/(3.14159265*d1*z2)" },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "T" },
+  { "id": "mark", "type": "cylinder", "name": "회전 표시 구멍", "op": "cut", "radius": "markD/2", "height": "T", "transform": { "position": ["markR", 0, 0] } }
+ ]
+}

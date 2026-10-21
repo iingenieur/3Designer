@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "explode": 0
+ },
+ "features": [
+  {
+   "id": "base_plate",
+   "name": "[받침판] 받침판",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 80,
+    "height": 80,
+    "cornerRadius": 6
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 4,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "base_driveCollar",
+   "name": "[받침판] 구동축 와셔",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -15,
+     0,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5,
+   "height": 5
+  },
+  {
+   "id": "base_drivePost",
+   "name": "[받침판] 구동축",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -15,
+     0,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 15
+  },
+  {
+   "id": "base_wheelCollar",
+   "name": "[받침판] 휠축 와셔",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     15,
+     0,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5,
+   "height": 5
+  },
+  {
+   "id": "base_wheelPost",
+   "name": "[받침판] 휠축",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     15,
+     0,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 15
+  },
+  {
+   "id": "driven_gear",
+   "name": "[피동 기어] 피동 기어 (20T)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 20,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     9
+    ],
+    "position": [
+     15,
+     0,
+     "5 + 15*explode"
+    ]
+   }
+  },
+  {
+   "id": "driven_bore",
+   "name": "[피동 기어] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 5,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     9
+    ],
+    "position": [
+     15,
+     0,
+     "5 + 15*explode"
+    ]
+   }
+  },
+  {
+   "id": "driven_mark",
+   "name": "[피동 기어] 회전 표시 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     9
+    ],
+    "position": [
+     23.8892,
+     1.4079,
+     "5 + 15*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 1.25,
+   "height": 5
+  },
+  {
+   "id": "driver_gear",
+   "name": "[구동 기어] 구동 기어 (이 4개만)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 20,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false,
+    "keepTeeth": 4
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -15,
+     0,
+     "5 + 30*explode"
+    ]
+   }
+  },
+  {
+   "id": "driver_knob",
+   "name": "[구동 기어] 손잡이",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -23,
+     0,
+     "5 + 30*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 3,
+   "height": 13
+  },
+  {
+   "id": "driver_bore",
+   "name": "[구동 기어] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 5,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -15,
+     0,
+     "5 + 30*explode"
+    ]
+   }
+  }
+ ]
+}

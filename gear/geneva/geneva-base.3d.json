@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "plateW": 80, "plateT": 4, "C": 30, "postD": 5.8, "collarD": 10, "collarH": 1, "postH": 11 },
+ "features": [
+  { "id": "plate", "type": "extrude", "name": "받침판", "profile": { "kind": "rect", "width": "plateW", "height": "plateW", "cornerRadius": 6 }, "height": "plateT" },
+  { "id": "driveCollar", "type": "cylinder", "name": "구동축 와셔", "radius": "collarD/2", "height": "plateT + collarH", "transform": { "position": ["-C/2", 0, 0] } },
+  { "id": "drivePost", "type": "cylinder", "name": "구동축", "radius": "postD/2", "height": "plateT + postH", "transform": { "position": ["-C/2", 0, 0] } },
+  { "id": "wheelCollar", "type": "cylinder", "name": "휠축 와셔", "radius": "collarD/2", "height": "plateT + collarH", "transform": { "position": ["C/2", 0, 0] } },
+  { "id": "wheelPost", "type": "cylinder", "name": "휠축", "radius": "postD/2", "height": "plateT + postH", "transform": { "position": ["C/2", 0, 0] } },
+  { "id": "postTip", "type": "chamfer", "name": "축 끝 모따기", "distance": 0.6, "edges": "top" }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "explode": 0
+ },
+ "features": [
+  {
+   "id": "base_plate",
+   "name": "[받침판] 받침판",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 80,
+    "height": 80,
+    "cornerRadius": 6
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 4,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "base_pillar",
+   "name": "[받침판] 휠 받침 기둥",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     10,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5,
+   "height": 13
+  },
+  {
+   "id": "base_post",
+   "name": "[받침판] 휠 축",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     10,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 20
+  },
+  {
+   "id": "base_upLeft",
+   "name": "[받침판] 웜 받침 (손잡이 쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -18.5,
+     -12.5,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    4,
+    12,
+    22
+   ]
+  },
+  {
+   "id": "base_upRight",
+   "name": "[받침판] 웜 받침",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     14.5,
+     -12.5,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    4,
+    12,
+    22
+   ]
+  },
+  {
+   "id": "base_axle",
+   "name": "[받침판] 웜 축 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -21.5,
+     -12.5,
+     16
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 39
+  },
+  {
+   "id": "worm_knob",
+   "name": "[웜] 손잡이",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 9,
+   "height": 4,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -16,
+     "-12.5 + -25*explode",
+     16
+    ]
+   }
+  },
+  {
+   "id": "worm_thread",
+   "name": "[웜] 웜 (1줄, 오른나사)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "worm",
+    "module": 1.5,
+    "starts": 1,
+    "diameter": 15,
+    "pressureAngle": 20,
+    "backlash": 0.15
+   },
+   "plane": "XY",
+   "offset": 4,
+   "height": 24,
+   "twist": 1833.4649465136733,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -16,
+     "-12.5 + -25*explode",
+     16
+    ]
+   }
+  },
+  {
+   "id": "worm_bore",
+   "name": "[웜] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 28,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -16,
+     "-12.5 + -25*explode",
+     16
+    ]
+   }
+  },
+  {
+   "id": "worm_notch",
+   "name": "[웜] 손잡이 표시 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -16,
+     "-12.5 + -25*explode",
+     7
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 1.5,
+   "height": 4
+  },
+  {
+   "id": "pin_head",
+   "name": "[축 핀] 머리",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 4.5,
+   "height": 2,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "-22.5 + -30*explode",
+     -12.5,
+     16
+    ]
+   }
+  },
+  {
+   "id": "pin_rod",
+   "name": "[축 핀] 웜 축",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 40,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "-22.5 + -30*explode",
+     -12.5,
+     16
+    ]
+   }
+  },
+  {
+   "id": "wheel_gear",
+   "name": "[웜 휠] 웜 휠 (20T, 오른나사 헬리컬)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 20,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 6,
+   "twist": 2.291831183142092,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     2
+    ],
+    "position": [
+     0,
+     10,
+     "13 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "wheel_bore",
+   "name": "[웜 휠] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     2
+    ],
+    "position": [
+     0,
+     10,
+     "13 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "wheel_mark",
+   "name": "[웜 휠] 회전 표시 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     2
+    ],
+    "position": [
+     8.9945,
+     10.3141,
+     "13 + 25*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 1.25,
+   "height": 6
+  }
+ ]
+}

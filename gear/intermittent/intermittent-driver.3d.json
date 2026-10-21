@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "z": 20, "keep": 4, "T": 5, "backlash": 0.15, "boreD": 6.4, "knobD": 6, "knobH": 8, "knobR": 8 },
+ "features": [
+  { "id": "gear", "type": "extrude", "name": "구동 기어 (이 4개만)", "profile": { "kind": "gear", "teeth": "z", "module": "m", "backlash": "backlash", "keepTeeth": "keep" }, "height": "T" },
+  { "id": "knob", "type": "cylinder", "name": "손잡이", "radius": "knobD/2", "height": "T + knobH", "transform": { "position": ["-knobR", 0, 0] } },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "T" }
+ ]
+}

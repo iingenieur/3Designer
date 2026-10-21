@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "zp": 12, "beta": 20, "H": 8, "backlash": 0.15, "boreD": 6.4, "markD": 2, "markR": 4.8 },
+ "features": [
+  { "id": "gear", "type": "extrude", "name": "헬리컬 피니언 (12T)",
+    "profile": { "kind": "gear", "teeth": "zp", "module": "m", "backlash": "backlash" },
+    "height": "H", "twist": "360*H*tan(beta)/(3.14159265*m*zp)" },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "H" },
+  { "id": "mark", "type": "cylinder", "name": "회전 표시 구멍", "op": "cut", "radius": "markD/2", "height": "H", "transform": { "position": ["markR", 0, 0] } }
+ ]
+}

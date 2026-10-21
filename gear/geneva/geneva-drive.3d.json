@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "C": 30, "pinD": 4, "lockR": 13, "lockT": 5, "armT": 3, "armW": 9, "hubR": 7, "boreD": 6.4, "reliefGap": 0.6, "knobD": 7, "knobH": 8 },
+ "features": [
+  { "id": "lock", "type": "cylinder", "name": "잠금 원판", "radius": "lockR", "height": "lockT" },
+  { "id": "relief", "type": "cylinder", "name": "휠 통과 홈", "op": "cut", "radius": "sqrt((C*cos(45))^2 + (pinD/2)^2) + reliefGap", "height": "lockT", "transform": { "position": ["C", 0, 0] } },
+  { "id": "hub", "type": "cylinder", "name": "허브", "radius": "hubR", "height": "lockT + armT" },
+  { "id": "arm", "type": "box", "name": "크랭크 팔", "size": ["C*sin(45)", "armW", "armT"], "transform": { "position": ["C*sin(45)/2", 0, "lockT"] } },
+  { "id": "armEnd", "type": "cylinder", "name": "팔 끝", "radius": "armW/2", "height": "armT", "transform": { "position": ["C*sin(45)", 0, "lockT"] } },
+  { "id": "pin", "type": "cylinder", "name": "구동 핀", "radius": "pinD/2", "height": "lockT + armT", "transform": { "position": ["C*sin(45)", 0, 0] } },
+  { "id": "knob", "type": "cylinder", "name": "손잡이", "radius": "knobD/2", "height": "knobH", "transform": { "position": ["C*sin(45)", 0, "lockT + armT"] } },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "lockT + armT" }
+ ]
+}

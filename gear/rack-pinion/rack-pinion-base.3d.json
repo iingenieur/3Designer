@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "plateW": 80, "plateT": 4, "m": 1.5, "zp": 12, "rackBase": 4, "pitchY": -10, "slide": 0.3, "wallT": 4, "wallH": 6, "postD": 5.8, "collarD": 10, "collarH": 0.5, "postH": 8 },
+ "features": [
+  { "id": "plate", "type": "extrude", "name": "받침판", "profile": { "kind": "rect", "width": "plateW", "height": "plateW", "cornerRadius": 6 }, "height": "plateT" },
+  { "id": "wall", "type": "box", "name": "랙 안내 벽", "size": ["plateW", "wallT", "plateT + wallH"],
+    "transform": { "position": [0, "pitchY - 1.25*m - rackBase - slide - wallT/2", 0] } },
+  { "id": "collar", "type": "cylinder", "name": "피니언 와셔", "radius": "collarD/2", "height": "plateT + collarH", "transform": { "position": [0, "pitchY + m*zp/2", 0] } },
+  { "id": "post", "type": "cylinder", "name": "피니언 축", "radius": "postD/2", "height": "plateT + postH", "transform": { "position": [0, "pitchY + m*zp/2", 0] } }
+ ]
+}

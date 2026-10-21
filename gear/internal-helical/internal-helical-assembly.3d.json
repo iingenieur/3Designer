@@ -1,0 +1,337 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "explode": 0
+ },
+ "features": [
+  {
+   "id": "ring_roof",
+   "name": "[링 기어] 지붕 (출력 시 바닥)",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 32,
+   "height": 2,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     6.5651
+    ],
+    "position": [
+     0,
+     0,
+     "15.5 + 30*explode"
+    ]
+   }
+  },
+  {
+   "id": "ring_windows",
+   "name": "[링 기어] 들여다보는 창",
+   "suppressed": false,
+   "op": "cut",
+   "pattern": {
+    "pattern": "circular",
+    "count": 3,
+    "diameter": 36,
+    "startAngle": 60
+   },
+   "type": "cylinder",
+   "radius": 7,
+   "height": 2,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     6.5651
+    ],
+    "position": [
+     0,
+     0,
+     "15.5 + 30*explode"
+    ]
+   }
+  },
+  {
+   "id": "ring_wall",
+   "name": "[링 기어] 링 벽",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     6.5651
+    ],
+    "position": [
+     0,
+     0,
+     "13.5 + 30*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 32,
+   "height": 9
+  },
+  {
+   "id": "ring_teeth",
+   "name": "[링 기어] 헬리컬 내접 이 (36T)",
+   "suppressed": false,
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 36,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": true
+   },
+   "plane": "XY",
+   "offset": 2,
+   "height": 9,
+   "twist": 6.95131943855679,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     6.5651
+    ],
+    "position": [
+     0,
+     0,
+     "15.5 + 30*explode"
+    ]
+   }
+  },
+  {
+   "id": "ring_hub",
+   "name": "[링 기어] 허브",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 6,
+   "height": 2,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     6.5651
+    ],
+    "position": [
+     0,
+     0,
+     "15.5 + 30*explode"
+    ]
+   }
+  },
+  {
+   "id": "ring_bore",
+   "name": "[링 기어] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 2,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     6.5651
+    ],
+    "position": [
+     0,
+     0,
+     "15.5 + 30*explode"
+    ]
+   }
+  },
+  {
+   "id": "base_plate",
+   "name": "[받침판] 받침판",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 80,
+    "height": 80,
+    "cornerRadius": 6
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 4,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "base_pillar",
+   "name": "[받침판] 링 받침 기둥",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5,
+   "height": 13.5,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "base_ringPost",
+   "name": "[받침판] 링 축",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 17.5,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "base_pinCollar",
+   "name": "[받침판] 피니언 와셔",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     18,
+     0,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5,
+   "height": 5
+  },
+  {
+   "id": "base_pinPost",
+   "name": "[받침판] 피니언 축",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     18,
+     0,
+     0
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 13.2
+  },
+  {
+   "id": "pinion_gear",
+   "name": "[피니언] 헬리컬 피니언 (12T)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 12,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 8,
+   "twist": 18.53685183615144,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     18,
+     0,
+     "5 + 15*explode"
+    ]
+   }
+  },
+  {
+   "id": "pinion_bore",
+   "name": "[피니언] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 8,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     18,
+     0,
+     "5 + 15*explode"
+    ]
+   }
+  },
+  {
+   "id": "pinion_mark",
+   "name": "[피니언] 회전 표시 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     22.8,
+     0,
+     "5 + 15*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 1,
+   "height": 8
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "teeth": 16, "base": 4, "T": 6, "backlash": 0.15 },
+ "features": [
+  { "id": "rack", "type": "extrude", "name": "랙 (16T)", "profile": { "kind": "rack", "teeth": "teeth", "module": "m", "backlash": "backlash", "base": "base" }, "height": "T" }
+ ]
+}

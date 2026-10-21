@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "C": 30, "pinD": 4, "slotW": 4.5, "pinGap": 0.6, "wheelT": 4.4, "lockR": 13, "lockGap": 0.4, "boreD": 6.4 },
+ "features": [
+  { "id": "body", "type": "cylinder", "name": "휠", "radius": "sqrt((C*cos(45))^2 + (pinD/2)^2)", "height": "wheelT" },
+  { "id": "arcs", "type": "cylinder", "name": "잠금 오목면 ×4", "op": "cut", "radius": "lockR + lockGap", "height": "wheelT",
+    "pattern": { "pattern": "circular", "count": 4, "diameter": "2*C", "startAngle": 0 } },
+  { "id": "slot1", "type": "box", "name": "홈 45°", "op": "cut",
+    "size": ["sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 - (C - C*sin(45) - pinD/2 - pinGap)", "slotW", "wheelT"],
+    "transform": { "rotation": [0, 0, 45], "position": ["(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*cos(45)", "(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*sin(45)", 0] } },
+  { "id": "slot2", "type": "box", "name": "홈 135°", "op": "cut",
+    "size": ["sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 - (C - C*sin(45) - pinD/2 - pinGap)", "slotW", "wheelT"],
+    "transform": { "rotation": [0, 0, 135], "position": ["(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*cos(135)", "(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*sin(135)", 0] } },
+  { "id": "slot3", "type": "box", "name": "홈 225°", "op": "cut",
+    "size": ["sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 - (C - C*sin(45) - pinD/2 - pinGap)", "slotW", "wheelT"],
+    "transform": { "rotation": [0, 0, 225], "position": ["(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*cos(225)", "(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*sin(225)", 0] } },
+  { "id": "slot4", "type": "box", "name": "홈 315°", "op": "cut",
+    "size": ["sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 - (C - C*sin(45) - pinD/2 - pinGap)", "slotW", "wheelT"],
+    "transform": { "rotation": [0, 0, 315], "position": ["(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*cos(315)", "(sqrt((C*cos(45))^2 + (pinD/2)^2) + 1 + C - C*sin(45) - pinD/2 - pinGap)/2*sin(315)", 0] } },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "wheelT" }
+ ]
+}
