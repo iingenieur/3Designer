@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Bambu Studio CLI로 STL을 X2D용으로 슬라이싱한다.
-# 사용법: slice-x2d.sh <입력.stl> <출력폴더> [--support] [--process "0.20mm Standard @BBL X2D"] [--filament "Bambu PLA Basic @BBL X2D 0.4 nozzle"]
+# 사용법: slice-x2d.sh <입력.stl> [<입력.stl> ...] <출력폴더> [--name <이름>] [--support] [--process "0.20mm Standard @BBL X2D"] [--filament "Bambu PLA Basic @BBL X2D 0.4 nozzle"]
+# STL을 여러 개 주면 부품마다 따로 자동 배치해 한 판에 올린다(같은 파일을 두 번 주면 두 개). 이름 기본값은 첫 STL 이름.
 # 결과: <출력폴더>/<이름>.gcode.3mf 와 <출력폴더>/<이름>.slice.log (CLI 전체 출력). 요약(JSON) 한 줄을 stdout에 출력한다.
 # 작업 파일(plate_1.gcode, result.json)은 임시 폴더에 두므로 모델이 달라도 서로 덮어쓰지 않는다.
 set -e
@@ -8,18 +9,22 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 B=/Applications/BambuStudio.app/Contents/MacOS/BambuStudio
 P=/Applications/BambuStudio.app/Contents/Resources/profiles/BBL
 [ -x "$B" ] || { echo "Bambu Studio가 없습니다: brew install --cask bambu-studio" >&2; exit 2; }
-IN=$1; OUT=$2; shift 2
-MACHINE="Bambu Lab X2D 0.4 nozzle"; PROCESS="0.20mm Standard @BBL X2D"; FILAMENT="Bambu PLA Basic @BBL X2D 0.4 nozzle"; EXTRA=()
+POS=()
+while [ $# -gt 0 ] && [[ $1 != --* ]]; do POS+=("$1"); shift; done
+[ ${#POS[@]} -ge 2 ] || { echo "사용법: slice-x2d.sh <입력.stl> [...] <출력폴더> [옵션]" >&2; exit 2; }
+OUT=${POS[-1]}; INS=("${POS[@]:0:${#POS[@]}-1}")
+MACHINE="Bambu Lab X2D 0.4 nozzle"; PROCESS="0.20mm Standard @BBL X2D"; FILAMENT="Bambu PLA Basic @BBL X2D 0.4 nozzle"; EXTRA=(); NAME=$(basename "${INS[1]}" .stl)
 while [ $# -gt 0 ]; do
   case $1 in
+    --name) NAME=$2; shift 2 ;;
     --support) EXTRA+=(--enable-support --support-type "tree(auto)"); shift ;;   # 언더스코어 형식(--enable_support 1)은 exit 254
     --process) PROCESS=$2; shift 2 ;;
     --filament) FILAMENT=$2; shift 2 ;;
     *) echo "모르는 옵션: $1" >&2; exit 2 ;;
   esac
 done
-NAME=$(basename "$IN" .stl)
-mkdir -p "$OUT"; IN=$(cd "$(dirname "$IN")" && pwd)/$(basename "$IN"); OUT=$(cd "$OUT" && pwd)
+mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+ABS=(); for f in "${INS[@]}"; do ABS+=("$(cd "$(dirname "$f")" && pwd)/$(basename "$f")"); done
 WORK=$(mktemp -d); cd "$WORK"
 # CLI는 프로필의 inherits를 풀지 않아 밀도(무게)·속도가 기본값이 된다 → 체인을 평탄화한 JSON을 넘긴다
 FL=$(mktemp -d)
@@ -27,7 +32,7 @@ python3 "$HERE/flatten-profile.py" machine "$MACHINE" "$FL/machine.json" >/dev/n
 python3 "$HERE/flatten-profile.py" process "$PROCESS" "$FL/process.json" >/dev/null
 python3 "$HERE/flatten-profile.py" filament "$FILAMENT" "$FL/filament.json" >/dev/null
 "$B" --load-settings "$FL/machine.json;$FL/process.json" --load-filaments "$FL/filament.json" \
-  "${EXTRA[@]}" --debug 2 --arrange 1 --slice 0 --export-3mf "$NAME.gcode.3mf" --outputdir "$WORK" "$IN" >"$OUT/$NAME.slice.log" 2>&1 \
+  "${EXTRA[@]}" --debug 2 --arrange 1 --slice 0 --export-3mf "$NAME.gcode.3mf" --outputdir "$WORK" "${ABS[@]}" >"$OUT/$NAME.slice.log" 2>&1 \
   || { echo "슬라이싱 실패 (exit $?). 로그: $OUT/$NAME.slice.log" >&2; exit 1; }
 cp "$WORK/$NAME.gcode.3mf" "$OUT/"
 G=plate_1.gcode

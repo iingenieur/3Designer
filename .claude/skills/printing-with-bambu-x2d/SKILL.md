@@ -31,6 +31,7 @@ CLI는 **프린터 전송 기능이 없다.** 전송은 GUI를 화면 캡처 + �
 2. **STL**: `node --import tsx $SK/export-stl.mts examples/<모델>.3d.json examples/<모델>.stl`
    → JSON 한 줄. `nonManifoldEdges` 0, `min[2]` 0, `bytes == bytesExpected` 아니면 종료 코드 1.
 3. **CLI 슬라이싱**: `$SK/slice-x2d.sh examples/<프로젝트>/<모델>.stl examples/sliced-x2d [--support]`
+   여러 부품을 한 판에 올릴 때는 STL을 모두 나열하고 `--name <판 이름>`을 준다: `$SK/slice-x2d.sh a.stl b.stl b.stl examples/sliced-x2d --name my-plate`. 부품마다 따로 자동 배치되어 한 STL로 합치는 것보다 훨씬 촘촘하게 들어간다(같은 부품 두 개는 같은 파일을 두 번).
    → `{time, layers, filament_g, filament_density, warnings}`. `warnings`에 "floating regions"가 있으면 `--support`로 다시 돌리거나 형상을 고친다. 평판처럼 오버행이 없는 부품엔 서포트가 필요 없다(켜도 0 g). 실패하면 `<모델>.slice.log`를 읽는다. 결과 폴더는 gitignore.
 4. **GUI 전송** (사용자가 출력을 요청했을 때만):
    1. `pgrep -fl BambuStudio`로 이미 떠 있는 창을 확인한다. `open -a`는 매번 새 창을 만들므로, 같은 파일이 열려 있으면 그 창을 쓰고, 다른 파일 창은 `osascript -e 'quit app "BambuStudio"'`로 닫는다(저장 묻는 창이 뜨면 캡처 후 "Don't Save"를 clicker로).
