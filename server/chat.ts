@@ -24,6 +24,7 @@ function isLoginError(text: string): boolean {
 export class ChatSession {
   private sessionId: string | undefined;
   private abort: AbortController | null = null;
+  private request: string | null = null;
   /** 요청 세대. reset으로 버린 요청의 늦은 메시지를 무시한다. */
   private generation = 0;
   private readonly repoRoot: string;
@@ -42,6 +43,11 @@ export class ChatSession {
     return this.abort !== null;
   }
 
+  /** 지금 답변 중인 요청 텍스트. 답변 중이 아니면 null. 이 사이의 파일 변경은 이 요청 때문이다. */
+  get currentRequest(): string | null {
+    return this.abort ? this.request : null;
+  }
+
   /** modelPath는 지금 감시 중인 모델 파일. 프롬프트에 덧붙인다. */
   async send(text: string, modelPath: string): Promise<void> {
     if (this.busy) {
@@ -51,6 +57,7 @@ export class ChatSession {
     const generation = ++this.generation;
     const abort = new AbortController();
     this.abort = abort;
+    this.request = text;
     const emit = (m: ServerMessage) => {
       if (generation === this.generation) this.emit(m);
     };

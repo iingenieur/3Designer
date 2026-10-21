@@ -34,5 +34,6 @@
 - 커널 예외는 `WebAssembly.Exception`일 수 있다. `src/kernel/errors.ts`의 `errorMessage`로 변환한다.
 - MCP 서버: 진입점 `server/mcp.ts`(stdio, `PORT` env로 감시 서버 포트), 도구는 `server/mcpServer.ts`, 검증은 `server/validate.ts`(Node에서 커널 직접 실행). `npm run mcp`로 단독 실행할 수 있다. stdout은 MCP 전송 전용이므로 로그는 stderr로만 쓴다(`console.log`도 stderr로 돌려 놓았다).
 - 웹 채팅: `server/chat.ts`의 `ChatSession`이 뷰어 `chat` 메시지를 Agent SDK `query()`로 처리한다(내장 도구 끔, 3designer MCP만 허용, `settingSources: ["project"]`). 뷰어 쪽은 `src/ui/ChatPanel.tsx`(표시 전용 props), 도구 라벨은 `src/ui/toolLabels.ts`.
+- 모델 루트와 목록: `server/modelDir.ts`(하위 폴더 3단계, `/` 구분 상대 경로). 버전 이력: `server/history.ts`(`<루트>/.3designer/history/*.jsonl`). 뷰어 쇼케이스(회전·시점·비교 고스트·적층 클리핑·강조 펄스)는 `src/ui/Viewport.tsx`, 툴바는 `src/ui/ShowcaseBar.tsx`, 탐색기·이력은 `src/ui/ExplorerSection.tsx`.
 - 파일 쓰기는 `server/atomicWrite.ts`의 `writeFileAtomic`(임시 파일 + rename)로 한다. 뷰어 저장과 MCP 쓰기가 교차해도 반쯤 쓰인 파일이 보이지 않는다.
-- 설계 문서: `docs/plans/2026-10-13-3designer-design.md`, 구현 계획: `docs/plans/2026-10-13-3designer-m1-m4.md`(M1~M4), `docs/plans/2026-10-14-3designer-m5-mcp.md`(M5 MCP), `docs/plans/2026-10-18-3designer-web-chat.md`(웹 채팅).
+- 설계 문서: `docs/plans/2026-10-13-3designer-design.md`, 구현 계획: `docs/plans/2026-10-13-3designer-m1-m4.md`(M1~M4), `docs/plans/2026-10-14-3designer-m5-mcp.md`(M5 MCP), `docs/plans/2026-10-18-3designer-web-chat.md`(웹 채팅), `docs/plans/2026-10-18-3designer-showcase-viewer.md`(쇼케이스 뷰어).

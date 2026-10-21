@@ -50,7 +50,7 @@ describe("edit", () => {
 });
 
 describe("compactPart", () => {
-  const text = readFileSync(fileURLToPath(new URL("../../examples/flange.3d.json", import.meta.url)), "utf8");
+  const text = readFileSync(fileURLToPath(new URL("../../examples/flange/flange.3d.json", import.meta.url)), "utf8");
   const original = JSON.parse(text) as { features: Record<string, unknown>[] };
 
   it("round-trips a file that already omits defaults (keys and values)", () => {

@@ -53,7 +53,7 @@ describe("stdio MCP 서버", () => {
   });
 
   it("path로 플랜지를 검증한다 (커널이 stdio를 더럽히지 않는다)", async () => {
-    const r = await client.callTool({ name: "validate", arguments: { path: "examples/flange.3d.json" } });
+    const r = await client.callTool({ name: "validate", arguments: { path: "examples/flange/flange.3d.json" } });
     expect(r.isError).toBeFalsy();
     const body = JSON.parse(textOf(r));
     expect(body.ok).toBe(true);
@@ -67,7 +67,7 @@ describe("stdio MCP 서버", () => {
   });
 
   it("뷰어 서버가 없으면 screenshot은 연결 오류", async () => {
-    const r = await client.callTool({ name: "screenshot", arguments: { path: "examples/flange.3d.json" } });
+    const r = await client.callTool({ name: "screenshot", arguments: { path: "examples/flange/flange.3d.json" } });
     expect(r.isError).toBe(true);
     expect(textOf(r)).toMatch(/연결되어 있지 않/);
   });

@@ -15,8 +15,8 @@ vi.mock("./validate", async (importOriginal) => {
   return { ...actual, validatePart: vi.fn(actual.validatePart) };
 });
 
-const FLANGE = fileURLToPath(new URL("../examples/flange.3d.json", import.meta.url));
-const BOX_LID = fileURLToPath(new URL("../examples/box-lid.3d.json", import.meta.url));
+const FLANGE = fileURLToPath(new URL("../examples/flange/flange.3d.json", import.meta.url));
+const BOX_LID = fileURLToPath(new URL("../examples/box-lid/box-lid.3d.json", import.meta.url));
 let dir: string;
 let file: string;
 let client: Client;

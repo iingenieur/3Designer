@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { PartSchema } from "../model/schema";
 import { prepareMatcher, isCurrentState, registerCapture, captureScreenshot, waitFor } from "./screenshot";
 
-const flangeText = readFileSync(fileURLToPath(new URL("../../examples/flange.3d.json", import.meta.url)), "utf8");
+const flangeText = readFileSync(fileURLToPath(new URL("../../examples/flange/flange.3d.json", import.meta.url)), "utf8");
 const flange = PartSchema.parse(JSON.parse(flangeText));
 
 describe("prepareMatcher", () => {

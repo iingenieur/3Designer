@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { measureVolume } from "replicad";
@@ -7,13 +7,15 @@ import { initKernelForNode } from "./node";
 import { evaluateFeatures } from "./evaluate";
 import { PartSchema } from "../model/schema";
 import { resolvePart } from "../model/resolve";
+import { listModels } from "../../server/modelDir";
 
 const dir = fileURLToPath(new URL("../../examples", import.meta.url));
 
 beforeAll(initKernelForNode);
 
 describe("examples", () => {
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".3d.json"))) {
+  // 하위 폴더의 조립 프로젝트(ark/, pi-case/ …)까지. 이름은 examples 기준 상대 경로
+  for (const file of listModels(dir)) {
     it(`${file} builds without errors and matches snapshot`, () => {
       const part = PartSchema.parse(JSON.parse(readFileSync(join(dir, file), "utf8")));
       const { resolved, errors: exprErrors } = resolvePart(part);

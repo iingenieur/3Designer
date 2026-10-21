@@ -1,6 +1,126 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`examples > bit-holder.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > ark/ark-aaron-rod.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 48,
+  "size": [
+    136.45,
+    17.57,
+    3.6,
+  ],
+  "volume": 1367.85,
+}
+`;
+
+exports[`examples > ark/ark-assembly.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 1104,
+  "size": [
+    210,
+    129.6,
+    141.49,
+  ],
+  "volume": 345022.11,
+}
+`;
+
+exports[`examples > ark/ark-body.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 50,
+  "size": [
+    160,
+    100,
+    88,
+  ],
+  "volume": 200790.53,
+}
+`;
+
+exports[`examples > ark/ark-cherub.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 25,
+  "size": [
+    27.93,
+    25.36,
+    51.79,
+  ],
+  "volume": 3467.71,
+}
+`;
+
+exports[`examples > ark/ark-lid.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 15,
+  "size": [
+    150,
+    90,
+    5.9,
+  ],
+  "volume": 78505.13,
+}
+`;
+
+exports[`examples > ark/ark-manna-jar.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 21,
+  "size": [
+    23.4,
+    20,
+    29,
+  ],
+  "volume": 2278.84,
+}
+`;
+
+exports[`examples > ark/ark-manna-lid.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 6,
+  "size": [
+    12,
+    12,
+    5,
+  ],
+  "volume": 345.39,
+}
+`;
+
+exports[`examples > ark/ark-pole.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 4,
+  "size": [
+    210,
+    8,
+    7.6,
+  ],
+  "volume": 10358.43,
+}
+`;
+
+exports[`examples > ark/ark-ring.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 22,
+  "size": [
+    12,
+    20.69,
+    12.5,
+  ],
+  "volume": 1213.77,
+}
+`;
+
+exports[`examples > ark/ark-tablet.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 406,
+  "size": [
+    45,
+    65,
+    6,
+  ],
+  "volume": 16714.87,
+}
+`;
+
+exports[`examples > bit-holder/bit-holder.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 156,
   "size": [
@@ -12,7 +132,19 @@ exports[`examples > bit-holder.3d.json builds without errors and matches snapsho
 }
 `;
 
-exports[`examples > box-lid.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > bookmark/bookmark.3d.json builds without errors and matches snapshot 1`] = `
+{
+  "faces": 21,
+  "size": [
+    40,
+    130,
+    1.2,
+  ],
+  "volume": 4294.53,
+}
+`;
+
+exports[`examples > box-lid/box-lid.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 36,
   "size": [
@@ -24,7 +156,7 @@ exports[`examples > box-lid.3d.json builds without errors and matches snapshot 1
 }
 `;
 
-exports[`examples > flange.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > flange/flange.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 12,
   "size": [
@@ -36,7 +168,7 @@ exports[`examples > flange.3d.json builds without errors and matches snapshot 1`
 }
 `;
 
-exports[`examples > phone-stand.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > phone-stand/phone-stand.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 41,
   "size": [
@@ -48,7 +180,7 @@ exports[`examples > phone-stand.3d.json builds without errors and matches snapsh
 }
 `;
 
-exports[`examples > pi-cam-bracket.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > pi-cam-bracket/pi-cam-bracket.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 59,
   "size": [
@@ -60,7 +192,7 @@ exports[`examples > pi-cam-bracket.3d.json builds without errors and matches sna
 }
 `;
 
-exports[`examples > pi-case-base.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > pi-case/pi-case-base.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 102,
   "size": [
@@ -72,7 +204,7 @@ exports[`examples > pi-case-base.3d.json builds without errors and matches snaps
 }
 `;
 
-exports[`examples > pi-case-lid.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > pi-case/pi-case-lid.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 100,
   "size": [
@@ -84,7 +216,7 @@ exports[`examples > pi-case-lid.3d.json builds without errors and matches snapsh
 }
 `;
 
-exports[`examples > pi-plate.3d.json builds without errors and matches snapshot 1`] = `
+exports[`examples > pi-plate/pi-plate.3d.json builds without errors and matches snapshot 1`] = `
 {
   "faces": 38,
   "size": [
@@ -93,17 +225,5 @@ exports[`examples > pi-plate.3d.json builds without errors and matches snapshot 
     9,
   ],
   "volume": 17660.87,
-}
-`;
-
-exports[`examples > picam-stand.3d.json builds without errors and matches snapshot 1`] = `
-{
-  "faces": 51,
-  "size": [
-    40,
-    36,
-    44.63,
-  ],
-  "volume": 8788.78,
 }
 `;

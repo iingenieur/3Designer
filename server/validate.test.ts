@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { validatePart, parsePart } from "./validate";
 
-const flange = readFileSync(fileURLToPath(new URL("../examples/flange.3d.json", import.meta.url)), "utf8");
+const flange = readFileSync(fileURLToPath(new URL("../examples/flange/flange.3d.json", import.meta.url)), "utf8");
 
 describe("parsePart", () => {
   it("JSON 문법 오류를 schema 오류로 돌려준다", () => {

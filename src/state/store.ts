@@ -7,6 +7,8 @@ import type { MeshData } from "../kernel/protocol";
 import { Connection, type ConnectionStatus } from "./connection";
 import { prepareMatcher, isCurrentState, captureScreenshot, waitFor } from "./screenshot";
 import { toolLabel } from "../ui/toolLabels";
+import type { ViewPreset } from "../ui/camera";
+import type { HistoryEntry } from "../../server/protocol";
 
 export interface SchemaError {
   path: string;
@@ -19,6 +21,20 @@ export interface ChatTurn {
   text: string;
   tools: string[];
   error?: string;
+}
+
+/** 이력의 한 버전과 비교 중인 상태. mesh가 null이면 아직 평가 중이거나 실패(error). */
+export interface CompareState {
+  id: number;
+  label: string;
+  mesh: MeshData | null;
+  error?: string;
+}
+
+/** 적층 미리보기. ratio는 바닥(0)~꼭대기(1) 클리핑 높이. */
+export interface LayerState {
+  playing: boolean;
+  ratio: number;
 }
 
 const FILMING_KEY = "3designer.filming";
@@ -72,9 +88,38 @@ interface State {
   sendChat: (text: string) => void;
   resetChat: () => void;
   setFilming: (on: boolean) => void;
+  /** 서버의 모델 루트(files 메시지의 dir). files는 이 기준 상대 경로다. */
+  rootDir: string | null;
+  /** 현재 모델의 이력, 최신순 */
+  history: HistoryEntry[];
+  compare: CompareState | null;
+  /** id 버전과 비교한다. "previous"면 바로 이전 버전. */
+  requestCompare: (id: number | "previous") => void;
+  clearCompare: () => void;
+  /** 현재 모델을 이력의 그 버전으로 되돌린다 */
+  restoreVersion: (id: number) => void;
+  /** 회전 보기 */
+  turntable: boolean;
+  setTurntable: (on: boolean) => void;
+  /** 카메라 프리셋 요청. seq가 바뀔 때마다 뷰포트가 그 시점으로 이동한다. */
+  viewRequest: { view: ViewPreset; seq: number } | null;
+  requestView: (view: ViewPreset) => void;
+  /** 같은 파일에서 형상이 바뀔 때마다 증가 (변경 강조 연출용) */
+  meshRevision: number;
+  layer: LayerState | null;
+  /** null이면 적층 미리보기를 끈다 */
+  setLayer: (layer: LayerState | null) => void;
+  /** 왼쪽 위 섹션 */
+  explorerOpen: boolean;
+  explorerTab: "files" | "history";
+  setExplorer: (patch: { open?: boolean; tab?: "files" | "history" }) => void;
 }
 
 let evaluationSeq = 0;
+let compareSeq = 0;
+let viewSeq = 0;
+/** 다음 평가 결과가 나오면 카메라를 모델에 맞춘다 (처음 로드·파일 전환) */
+let fitPending = true;
 /** 스크린샷 요청 뒤 파일의 모델이 화면에 반영되기를 기다리는 최대 시간 */
 const SCREENSHOT_WAIT_MS = 8000;
 /** 숨은 탭에서는 requestAnimationFrame이 돌지 않으므로 이 시간 뒤엔 그냥 캡처한다 */
@@ -96,15 +141,27 @@ export const useStore = create<State>((set, get) => {
     (m) => {
       switch (m.kind) {
         case "file":
+          if (m.path !== get().filePath) {
+            // 다른 파츠를 열었다: 비교·적층을 끄고 새 모델에 카메라를 맞춘다
+            fitPending = true;
+            compareSeq++;
+            set({ compare: null, layer: null });
+          }
           set({ filePath: m.path });
           get().loadJson(m.text);
+          break;
+        case "history":
+          set({ history: m.entries });
+          break;
+        case "historyVersion":
+          void evaluateCompare(m.id, m.text);
           break;
         case "fileError":
           set({ schemaErrors: [{ path: "", message: m.message }] });
           reportErrors();
           break;
         case "files":
-          set({ files: m.files });
+          set({ files: m.files, rootDir: m.dir });
           break;
         case "screenshotRequest":
           void handleScreenshot(m.id, m.text);
@@ -176,7 +233,14 @@ export const useStore = create<State>((set, get) => {
     try {
       const { mesh, errors: kernelErrors } = await kernel.evaluate(resolved);
       if (seq !== evaluationSeq) return; // 더 새로운 평가가 있으면 버린다
+      const hadMesh = get().mesh !== null;
       set({ mesh, meshPart: part, featureErrors: [...exprErrors, ...kernelErrors], kernelStatus: kernelFailed ? "error" : "ready" });
+      if (mesh && fitPending) {
+        fitPending = false;
+        get().requestView("iso");
+      } else if (mesh && hadMesh) {
+        set({ meshRevision: get().meshRevision + 1 });
+      }
       reportErrors();
     } catch (e) {
       if (seq !== evaluationSeq) return;
@@ -187,6 +251,32 @@ export const useStore = create<State>((set, get) => {
         kernelStatus: kernelFailed ? "error" : "ready",
       });
       reportErrors();
+    }
+  }
+
+  /** 비교용 버전 텍스트를 메인 평가와 따로 평가한다. 그 사이 비교 대상이 바뀌었으면 버린다. */
+  async function evaluateCompare(id: number, text: string) {
+    const current = get().compare;
+    if (!current || current.id !== id) return;
+    const seq = ++compareSeq;
+    const fail = (error: string) => {
+      if (seq === compareSeq) set({ compare: { ...current, mesh: null, error } });
+    };
+    let raw: unknown;
+    try {
+      raw = JSON.parse(text);
+    } catch {
+      return fail("이 버전은 파일 형식이 깨져 있습니다");
+    }
+    const parsed = PartSchema.safeParse(raw);
+    if (!parsed.success) return fail("이 버전은 모델 형식 오류가 있습니다");
+    try {
+      const { mesh } = await kernel.evaluate(resolvePart(parsed.data).resolved);
+      if (seq !== compareSeq) return;
+      if (!mesh) return fail("이 버전은 형상을 만들 수 없습니다");
+      set({ compare: { ...current, mesh } });
+    } catch (e) {
+      fail(e instanceof Error ? e.message : String(e));
     }
   }
 
@@ -295,6 +385,53 @@ export const useStore = create<State>((set, get) => {
     chat: [],
     chatBusy: false,
     filming: loadFilming(),
+    rootDir: null,
+    history: [],
+    compare: null,
+    turntable: false,
+    viewRequest: null,
+    meshRevision: 0,
+    layer: null,
+    explorerOpen: true,
+    explorerTab: "files",
+
+    requestCompare(which) {
+      const history = get().history;
+      const entry = which === "previous" ? history[1] : history.find((e) => e.id === which);
+      compareSeq++;
+      if (!entry) {
+        set({ compare: { id: -1, label: "", mesh: null, error: "비교할 이전 버전이 없습니다" } });
+        return;
+      }
+      const time = new Date(entry.time).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+      set({ compare: { id: entry.id, label: `#${entry.id} (${time})`, mesh: null } });
+      connection.send({ kind: "historyGet", id: entry.id });
+    },
+
+    clearCompare() {
+      compareSeq++;
+      set({ compare: null });
+    },
+
+    restoreVersion(id) {
+      connection.send({ kind: "historyRestore", id });
+    },
+
+    setTurntable(on) {
+      set({ turntable: on });
+    },
+
+    requestView(view) {
+      set({ viewRequest: { view, seq: ++viewSeq } });
+    },
+
+    setLayer(layer) {
+      set({ layer });
+    },
+
+    setExplorer({ open, tab }) {
+      set({ explorerOpen: open ?? get().explorerOpen, explorerTab: tab ?? get().explorerTab });
+    },
 
     sendChat(text) {
       const trimmed = text.trim();
@@ -321,7 +458,8 @@ export const useStore = create<State>((set, get) => {
     },
 
     openFile(name) {
-      if (name === get().filePath?.split(/[\\/]/).pop()) return;
+      const { rootDir, filePath } = get();
+      if (rootDir && filePath && filePath === `${rootDir}/${name}`) return;
       // 선택을 비운다 — 새 파일에는 같은 id가 없을 수 있다. 예약된 저장은 이전 파일 것이므로 취소한다.
       if (saveTimer) {
         clearTimeout(saveTimer);

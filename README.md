@@ -5,10 +5,10 @@
 ## 실행
 
     npm install
-    npm start -- examples/flange.3d.json
-    npm start -- examples/            # 폴더를 주면 첫 모델을 연다
+    npm start -- examples/flange/flange.3d.json
+    npm start -- examples/            # 폴더를 주면 그 아래(하위 폴더 포함) 첫 모델을 연다
 
-브라우저에서 http://localhost:5173 을 연다. 서버(파일 감시 + WebSocket)는 5174 포트를 쓴다. 헤더의 드롭다운에 같은 폴더의 `*.3d.json`이 모두 뜨고, 고르면 서버가 감시 대상을 바꾼다(MCP 도구의 기본 `path`도 함께 바뀐다).
+브라우저에서 http://localhost:5173 을 연다. 서버(파일 감시 + WebSocket)는 5174 포트를 쓴다. 폴더를 주면 그 폴더, 파일을 주면 그 파일의 폴더가 모델 루트가 된다. 왼쪽 위 "📁 파일" 탭에 루트 아래 `*.3d.json`이 하위 폴더(3단계)까지 트리로 뜨고, 고르면 서버가 감시 대상을 바꾼다(MCP 도구의 기본 `path`도 함께 바뀐다).
 
 포트가 겹치면 `PORT=<번호> VITE_WS_PORT=<번호> npm start -- <모델>` 로 서버와 뷰어가 쓸 WebSocket 포트를 함께 바꾼다.
 
@@ -46,6 +46,8 @@
 
 - 웹 채팅의 Claude는 3designer MCP 도구만 쓴다. 셸·파일 접근은 없다(STL 슬라이싱·프린터 전송은 터미널 Claude Code에서). 레포 `CLAUDE.md`만 읽고 사용자 전역 설정은 읽지 않는다.
 - 대화는 서버에 하나다. 다음 메시지는 앞 대화를 이어 가고, "새 대화"로 맥락을 버린다.
+- 3D 뷰 아래 쇼케이스 툴바: ⟳ 회전(턴테이블), 정면·위·옆·아이소 시점, ⇆ 비교(바로 이전 버전을 주황 고스트로 겹침), ▶ 적층(바닥부터 높이를 따라 쌓이는 연출, 슬라이더로 조절). 형상이 바뀌면 모델이 잠깐 노랗게 빛난다. 모두 보여주는 방식만 바꾸고 파일은 건드리지 않는다.
+- "🕘 이력" 탭: 모델이 바뀔 때마다 버전이 `<모델 루트>/.3designer/history/`에 남는다(파일당 200개, git 제외). 채팅으로 바뀐 버전은 그 채팅 문장이 이름이 된다. 항목마다 [비교]·[되돌리기]. 되돌린 것도 새 버전으로 남는다.
 - 헤더의 "🎬 촬영 모드"는 오른쪽 트리/인스펙터와 서버·커널 상태 표시를 숨기고 채팅 글자를 키운다(브라우저에 기억됨).
 
 ## 피처 (현재)
@@ -59,7 +61,7 @@ box · cylinder · sphere · extrude(rect/circle/polygon, XY/XZ/YZ) · 선형/�
 - `src/state/` Zustand 스토어, WebSocket 연결
 - `src/ui/` React + Three.js 뷰포트, 피처 트리, 인스펙터
 - `server/` 파일 감시 + WebSocket 서버, 웹 채팅(`chat.ts`, Agent SDK), MCP 서버(`mcp.ts` 진입점, `mcpServer.ts` 도구, `validate.ts` Node 검증, `relay.ts` 스크린샷 중계)
-- `examples/` 예제 모델 (플랜지, 박스 뚜껑, 육각 비트 홀더, 폰 거치대, Raspberry Pi 플레이트·케이스·카메라 거치대) 와 내보낸 STL
+- `examples/` 예제 모델. 모델마다 프로젝트 폴더 하나(`<프로젝트>/<파츠>.3d.json` + 내보낸 STL): flange, box-lid, bit-holder, phone-stand, bookmark, pi-plate, pi-cam-bracket, picam-stand, 여러 파츠를 조립하는 `ark/`(언약궤 미니어처, `assemble.mts`로 조립 미리보기)와 `pi-case/`(Raspberry Pi 케이스 본체·뚜껑)
 
 ## 개발
 

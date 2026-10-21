@@ -1,4 +1,4 @@
-import { dirname } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { watch, type FSWatcher } from "chokidar";
 import { WebSocketServer, WebSocket } from "ws";
@@ -6,7 +6,8 @@ import { ProjectFile } from "./projectFile";
 import { ScreenshotRelay, type Send } from "./relay";
 import { listModels, resolveModel, pickInitialModel } from "./modelDir";
 import { ChatSession } from "./chat";
-import type { ClientMessage, ServerMessage } from "./protocol";
+import { HistoryStore } from "./history";
+import type { ClientMessage, HistorySource, ServerMessage } from "./protocol";
 
 const PORT = Number(process.env.PORT ?? 5174);
 const arg = process.argv[2];
@@ -20,11 +21,12 @@ if (!initial) {
   process.exit(1);
 }
 
-/** 모델 폴더. 뷰어는 이 폴더 안의 모델만 골라 열 수 있다. */
-const dir = dirname(initial);
+/** 모델 루트. 뷰어는 이 폴더(와 하위 폴더) 안의 모델만 골라 열 수 있다. 폴더를 주면 그 폴더, 파일을 주면 그 파일의 폴더. */
+const dir = initial === resolve(arg) ? dirname(initial) : resolve(arg);
 let file = new ProjectFile(initial);
 let fileWatcher: FSWatcher | null = null;
 const relay = new ScreenshotRelay();
+const history = new HistoryStore(dir);
 /** 채팅 이벤트를 받을 뷰어 연결들 (에이전트 연결은 받지 않는다) */
 const viewers = new Set<Send>();
 const chat = new ChatSession({
@@ -64,6 +66,26 @@ function sendFile(to?: Send) {
   else broadcast(message);
 }
 
+/** 루트 기준 `/` 구분 상대 경로 (이력 파일 이름과 files 목록이 쓰는 형식) */
+function relOf(path: string): string {
+  return relative(dir, path).split(sep).join("/");
+}
+
+function sendHistory(to?: Send) {
+  const message: ServerMessage = { kind: "history", file: relOf(file.path), entries: history.list(relOf(file.path)) };
+  if (to) to(message);
+  else broadcast(message);
+}
+
+/** 현재 파일 내용을 새 이력으로 남긴다. 실패해도 편집은 막지 않는다. */
+function recordVersion(text: string, source: HistorySource, label: string) {
+  try {
+    if (history.record(relOf(file.path), text, source, label)) sendHistory();
+  } catch (e) {
+    console.error(`이력 저장 실패: ${String(e)}`);
+  }
+}
+
 function sendFiles(to?: Send) {
   const message: ServerMessage = { kind: "files", dir, files: listModels(dir) };
   if (to) to(message);
@@ -81,6 +103,9 @@ function onDiskChange() {
   if (file.isOwnContent(text)) return; // UI 편집이 되돌아온 것
   console.log("파일 변경 감지 → 브라우저에 전송");
   broadcast({ kind: "file", path: file.path, text });
+  const request = chat.currentRequest;
+  if (request !== null) recordVersion(text, "chat", request);
+  else recordVersion(text, "external", "외부 수정");
 }
 
 /** 감시 대상을 바꾼다. 이전 파일의 감시를 멈추고 새 파일을 감시하며, 모두에게 새 내용을 보낸다. */
@@ -90,6 +115,12 @@ function openFile(path: string) {
   fileWatcher = watch(path, { ignoreInitial: true, awaitWriteFinish: { stabilityThreshold: 100, pollInterval: 50 } })
     .on("change", onDiskChange)
     .on("add", onDiskChange);
+  try {
+    recordVersion(file.read(), "open", "열었을 때");
+  } catch {
+    // 읽을 수 없는 파일은 fileError로 알린다
+  }
+  sendHistory();
 }
 
 wss.on("connection", (socket) => {
@@ -99,6 +130,7 @@ wss.on("connection", (socket) => {
   };
   sendFile(send);
   sendFiles(send);
+  sendHistory(send);
   socket.on("message", (raw) => {
     let message: ClientMessage;
     try {
@@ -118,7 +150,10 @@ wss.on("connection", (socket) => {
         }
         break;
       case "save":
-        if (file.write(message.part)) console.log("저장됨 (UI 편집)");
+        if (file.write(message.part)) {
+          console.log("저장됨 (UI 편집)");
+          recordVersion(file.read(), "ui", "직접 수정");
+        }
         break;
       case "errors":
         file.writeErrors(message.errors);
@@ -145,6 +180,27 @@ wss.on("connection", (socket) => {
         chat.reset();
         console.log("채팅 새 대화");
         break;
+      case "historyGet": {
+        const text = history.get(relOf(file.path), Number(message.id));
+        if (text !== null) send({ kind: "historyVersion", id: Number(message.id), text });
+        break;
+      }
+      case "historyRestore": {
+        const id = Number(message.id);
+        const text = history.get(relOf(file.path), id);
+        if (text === null) break;
+        try {
+          // 저장된 텍스트는 그 시점의 파일 그대로이므로 파싱해 다시 쓴다 (서버 쓰기 형식으로 통일)
+          if (file.write(JSON.parse(text))) {
+            console.log(`이력 #${id}으로 되돌림`);
+            recordVersion(file.read(), "restore", `#${id}으로 되돌림`);
+            sendFile();
+          }
+        } catch (e) {
+          console.error(`되돌리기 실패: ${String(e)}`);
+        }
+        break;
+      }
       case "screenshotRequest":
         relay.request(send, message.id, message.text);
         break;
@@ -166,7 +222,7 @@ wss.on("connection", (socket) => {
 openFile(initial);
 
 // 폴더에 모델이 생기거나 사라지면 목록을 다시 보낸다. 내용 변경은 파일 감시가 맡는다.
-watch(dir, { ignoreInitial: true, depth: 0 })
+watch(dir, { ignoreInitial: true, depth: 3, ignored: (p) => /[\\/](\.[^\\/]+|node_modules)([\\/]|$)/.test(p.slice(dir.length)) })
   .on("add", (p) => p.endsWith(".3d.json") && sendFiles())
   .on("unlink", (p) => p.endsWith(".3d.json") && sendFiles());
 
