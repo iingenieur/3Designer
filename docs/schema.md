@@ -81,6 +81,7 @@
 | `plane` | `"XY"` \| `"XZ"` \| `"YZ"` | `"XY"` | 스케치 평면 |
 | `offset` | number | `0` | 평면을 법선 방향으로 띄우는 거리 |
 | `height` | number | 필수 | 돌출 길이 (법선 방향) |
+| `twist` | number | `0` | 돌출하면서 프로파일을 원점 기준으로 비트는 각도 (도). 양수는 +법선 쪽에서 볼 때 반시계(오른나사). 헬리컬 기어·웜용, 여러 바퀴(360° 초과)도 된다 |
 
 평면 법선 방향 (돌출·offset 방향):
 
@@ -95,6 +96,41 @@
 | `"rect"` | `width`, `height`, `cornerRadius?` | 직사각형. `cornerRadius`를 주면 네 모서리를 둥글린다 (XY 평면에서 width는 X, height는 Y) |
 | `"circle"` | `radius` | 원 |
 | `"polygon"` | `sides`, `radius` | 정다각형. `radius`는 **외접원 반지름** (꼭짓점까지 거리). 육각 볼트 머리 등 |
+| `"gear"` | `teeth`, `module`, `pressureAngle?`, `backlash?`, `internal?`, `keepTeeth?` | 인벌류트 평기어 단면 (아래) |
+| `"rack"` | `teeth`, `module`, `pressureAngle?`, `backlash?`, `base` | 랙(직선 기어) 단면 (아래) |
+| `"worm"` | `module`, `diameter`, `starts?`, `pressureAngle?`, `backlash?` | 웜 단면. `twist`와 같이 써서 나사를 만든다 (아래) |
+
+### 기어 단면 (`gear`, `rack`)
+
+| 필드 | 기본값 | 설명 |
+|---|---|---|
+| `teeth` | 필수 | 잇수. gear는 6 이상 정수, rack은 1 이상 정수 |
+| `module` | 필수 | 모듈 m (mm). 피치원 지름 = m·teeth. 맞물리는 기어는 모듈과 압력각이 같아야 한다 |
+| `pressureAngle` | `20` | 압력각 (도) |
+| `backlash` | `0` | 피치원(랙은 피치선)에서 이 두께를 줄이는 양 (mm). 출력용은 0.1~0.2 정도 |
+| `internal` | `false` | (gear만) true면 링 기어를 **cut으로 파낼** 모양을 그린다: 바깥 r+1.25m, 안쪽 r−m, 피치원에서 이 사이 폭 = πm/2 + backlash |
+| `keepTeeth` | 전부 | (gear만) 첫 이(+X 방향)부터 반시계로 이만큼만 남기고 나머지는 이뿌리 원으로 둔다. 간헐 기어용 |
+| `base` | 필수 | (rack만) 이뿌리 아래 몸통 두께 |
+
+- gear: 원점 중심, 첫 이의 중심선이 **+X**. 이끝원 r+m, 이뿌리원 r−1.25m (r = m·teeth/2). 기초원 아래 옆면은 반지름 방향 직선으로 근사하고 언더컷은 그리지 않는다 (잇수 17 미만이면 실제보다 이뿌리가 두껍다).
+- rack: 이가 **+Y** 방향, 피치선이 y=0, X 가운데 정렬. 길이 = teeth·π·m, 이끝 y=m, 바닥 y=−1.25m−base. 피니언(반지름 r)과 물리려면 피니언 중심을 y=r에 둔다.
+- 두 기어 중심 거리 = m·(z1+z2)/2. 내접(링 z_R, 피니언 z_p)은 m·(z_R−z_p)/2.
+- 헬리컬 기어: `twist` = 360·height·tan(β)/(π·m·teeth) (β = 나선각). 맞물리는 외접 기어 쌍은 서로 **반대 부호**, 링 기어와 그 안의 피니언은 **같은 부호**의 β를 쓴다.
+- 잇수가 너무 적거나 백래시가 너무 커서 이가 뾰족해지거나 겹치면 그 피처가 커널 오류로 실패한다.
+
+### 웜 단면 (`worm`)
+
+| 필드 | 기본값 | 설명 |
+|---|---|---|
+| `module` | 필수 | 축 방향 모듈 m. 웜 휠의 (정면) 모듈과 같아야 한다 |
+| `diameter` | 필수 | 웜 피치원 지름 d1. 보통 8m~12m. 이끝 d1+2m, 이뿌리 d1−2.5m |
+| `starts` | `1` | 줄 수. 리드 L = starts·π·m |
+| `pressureAngle` | `20` | 축 단면 압력각 (도) |
+| `backlash` | `0` | 피치선에서 축 방향 이 두께를 줄이는 양 (mm) |
+
+- 축 방향 단면이 랙과 같은 사다리꼴인 아르키메데스 웜을 z=0에서 자른 모양이다. 원점 중심, 첫 이 중심선이 +X.
+- 반드시 `twist` = 360·height/L 로 돌출한다 (양수 = 오른나사, 음수 = 왼나사). 다른 값이면 나사가 어긋난다.
+- 웜 휠: 같은 손(오른나사 웜이면 twist 양수)의 헬리컬 `gear`로 근사한다. 나선각 = 웜 리드각 γ, tan γ = starts·m/d1 이므로 휠 `twist` = 360·T·starts/(π·d1·z2) (T = 휠 두께, z2 = 잇수). 중심 거리 = (d1 + m·z2)/2, 감속비 = z2/starts.
 
 SolidWorks 용어로: 보스 돌출 = `extrude` + `op: "add"`, 컷 돌출 = `extrude` + `op: "cut"`.
 
@@ -149,8 +185,8 @@ SolidWorks 용어로: 보스 돌출 = `extrude` + `op: "add"`, 컷 돌출 = `ext
 
 ## 예제
 
-- `examples/flange.3d.json` — 원형 플랜지: 본체 + 보스 + 중심 구멍 + 볼트 원형 패턴 + 윗면 필렛
-- `examples/box-lid.3d.json` — 상자 뚜껑: 둥근 사각 돌출 + 립 보스/컷 + 바닥 필렛
+- `examples/flange/flange.3d.json` — 원형 플랜지: 본체 + 보스 + 중심 구멍 + 볼트 원형 패턴 + 윗면 필렛
+- `examples/box-lid/box-lid.3d.json` — 상자 뚜껑: 둥근 사각 돌출 + 립 보스/컷 + 바닥 필렛
 
 ```json
 {

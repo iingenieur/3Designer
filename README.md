@@ -52,7 +52,7 @@
 
 ## 피처 (현재)
 
-box · cylinder · sphere · extrude(rect/circle/polygon, XY/XZ/YZ) · 선형/원형 pattern · hole · fillet · chamfer. 모든 치수는 `parameters` 변수를 참조하는 수식(`"D/2"`)을 쓸 수 있다.
+box · cylinder · sphere · extrude(rect/circle/polygon/gear/rack/worm, XY/XZ/YZ, twist) · 선형/원형 pattern · hole · fillet · chamfer. 모든 치수는 `parameters` 변수를 참조하는 수식(`"D/2"`)을 쓸 수 있다.
 
 ## 구조
 

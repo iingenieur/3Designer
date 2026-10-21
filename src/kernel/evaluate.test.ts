@@ -4,6 +4,7 @@ import { initKernelForNode } from "./node";
 import { evaluateFeatures, evaluateFeature } from "./evaluate";
 import { PartSchema } from "../model/schema";
 import { resolvePart } from "../model/resolve";
+import { gearPoints } from "./gearProfile";
 
 function build(features: unknown[], parameters: Record<string, number> = {}) {
   const part = PartSchema.parse({ version: 1, units: "mm", parameters, features });
@@ -97,6 +98,58 @@ describe("evaluateFeatures: extrude", () => {
     ]);
     const hexArea = (3 * Math.sqrt(3) / 2) * 100;
     expect(measureVolume(shape!)).toBeCloseTo(hexArea * 4, 1);
+  });
+
+  it("extrudes a gear profile with the polyline's area", () => {
+    const profile = { kind: "gear", teeth: 20, module: 2 };
+    const { shape, errors } = build([{ id: "g", type: "extrude", profile, height: 5 }]);
+    expect(errors).toEqual([]);
+    const pts = gearPoints({ teeth: 20, module: 2, pressureAngle: 20, backlash: 0, internal: false });
+    const area = Math.abs(pts.reduce((s, [x, y], i) => { const [u, v] = pts[(i + 1) % pts.length]; return s + x * v - u * y; }, 0)) / 2;
+    expect(measureVolume(shape!)).toBeCloseTo(area * 5, 1);
+    const [[minX], [maxX]] = shape!.boundingBox.bounds;
+    // The tip arc is a polyline, so the extreme point sits a hair inside the tip circle
+    expect(maxX).toBeCloseTo(22, 2);
+    expect(minX).toBeGreaterThan(-22);
+  });
+
+  it("cuts a ring gear with an internal gear profile", () => {
+    const { shape, errors } = build([
+      { id: "ring", type: "cylinder", radius: 30, height: 5 },
+      { id: "teeth", type: "extrude", profile: { kind: "gear", teeth: 40, module: 1, internal: true }, height: 5, op: "cut" },
+    ]);
+    expect(errors).toEqual([]);
+    const v = measureVolume(shape!);
+    expect(v).toBeLessThan(Math.PI * (900 - 19 * 19) * 5);
+    expect(v).toBeGreaterThan(Math.PI * (900 - 21.25 * 21.25) * 5);
+  });
+
+  it("extrudes a rack profile", () => {
+    const { shape, errors } = build([
+      { id: "r", type: "extrude", profile: { kind: "rack", teeth: 4, module: 2, base: 3 }, height: 6 },
+    ]);
+    expect(errors).toEqual([]);
+    const [[minX, minY], [maxX, maxY]] = shape!.boundingBox.bounds;
+    expect(maxX - minX).toBeCloseTo(8 * Math.PI, 3);
+    expect(maxY).toBeCloseTo(2, 3);
+    expect(minY).toBeCloseTo(-5.5, 3);
+  });
+
+  it("twist keeps the volume and rotates the top face", () => {
+    const profile = { kind: "gear", teeth: 12, module: 2 };
+    const straight = build([{ id: "g", type: "extrude", profile, height: 10 }]).shape!;
+    const { shape, errors } = build([{ id: "g", type: "extrude", profile, height: 10, twist: 15 }]);
+    expect(errors).toEqual([]);
+    expect(measureVolume(shape!)).toBeCloseTo(measureVolume(straight), 0);
+    // Rotating a 12-tooth gear by 15° (half a pitch) leaves material where the straight one has a gap at the top
+    expect(measureVolume(shape!.clone().intersect(straight.clone()))).toBeLessThan(measureVolume(straight) - 1);
+  });
+
+  it("reports a kernel error for an impossible gear", () => {
+    const { errors } = build([{ id: "g", type: "extrude", profile: { kind: "gear", teeth: 4, module: 2 }, height: 5 }]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatchObject({ featureId: "g", stage: "kernel" });
+    expect(errors[0].message).toMatch(/잇수/);
   });
 
   it("extrude with op cut removes material", () => {

@@ -1,4 +1,5 @@
 import {
+  draw,
   drawCircle,
   drawPolysides,
   drawRectangle,
@@ -13,6 +14,7 @@ import {
 } from "replicad";
 import type { ResolvedPart, ResolvedFeature, FeatureError } from "../model/resolve";
 import { errorMessage, isFatalKernelError } from "./errors";
+import { gearPoints, rackPoints, wormPoints, type Point2 } from "./gearProfile";
 
 export interface EvaluateResult {
   /** 최종 바디. 바디를 만드는 피처가 하나도 없으면 null. */
@@ -48,7 +50,45 @@ function makeProfile(profile: ExtrudeProfile): Drawing {
       return drawCircle(profile.radius as number);
     case "polygon":
       return drawPolysides(profile.radius as number, profile.sides as number);
+    case "gear":
+      return drawPoints(
+        gearPoints({
+          teeth: profile.teeth as number,
+          module: profile.module as number,
+          pressureAngle: profile.pressureAngle as number,
+          backlash: profile.backlash as number,
+          internal: profile.internal,
+          keepTeeth: profile.keepTeeth as number | undefined,
+        }),
+      );
+    case "rack":
+      return drawPoints(
+        rackPoints({
+          teeth: profile.teeth as number,
+          module: profile.module as number,
+          pressureAngle: profile.pressureAngle as number,
+          backlash: profile.backlash as number,
+          base: profile.base as number,
+        }),
+      );
+    case "worm":
+      return drawPoints(
+        wormPoints({
+          module: profile.module as number,
+          starts: profile.starts as number,
+          diameter: profile.diameter as number,
+          pressureAngle: profile.pressureAngle as number,
+          backlash: profile.backlash as number,
+        }),
+      );
   }
+}
+
+/** 꼭짓점 목록을 닫힌 폴리라인 Drawing으로 만든다. */
+function drawPoints([first, ...rest]: Point2[]): Drawing {
+  let pen = draw(first);
+  for (const p of rest) pen = pen.lineTo(p);
+  return pen.close();
 }
 
 /** 바디를 만드는 피처 하나를 독립된 솔리드로 만든다. */
@@ -64,7 +104,8 @@ function makeBody(feature: ResolvedFeature): Shape3D | null {
       return makeSphere(feature.radius as number);
     case "extrude": {
       const sketch = makeProfile(feature.profile).sketchOnPlane(feature.plane, feature.offset as number) as Sketch;
-      return sketch.extrude(feature.height as number);
+      const twist = feature.twist as number;
+      return sketch.extrude(feature.height as number, twist ? { twistAngle: twist } : undefined);
     }
     default:
       return null;

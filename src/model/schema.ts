@@ -49,6 +49,31 @@ export const Profile = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("rect"), width: Num, height: Num, cornerRadius: Num.optional() }),
   z.object({ kind: z.literal("circle"), radius: Num }),
   z.object({ kind: z.literal("polygon"), sides: Num, radius: Num }),
+  z.object({
+    kind: z.literal("gear"),
+    teeth: Num,
+    module: Num,
+    pressureAngle: Num.default(20),
+    backlash: Num.default(0),
+    internal: z.boolean().default(false),
+    keepTeeth: Num.optional(),
+  }),
+  z.object({
+    kind: z.literal("rack"),
+    teeth: Num,
+    module: Num,
+    pressureAngle: Num.default(20),
+    backlash: Num.default(0),
+    base: Num,
+  }),
+  z.object({
+    kind: z.literal("worm"),
+    module: Num,
+    starts: Num.default(1),
+    diameter: Num,
+    pressureAngle: Num.default(20),
+    backlash: Num.default(0),
+  }),
 ]);
 
 export const FeatureSchema = z.discriminatedUnion("type", [
@@ -61,6 +86,8 @@ export const FeatureSchema = z.discriminatedUnion("type", [
     plane: PlaneName,
     offset: Num.default(0),
     height: Num,
+    /** 돌출하면서 비트는 각도 (도). 헬리컬 기어용 */
+    twist: Num.default(0),
   }),
   Base.extend({
     type: z.literal("hole"),
