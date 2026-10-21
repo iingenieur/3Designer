@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "discR": 18,
+    "discT": 7,
+    "pitchD": 30,
+    "pinN": 6,
+    "pinD": 2.3,
+    "pinH": 2.5,
+    "boltD": 5.4,
+    "armL": 44,
+    "armW": 14,
+    "forkW": 34,
+    "forkT": 12,
+    "forkH": 34,
+    "gripD": 22,
+    "hoseSlot": 15.5,
+    "footChamfer": 0.4
+  },
+  "features": [
+    { "id": "disc", "type": "cylinder", "name": "인덱스 원판", "radius": "discR", "height": "discT" },
+    { "id": "arm", "type": "box", "name": "팔", "size": ["armL", "armW", "discT"],
+      "transform": { "position": ["armL/2", 0, 0] } },
+    { "id": "fork", "type": "box", "name": "샤워기 거치 판", "size": ["forkW", "forkT", "forkH"],
+      "transform": { "position": ["armL", 0, 0] } },
+    { "id": "pins", "type": "cylinder", "name": "인덱스 핀 6개 (60° 간격)",
+      "radius": "pinD/2", "height": "pinH",
+      "pattern": { "pattern": "circular", "count": "pinN", "diameter": "pitchD" },
+      "transform": { "position": [0, 0, "discT"] } },
+    { "id": "bore", "type": "cylinder", "name": "M5 볼트 구멍", "op": "cut",
+      "radius": "boltD/2", "height": "discT + 2", "transform": { "position": [0, 0, -1] } },
+    { "id": "grip", "type": "extrude", "name": "샤워기 손잡이 구멍", "op": "cut",
+      "profile": { "kind": "circle", "radius": "gripD/2" }, "plane": "XZ", "height": "forkT + 2",
+      "transform": { "position": ["armL", "forkT/2 + 1", "forkH/2"] } },
+    { "id": "hose", "type": "box", "name": "호스 슬롯 (앞으로 열림)", "op": "cut",
+      "size": ["forkW/2 + 2", "forkT + 2", "hoseSlot"],
+      "transform": { "position": ["armL + forkW/4 + 1", 0, "forkH/2 - hoseSlot/2"] } },
+    { "id": "foot", "type": "chamfer", "name": "바닥 모따기", "distance": "footChamfer", "edges": "bottom" }
+  ]
+}

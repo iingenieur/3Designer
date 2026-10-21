@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "W": 40,
+    "plateT": 3,
+    "gap": 4.4,
+    "lipT": 3,
+    "lipH": 12,
+    "floorT": 3,
+    "chTop": 44,
+    "clr": 0.3,
+    "bridgeT": 3.5,
+    "frontT": 4,
+    "bossY": 18,
+    "armL": 38,
+    "armT": 7,
+    "hookT": 4,
+    "hookH": 14,
+    "prongGap": 16
+  },
+  "features": [
+    {
+      "id": "tongue",
+      "type": "box",
+      "name": "혀 (레일 홈에 위에서 끼움)",
+      "size": [
+        "gap - 2*clr",
+        "lipH - floorT + clr + bridgeT",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + gap/2",
+          "chTop - lipH + floorT + (lipH - floorT + clr + bridgeT)/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "box",
+      "name": "윗판 (레일 앞턱을 넘어감)",
+      "size": [
+        "gap + lipT + frontT + clr",
+        "bridgeT",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + clr + (gap + lipT + frontT)/2",
+          "chTop + clr + bridgeT/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "front",
+      "type": "box",
+      "name": "앞판",
+      "size": [
+        "frontT",
+        "chTop + clr + bridgeT - bossY",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + gap + lipT + clr + frontT/2",
+          "(chTop + clr + bridgeT + bossY)/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "arm",
+      "type": "box",
+      "name": "걸이 팔",
+      "size": [
+        "armL",
+        "armT",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + gap + lipT + clr + frontT + armL/2",
+          "bossY + armT/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "box",
+      "name": "끝 턱",
+      "size": [
+        "hookT",
+        "armT + hookH",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + gap + lipT + clr + frontT + armL - hookT/2",
+          "bossY + (armT + hookH)/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "prongs",
+      "type": "box",
+      "name": "두 갈래 받침 (곡면 테두리 2점 지지)",
+      "op": "cut",
+      "size": [
+        "hookT + 2",
+        "hookH + 1",
+        "prongGap"
+      ],
+      "transform": {
+        "position": [
+          "plateT + gap + lipT + clr + frontT + armL - hookT/2",
+          "bossY + armT + (hookH + 1)/2",
+          "W/2 - prongGap/2"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "W": 40,
+    "plateT": 3,
+    "plateH": 50,
+    "gap": 4.4,
+    "lipT": 3,
+    "lipH": 12,
+    "floorT": 3,
+    "chTop": 44,
+    "bossY": 18,
+    "bossH": 6,
+    "screwD": 4.2,
+    "screwY": 8,
+    "screwSpacing": 24
+  },
+  "features": [
+    {
+      "id": "plate",
+      "type": "box",
+      "name": "벽 판",
+      "size": [
+        "plateT",
+        "plateH",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT/2",
+          "plateH/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "floor",
+      "type": "box",
+      "name": "레일 바닥",
+      "size": [
+        "gap + lipT",
+        "floorT",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + (gap + lipT)/2",
+          "chTop - lipH + floorT/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "lip",
+      "type": "box",
+      "name": "레일 앞턱 (걸이 혀가 들어가는 홈)",
+      "size": [
+        "lipT",
+        "lipH",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + gap + lipT/2",
+          "chTop - lipH/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "boss",
+      "type": "box",
+      "name": "아래 받침턱 (회전 모멘트 지지)",
+      "size": [
+        "gap + lipT",
+        "bossH",
+        "W"
+      ],
+      "transform": {
+        "position": [
+          "plateT + (gap + lipT)/2",
+          "bossY + bossH/2",
+          0
+        ]
+      }
+    },
+    {
+      "id": "screws",
+      "type": "cylinder",
+      "name": "벽 나사 구멍 (선택)",
+      "op": "cut",
+      "radius": "screwD/2",
+      "height": "plateT + 2",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "screwSpacing",
+        "direction": "X"
+      },
+      "transform": {
+        "rotation": [
+          0,
+          90,
+          0
+        ],
+        "position": [
+          -1,
+          "screwY",
+          "W/2 + screwSpacing/2"
+        ]
+      }
+    }
+  ]
+}
