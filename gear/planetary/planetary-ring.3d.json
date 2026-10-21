@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "zr": 36, "zs": 12, "floorT": 3, "wallH": 10, "rim": 5, "backlash": 0.15,
+   "postD": 5.8, "postH": 15, "collarD": 10, "collarH": 0.5, "footW": 12 },
+ "features": [
+  { "id": "floor", "type": "cylinder", "name": "바닥 (받침판 겸)", "radius": "m*zr/2 + rim", "height": "floorT" },
+  { "id": "wall", "type": "cylinder", "name": "링 벽", "radius": "m*zr/2 + rim", "height": "floorT + wallH" },
+  { "id": "teeth", "type": "extrude", "name": "내접 이 (36T, 고정)", "op": "cut",
+    "profile": { "kind": "gear", "teeth": "zr", "module": "m", "backlash": "backlash", "internal": true },
+    "offset": "floorT", "height": "wallH", "transform": { "rotation": [0, 0, "180/zr"] } },
+  { "id": "collar", "type": "cylinder", "name": "태양 기어 와셔", "radius": "collarD/2", "height": "floorT + collarH" },
+  { "id": "post", "type": "cylinder", "name": "태양 기어 축", "radius": "postD/2", "height": "floorT + postH" },
+  { "id": "tip", "type": "chamfer", "name": "모서리 모따기", "distance": 0.5, "edges": "top" }
+ ]
+}

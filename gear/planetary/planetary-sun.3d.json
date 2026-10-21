@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "zs": 12, "T": 6, "backlash": 0.15, "boreD": 6.4, "hubD": 8, "hubH": 10, "markW": 1.2 },
+ "features": [
+  { "id": "gear", "type": "extrude", "name": "태양 기어 (12T, 입력)", "profile": { "kind": "gear", "teeth": "zs", "module": "m", "backlash": "backlash" }, "height": "T" },
+  { "id": "hub", "type": "cylinder", "name": "손잡이 축", "radius": "hubD/2", "height": "T + hubH" },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "T + hubH" },
+  { "id": "mark", "type": "box", "name": "회전 표시 홈", "op": "cut", "size": ["hubD", "markW", 1], "transform": { "position": ["hubD/2", 0, "T + hubH - 1"] } }
+ ]
+}

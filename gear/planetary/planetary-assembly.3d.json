@@ -1,0 +1,446 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "explode": 0
+ },
+ "features": [
+  {
+   "id": "ring_floor",
+   "name": "[링 하우징] 바닥 (받침판 겸)",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 32,
+   "height": 3,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "ring_wall",
+   "name": "[링 하우징] 링 벽",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 32,
+   "height": 13,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "ring_teeth",
+   "name": "[링 하우징] 내접 이 (36T, 고정)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     5
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   },
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 36,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": true
+   },
+   "plane": "XY",
+   "offset": 3,
+   "height": 10,
+   "twist": 0
+  },
+  {
+   "id": "ring_collar",
+   "name": "[링 하우징] 태양 기어 와셔",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "ring_post",
+   "name": "[링 하우징] 태양 기어 축",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 18,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sun_gear",
+   "name": "[태양 기어] 태양 기어 (12T, 입력)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 12,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 6,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     "3.5 + 45*explode"
+    ]
+   }
+  },
+  {
+   "id": "sun_hub",
+   "name": "[태양 기어] 손잡이 축",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 4,
+   "height": 16,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     "3.5 + 45*explode"
+    ]
+   }
+  },
+  {
+   "id": "sun_bore",
+   "name": "[태양 기어] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 16,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     "3.5 + 45*explode"
+    ]
+   }
+  },
+  {
+   "id": "sun_mark",
+   "name": "[태양 기어] 회전 표시 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     4,
+     0,
+     "18.5 + 45*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    8,
+    1.2,
+    1
+   ]
+  },
+  {
+   "id": "planet0_gear",
+   "name": "[유성 기어 1] 유성 기어 (12T, 3개 출력)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 12,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 6,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     15
+    ],
+    "position": [
+     18,
+     0,
+     "3 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "planet0_bore",
+   "name": "[유성 기어 1] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     15
+    ],
+    "position": [
+     18,
+     0,
+     "3 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "planet1_gear",
+   "name": "[유성 기어 2] 유성 기어 (12T, 3개 출력)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 12,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 6,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     15
+    ],
+    "position": [
+     -9,
+     15.5885,
+     "3 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "planet1_bore",
+   "name": "[유성 기어 2] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     15
+    ],
+    "position": [
+     -9,
+     15.5885,
+     "3 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "planet2_gear",
+   "name": "[유성 기어 3] 유성 기어 (12T, 3개 출력)",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "gear",
+    "teeth": 12,
+    "module": 1.5,
+    "pressureAngle": 20,
+    "backlash": 0.15,
+    "internal": false
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 6,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     15
+    ],
+    "position": [
+     -9,
+     -15.5885,
+     "3 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "planet2_bore",
+   "name": "[유성 기어 3] 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 3.2,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     15
+    ],
+    "position": [
+     -9,
+     -15.5885,
+     "3 + 25*explode"
+    ]
+   }
+  },
+  {
+   "id": "carrier_plate",
+   "name": "[캐리어] 캐리어 판 (출력)",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 24,
+   "height": 3,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     "12.5 + 35*explode"
+    ]
+   }
+  },
+  {
+   "id": "carrier_pins",
+   "name": "[캐리어] 유성 기어 축",
+   "suppressed": false,
+   "op": "add",
+   "pattern": {
+    "pattern": "circular",
+    "count": 3,
+    "diameter": 36,
+    "startAngle": 0
+   },
+   "type": "cylinder",
+   "radius": 2.9,
+   "height": 9.2,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     "12.5 + 35*explode"
+    ]
+   }
+  },
+  {
+   "id": "carrier_hole",
+   "name": "[캐리어] 태양 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 4.5,
+   "height": 3,
+   "transform": {
+    "rotation": [
+     180,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     0,
+     "12.5 + 35*explode"
+    ]
+   }
+  }
+ ]
+}

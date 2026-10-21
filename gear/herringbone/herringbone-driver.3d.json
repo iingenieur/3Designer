@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "z": 14, "pa": 25, "beta": 25, "T": 8, "backlash": 0.15, "boreD": 6.4, "knobD": 5, "knobH": 6, "knobR": 7 },
+ "features": [
+  { "id": "lower", "type": "extrude", "name": "헤링본 아래 절반 (14T)", "profile": { "kind": "gear", "teeth": "z", "module": "m", "backlash": "backlash", "pressureAngle": "pa" },
+    "height": "T/2", "twist": "360*(T/2)*tan(beta)/(3.14159265*m*z)" },
+  { "id": "upper", "type": "extrude", "name": "헤링본 위 절반 (반대 나선)", "profile": { "kind": "gear", "teeth": "z", "module": "m", "backlash": "backlash", "pressureAngle": "pa" },
+    "offset": "T/2", "height": "T/2", "twist": "-360*(T/2)*tan(beta)/(3.14159265*m*z)",
+    "transform": { "rotation": [0, 0, "360*(T/2)*tan(beta)/(3.14159265*m*z)"] } },
+  { "id": "knob", "type": "cylinder", "name": "손잡이", "radius": "knobD/2", "height": "T + knobH", "transform": { "position": ["knobR", 0, 0] } },
+  { "id": "bore", "type": "cylinder", "name": "축 구멍", "op": "cut", "radius": "boreD/2", "height": "T" }
+ ]
+}

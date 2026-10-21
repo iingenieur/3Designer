@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": { "m": 1.5, "zs": 12, "zp": 12, "plateR": 24, "plateT": 3, "pinD": 5.8, "pinL": 6.2, "holeD": 9 },
+ "features": [
+  { "id": "plate", "type": "cylinder", "name": "캐리어 판 (출력)", "radius": "plateR", "height": "plateT" },
+  { "id": "pins", "type": "cylinder", "name": "유성 기어 축", "radius": "pinD/2", "height": "plateT + pinL",
+    "pattern": { "pattern": "circular", "count": 3, "diameter": "m*(zs + zp)", "startAngle": 0 } },
+  { "id": "hole", "type": "cylinder", "name": "태양 축 구멍", "op": "cut", "radius": "holeD/2", "height": "plateT" },
+  { "id": "pinTips", "type": "chamfer", "name": "축 끝 모따기", "distance": 0.5, "edges": "top" }
+ ]
+}
