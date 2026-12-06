@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "hexAF": 10,
+  "W": 5,
+  "d": 12,
+  "len": 18.5
+ },
+ "features": [
+  {
+   "id": "hex",
+   "type": "extrude",
+   "name": "육각 끝",
+   "plane": "XY",
+   "height": "W",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": "hexAF/2/cos(30)"
+   }
+  },
+  {
+   "id": "round",
+   "type": "cylinder",
+   "name": "베어링 축",
+   "radius": "d/2",
+   "height": "len",
+   "transform": {
+    "position": [
+     0,
+     0,
+     "W"
+    ]
+   }
+  }
+ ]
+}

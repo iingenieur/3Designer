@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "count": 4,
+    "pitch": 9,
+    "flat": 0.2,
+    "lead": 0.6,
+    "gap": 0.5,
+    "x0": -8,
+    "headD": 6,
+    "headL": 1.6,
+    "pinD": 2.8,
+    "baseT": 4,
+    "holeDepth": 9
+  },
+  "features": [
+    {
+      "id": "head",
+      "type": "cylinder",
+      "name": "받침대 핀 머리",
+      "transform": {
+        "position": [
+          "x0",
+          "-(count-1)*pitch/2",
+          "pinD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "headD/2",
+      "height": "headL"
+    },
+    {
+      "id": "shank",
+      "type": "cylinder",
+      "name": "받침대 핀 몸통 (Ø3)",
+      "transform": {
+        "position": [
+          "x0 + headL",
+          "-(count-1)*pitch/2",
+          "pinD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "pinD/2",
+      "height": "baseT + holeDepth - gap - lead"
+    },
+    {
+      "id": "tip",
+      "type": "cylinder",
+      "name": "받침대 핀 끝 (삽입 안내)",
+      "transform": {
+        "position": [
+          "x0 + headL + baseT + holeDepth - gap - lead",
+          "-(count-1)*pitch/2",
+          "pinD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "pinD/2 - 0.25",
+      "height": "lead"
+    },
+    {
+      "id": "bedFlat",
+      "type": "box",
+      "name": "바닥 평면 깎기 (cut)",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -10
+        ]
+      },
+      "op": "cut",
+      "size": [
+        100,
+        120,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"version":1,"units":"mm","parameters":{"handle":27,"clr":0.5,"wall":2.4,"h":12},
+ "features":[
+  {"id":"outer","type":"box","name":"손잡이 컵 시험 바깥","size":["handle+2*clr+2*wall","handle+2*clr+2*wall","h"],"transform":{"position":[0,0,0]}},
+  {"id":"bore","type":"box","name":"손잡이 구멍 28 □ (27 + 0.5)","op":"cut","size":["handle+2*clr","handle+2*clr","h+2"],"transform":{"position":[0,0,-1]}}]}

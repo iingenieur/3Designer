@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "sleeveID": 29.6,
+  "wall": 1.5,
+  "H": 38
+ },
+ "features": [
+  {
+   "id": "plate",
+   "type": "box",
+   "name": "뱅크 판",
+   "size": [
+    108,
+    40,
+    3
+   ]
+  },
+  {
+   "id": "sleeve1",
+   "type": "cylinder",
+   "name": "실린더 1",
+   "radius": "sleeveID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "-34 + 3.5",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sleeve2",
+   "type": "cylinder",
+   "name": "실린더 2",
+   "radius": "sleeveID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "0 + 3.5",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sleeve3",
+   "type": "cylinder",
+   "name": "실린더 3",
+   "radius": "sleeveID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "34 + 3.5",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore1",
+   "type": "cylinder",
+   "name": "보어 1",
+   "radius": "sleeveID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "-34 + 3.5",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore2",
+   "type": "cylinder",
+   "name": "보어 2",
+   "radius": "sleeveID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "0 + 3.5",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore3",
+   "type": "cylinder",
+   "name": "보어 3",
+   "radius": "sleeveID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "34 + 3.5",
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

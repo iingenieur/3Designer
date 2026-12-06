@@ -8,7 +8,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { PartDesk, MAX_ROUNDS } from "./parts";
 import { createPartsMcpServer } from "./partsMcpServer";
-import type { RunQuery } from "./chat";
+import type { RunQuery } from "./parts";
 
 const BOX_LID = fileURLToPath(new URL("../examples/box-lid/box-lid.3d.json", import.meta.url));
 

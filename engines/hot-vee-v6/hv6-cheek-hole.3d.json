@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "r": 14,
+  "W": 5,
+  "PN": 14,
+  "pinD": 12,
+  "hexAF": 10,
+  "hexClear": 0.4,
+  "webW": 42,
+  "webH": 22
+ },
+ "features": [
+  {
+   "id": "web",
+   "type": "extrude",
+   "name": "크랭크 암",
+   "plane": "XY",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "webW",
+    "height": "webH",
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "pinhole",
+   "type": "cylinder",
+   "name": "크랭크 핀 구멍",
+   "radius": "pinD/2 + 0.1",
+   "height": "W",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "r",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "hex",
+   "type": "extrude",
+   "name": "육각 저널 구멍 (꼭짓점이 핀 쪽)",
+   "plane": "XY",
+   "height": "W",
+   "op": "cut",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": "(hexAF + hexClear)/2/cos(30)"
+   }
+  }
+ ]
+}

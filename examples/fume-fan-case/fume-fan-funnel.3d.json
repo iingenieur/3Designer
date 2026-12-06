@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "headW": 57,
+    "headR": 23.5,
+    "headT": 38,
+    "fitClr": 0.4,
+    "handleD": 27,
+    "handleL": 95,
+    "handleClr": 0.5,
+    "slotW": 29,
+    "filterW": 60,
+    "filterT": 10,
+    "filterClr": 0.3,
+    "wall": 2,
+    "rearT": 2,
+    "gridBar": 2,
+    "gridPitch": 10,
+    "gridT": 2,
+    "funA": 40,
+    "funH": 32,
+    "funT": 2,
+    "flangeT": 2,
+    "skirtT": 1.6,
+    "skirtH": 8,
+    "skirtClr": 0.25,
+    "tilt": 30,
+    "baseT": 5,
+    "baseFront": 100,
+    "baseBack": 45,
+    "baseWidth": 110,
+    "cupL": 35,
+    "cupWall": 2.4,
+    "floorZ": 11,
+    "holeD": 16,
+    "winW": 14
+  },
+  "features": [
+    {
+      "id": "plateYp",
+      "type": "box",
+      "name": "[깔때기] 벽 +Y",
+      "size": [
+        "((headW + 2*funH*tan(funA)) + 2*funT/cos(funA)) + 10",
+        "funT",
+        "(funH + 4)/cos(funA)"
+      ],
+      "transform": {
+        "position": [
+          0,
+          "((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA))",
+          -2
+        ],
+        "rotation": [
+          "funA",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "plateYn",
+      "type": "box",
+      "name": "[깔때기] 벽 -Y",
+      "size": [
+        "((headW + 2*funH*tan(funA)) + 2*funT/cos(funA)) + 10",
+        "funT",
+        "(funH + 4)/cos(funA)"
+      ],
+      "transform": {
+        "position": [
+          0,
+          "-((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA))",
+          -2
+        ],
+        "rotation": [
+          "-funA",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "plateXp",
+      "type": "box",
+      "name": "[깔때기] 벽 +X",
+      "size": [
+        "funT",
+        "((headW + 2*funH*tan(funA)) + 2*funT/cos(funA)) + 10",
+        "(funH + 4)/cos(funA)"
+      ],
+      "transform": {
+        "position": [
+          "((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA))",
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          "-funA",
+          0
+        ]
+      }
+    },
+    {
+      "id": "plateXn",
+      "type": "box",
+      "name": "[깔때기] 벽 -X",
+      "size": [
+        "funT",
+        "((headW + 2*funH*tan(funA)) + 2*funT/cos(funA)) + 10",
+        "(funH + 4)/cos(funA)"
+      ],
+      "transform": {
+        "position": [
+          "-((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA))",
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          "funA",
+          0
+        ]
+      }
+    },
+    {
+      "id": "clipZ",
+      "type": "box",
+      "name": "[깔때기] 높이 자르기",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        "funH"
+      ]
+    },
+    {
+      "id": "clipYp",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 +Y",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          0,
+          "((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA) + (funT/2 - 150)*cos(funA) + 150*sin(funA))",
+          "-2 + (funT/2 - 150)*sin(funA) - 150*cos(funA)"
+        ],
+        "rotation": [
+          "funA",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "clipYn",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 -Y",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          0,
+          "-((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA) + (funT/2 - 150)*cos(funA) + 150*sin(funA))",
+          "-2 + (funT/2 - 150)*sin(funA) - 150*cos(funA)"
+        ],
+        "rotation": [
+          "-funA",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "clipXp",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 +X",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          "((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA) + (funT/2 - 150)*cos(funA) + 150*sin(funA))",
+          0,
+          "-2 + (funT/2 - 150)*sin(funA) - 150*cos(funA)"
+        ],
+        "rotation": [
+          0,
+          "-funA",
+          0
+        ]
+      }
+    },
+    {
+      "id": "clipXn",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 -X",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          "-((headW/2 + funT/(2*cos(funA)) + funH*tan(funA)) + 2*tan(funA) + (funT/2 - 150)*cos(funA) + 150*sin(funA))",
+          0,
+          "-2 + (funT/2 - 150)*sin(funA) - 150*cos(funA)"
+        ],
+        "rotation": [
+          0,
+          "funA",
+          0
+        ]
+      }
+    },
+    {
+      "id": "guardX",
+      "type": "box",
+      "name": "[깔때기] 손가락 보호 격자 가로",
+      "size": [
+        "(headW + 2*funH*tan(funA)) + 2*funT",
+        "gridBar",
+        "gridT"
+      ],
+      "transform": {
+        "position": [
+          0,
+          "-5*gridPitch",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 11,
+        "spacing": "gridPitch",
+        "direction": "Y"
+      }
+    },
+    {
+      "id": "guardY",
+      "type": "box",
+      "name": "[깔때기] 손가락 보호 격자 세로",
+      "size": [
+        "gridBar",
+        "(headW + 2*funH*tan(funA)) + 2*funT",
+        "gridT"
+      ],
+      "transform": {
+        "position": [
+          "-5*gridPitch",
+          0,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 11,
+        "spacing": "gridPitch",
+        "direction": "X"
+      }
+    },
+    {
+      "id": "flange",
+      "type": "extrude",
+      "name": "[깔때기] 덕트 결합 플랜지",
+      "profile": {
+        "kind": "rect",
+        "width": "((filterW + 2*filterClr) + 2*wall) + 2*skirtClr + 2*skirtT",
+        "height": "((filterW + 2*filterClr) + 2*wall) + 2*skirtClr + 2*skirtT",
+        "cornerRadius": "(2 + wall) + skirtClr + skirtT"
+      },
+      "offset": "funH",
+      "height": "flangeT + skirtH"
+    },
+    {
+      "id": "skirtIn",
+      "type": "extrude",
+      "name": "[깔때기] 덕트 끼움 홈",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "((filterW + 2*filterClr) + 2*wall) + 2*skirtClr",
+        "height": "((filterW + 2*filterClr) + 2*wall) + 2*skirtClr",
+        "cornerRadius": "(2 + wall) + skirtClr"
+      },
+      "offset": "funH + flangeT",
+      "height": "skirtH + 1"
+    },
+    {
+      "id": "throat",
+      "type": "extrude",
+      "name": "[깔때기] 목 (필터 누름 테)",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "headW",
+        "height": "headW"
+      },
+      "offset": "funH - 1",
+      "height": "flangeT + 2"
+    },
+    {
+      "id": "tongue",
+      "type": "box",
+      "name": "[깔때기] 손잡이 홈 막음 혀",
+      "size": [
+        "slotW - 0.6",
+        "(((filterW + 2*filterClr) + 2*wall)/2 + skirtClr + 0.4) - ((filterW + 2*filterClr)/2 + 0.2)",
+        "(rearT + (headT + 2*fitClr) + (filterT + 0.5)) - (rearT + fitClr + headT/2) - slotW/2 - 1"
+      ],
+      "transform": {
+        "position": [
+          0,
+          "-((((filterW + 2*filterClr) + 2*wall)/2 + skirtClr + 0.4) + ((filterW + 2*filterClr)/2 + 0.2))/2",
+          "funH + flangeT"
+        ]
+      }
+    }
+  ]
+}

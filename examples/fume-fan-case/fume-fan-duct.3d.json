@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "headW": 57,
+    "headR": 23.5,
+    "headT": 38,
+    "fitClr": 0.4,
+    "handleD": 27,
+    "handleL": 95,
+    "handleClr": 0.5,
+    "slotW": 29,
+    "filterW": 60,
+    "filterT": 10,
+    "filterClr": 0.3,
+    "wall": 2,
+    "rearT": 2,
+    "gridBar": 2,
+    "gridPitch": 10,
+    "gridT": 2,
+    "funA": 40,
+    "funH": 32,
+    "funT": 2,
+    "flangeT": 2,
+    "skirtT": 1.6,
+    "skirtH": 8,
+    "skirtClr": 0.25,
+    "tilt": 30,
+    "baseT": 5,
+    "baseFront": 100,
+    "baseBack": 45,
+    "baseWidth": 110,
+    "cupL": 35,
+    "cupWall": 2.4,
+    "floorZ": 11,
+    "holeD": 16,
+    "winW": 14
+  },
+  "features": [
+    {
+      "id": "ductBody",
+      "type": "extrude",
+      "name": "[덕트] 외곽",
+      "profile": {
+        "kind": "rect",
+        "width": "((filterW + 2*filterClr) + 2*wall)",
+        "height": "((filterW + 2*filterClr) + 2*wall)",
+        "cornerRadius": "(2 + wall)"
+      },
+      "height": "(rearT + (headT + 2*fitClr) + (filterT + 0.5))"
+    },
+    {
+      "id": "fanPocket",
+      "type": "extrude",
+      "name": "[덕트] 선풍기 헤드 자리",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "(headW + 2*fitClr)",
+        "height": "(headW + 2*fitClr)",
+        "cornerRadius": "(headR + fitClr)"
+      },
+      "offset": "rearT",
+      "height": "(headT + 2*fitClr) + 0.01"
+    },
+    {
+      "id": "filterPocket",
+      "type": "extrude",
+      "name": "[덕트] 활성탄 필터 자리",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "(filterW + 2*filterClr)",
+        "height": "(filterW + 2*filterClr)",
+        "cornerRadius": 2
+      },
+      "offset": "rearT + (headT + 2*fitClr)",
+      "height": "(filterT + 0.5) + 0.01"
+    },
+    {
+      "id": "rearOpen",
+      "type": "extrude",
+      "name": "[덕트] 뒤 배기구",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "(headW + 2*fitClr) - 6",
+        "height": "(headW + 2*fitClr) - 6",
+        "cornerRadius": "(headR + fitClr) - 3"
+      },
+      "offset": -1,
+      "height": "rearT + 2"
+    },
+    {
+      "id": "rearBarX",
+      "type": "box",
+      "name": "[덕트] 배기 격자 가로",
+      "size": [
+        "(headW + 2*fitClr) - 4",
+        "gridBar",
+        "rearT"
+      ],
+      "transform": {
+        "position": [
+          0,
+          "-2*gridPitch",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 5,
+        "spacing": "gridPitch",
+        "direction": "Y"
+      }
+    },
+    {
+      "id": "rearBarY",
+      "type": "box",
+      "name": "[덕트] 배기 격자 세로",
+      "size": [
+        "gridBar",
+        "(headW + 2*fitClr) - 4",
+        "rearT"
+      ],
+      "transform": {
+        "position": [
+          "-2*gridPitch",
+          0,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 5,
+        "spacing": "gridPitch",
+        "direction": "X"
+      }
+    },
+    {
+      "id": "slotRound",
+      "type": "box",
+      "name": "[덕트] 손잡이 홈 (사각 끝)",
+      "op": "cut",
+      "size": [
+        "slotW",
+        "slotW",
+        "((filterW + 2*filterClr) + 2*wall)/2 + 0.1 - 20"
+      ],
+      "transform": {
+        "position": [
+          0,
+          -20,
+          "(rearT + fitClr + headT/2)"
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "slotStraight",
+      "type": "box",
+      "name": "[덕트] 손잡이 홈 (앞으로 열림)",
+      "op": "cut",
+      "size": [
+        "slotW",
+        "((filterW + 2*filterClr) + 2*wall)/2 + 0.1 - 20",
+        "(rearT + (headT + 2*fitClr) + (filterT + 0.5)) - (rearT + fitClr + headT/2) + 0.01"
+      ],
+      "transform": {
+        "position": [
+          0,
+          "-(20 + ((filterW + 2*filterClr) + 2*wall)/2 + 0.1)/2",
+          "(rearT + fitClr + headT/2)"
+        ]
+      }
+    }
+  ]
+}

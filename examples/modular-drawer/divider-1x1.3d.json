@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "L": 111.2,
+    "Hd": 55,
+    "T": 1.2
+  },
+  "features": [
+    {
+      "id": "plate",
+      "type": "box",
+      "name": "칸막이 판",
+      "size": [
+        "L",
+        "Hd",
+        "T"
+      ]
+    }
+  ]
+}

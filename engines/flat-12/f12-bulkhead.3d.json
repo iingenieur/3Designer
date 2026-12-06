@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "T": 6,
+  "AX": 24,
+  "hole": 10.5
+ },
+ "features": [
+  {
+   "id": "foot",
+   "type": "box",
+   "name": "발",
+   "size": [
+    70,
+    8,
+    "T"
+   ],
+   "transform": {
+    "position": [
+     0,
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "post",
+   "type": "box",
+   "name": "기둥",
+   "size": [
+    20,
+    "AX",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     0,
+     "AX/2",
+     0
+    ]
+   }
+  },
+  {
+   "id": "hub",
+   "type": "cylinder",
+   "name": "베어링 보스",
+   "radius": 10,
+   "height": "T",
+   "transform": {
+    "position": [
+     0,
+     "AX",
+     0
+    ]
+   }
+  },
+  {
+   "id": "strut",
+   "type": "box",
+   "name": "가로 지지대",
+   "size": [
+    56,
+    8,
+    "T"
+   ],
+   "transform": {
+    "position": [
+     0,
+     "AX - 4",
+     0
+    ]
+   }
+  },
+  {
+   "id": "armR",
+   "type": "box",
+   "name": "뱅크 받침 (오른쪽)",
+   "size": [
+    6,
+    "AX + 16",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     25,
+     "(AX + 16)/2",
+     0
+    ]
+   }
+  },
+  {
+   "id": "armL",
+   "type": "box",
+   "name": "뱅크 받침 (왼쪽)",
+   "size": [
+    6,
+    "AX + 16",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     -25,
+     "(AX + 16)/2",
+     0
+    ]
+   }
+  },
+  {
+   "id": "bearing",
+   "type": "cylinder",
+   "name": "크랭크 축 구멍",
+   "radius": "hole/2",
+   "height": "T",
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     "AX",
+     0
+    ]
+   }
+  }
+ ]
+}

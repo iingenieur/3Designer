@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "holeSpX": 58,
+    "holeSpY": 49,
+    "frameW": 65,
+    "frameD": 56,
+    "frameR": 4,
+    "ringW": 8,
+    "frameT": 3,
+    "riseH": 25,
+    "legD": 6,
+    "topPinD": 3,
+    "topPinDepth": 9,
+    "piPinD": 2.5,
+    "piPinDepth": 7,
+    "footChamfer": 0.3
+  },
+  "features": [
+    {
+      "id": "frame",
+      "type": "extrude",
+      "name": "상판 링 (출력 시 베드면)",
+      "profile": {
+        "kind": "rect",
+        "width": "frameW",
+        "height": "frameD",
+        "cornerRadius": "frameR"
+      },
+      "height": "frameT",
+      "twist": 0
+    },
+    {
+      "id": "window",
+      "type": "extrude",
+      "name": "케이블 통로 (cut)",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "frameW - 2*ringW",
+        "height": "frameD - 2*ringW",
+        "cornerRadius": 2
+      },
+      "offset": -1,
+      "height": "frameT + 2",
+      "twist": 0
+    },
+    {
+      "id": "legA",
+      "type": "cylinder",
+      "name": "기둥 앞줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "legD/2",
+      "height": "riseH"
+    },
+    {
+      "id": "legB",
+      "type": "cylinder",
+      "name": "기둥 뒷줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "legD/2",
+      "height": "riseH"
+    },
+    {
+      "id": "piHoles",
+      "type": "hole",
+      "name": "파이쪽 핀 구멍 (기둥 끝)",
+      "diameter": "piPinD",
+      "depth": "piPinDepth",
+      "positions": [
+        [
+          "-holeSpX/2",
+          "-holeSpY/2"
+        ],
+        [
+          "holeSpX/2",
+          "-holeSpY/2"
+        ],
+        [
+          "-holeSpX/2",
+          "holeSpY/2"
+        ],
+        [
+          "holeSpX/2",
+          "holeSpY/2"
+        ]
+      ]
+    },
+    {
+      "id": "topHoleA",
+      "type": "cylinder",
+      "name": "받침대쪽 핀 구멍 앞줄 (cut)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          -1
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "topPinD/2",
+      "height": "topPinDepth + 1"
+    },
+    {
+      "id": "topHoleB",
+      "type": "cylinder",
+      "name": "받침대쪽 핀 구멍 뒷줄 (cut)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          -1
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "topPinD/2",
+      "height": "topPinDepth + 1"
+    },
+    {
+      "id": "foot",
+      "type": "chamfer",
+      "name": "바닥 모따기",
+      "distance": "footChamfer",
+      "edges": "bottom"
+    }
+  ]
+}

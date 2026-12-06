@@ -1,0 +1,358 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "r": 14,
+  "L": 48,
+  "pinD": 12,
+  "jD": 12,
+  "J": 10,
+  "W": 5,
+  "PN": 14,
+  "pitch": 34,
+  "rodT": 6,
+  "bore": 29,
+  "sleeveID": 29.6,
+  "wall": 1.5,
+  "d0": 40,
+  "sleeveH": 38,
+  "pistonH": 20,
+  "pinFromCrown": 13,
+  "wpD": 4
+ },
+ "features": [
+  {
+   "id": "journals",
+   "type": "cylinder",
+   "name": "메인 저널 + 앞뒤 축",
+   "radius": "jD/2",
+   "height": 175.5,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -91.5,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "pin1",
+   "type": "cylinder",
+   "name": "크랭크 핀 1 (+Y)",
+   "radius": "pinD/2",
+   "height": "PN + 2",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "-51 - PN/2 - 1",
+     "1*r",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web1a",
+   "type": "extrude",
+   "name": "크랭크 암 1a (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "-51 - PN/2 - W",
+     "1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web1b",
+   "type": "extrude",
+   "name": "크랭크 암 1b (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "-51 + PN/2",
+     "1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "pin2",
+   "type": "cylinder",
+   "name": "크랭크 핀 2 (−Y)",
+   "radius": "pinD/2",
+   "height": "PN + 2",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "-17 - PN/2 - 1",
+     "-1*r",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web2a",
+   "type": "extrude",
+   "name": "크랭크 암 2a (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "-17 - PN/2 - W",
+     "-1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web2b",
+   "type": "extrude",
+   "name": "크랭크 암 2b (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "-17 + PN/2",
+     "-1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "pin3",
+   "type": "cylinder",
+   "name": "크랭크 핀 3 (−Y)",
+   "radius": "pinD/2",
+   "height": "PN + 2",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "17 - PN/2 - 1",
+     "-1*r",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web3a",
+   "type": "extrude",
+   "name": "크랭크 암 3a (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "17 - PN/2 - W",
+     "-1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web3b",
+   "type": "extrude",
+   "name": "크랭크 암 3b (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "17 + PN/2",
+     "-1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "pin4",
+   "type": "cylinder",
+   "name": "크랭크 핀 4 (+Y)",
+   "radius": "pinD/2",
+   "height": "PN + 2",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "51 - PN/2 - 1",
+     "1*r",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web4a",
+   "type": "extrude",
+   "name": "크랭크 암 4a (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "51 - PN/2 - W",
+     "1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "web4b",
+   "type": "extrude",
+   "name": "크랭크 암 4b (평형추 포함)",
+   "plane": "YZ",
+   "height": "W",
+   "profile": {
+    "kind": "rect",
+    "width": "2*r + 14",
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "transform": {
+    "position": [
+     "51 + PN/2",
+     "1*1",
+     0
+    ]
+   }
+  },
+  {
+   "id": "half",
+   "type": "box",
+   "name": "아래 절반 자르기 (평평한 바닥)",
+   "size": [
+    300,
+    100,
+    30
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     0,
+     -30
+    ]
+   }
+  },
+  {
+   "id": "dowel1",
+   "type": "cylinder",
+   "name": "맞춤 핀 구멍 1 (1.75 필라멘트)",
+   "radius": 1.0,
+   "height": 4,
+   "op": "cut",
+   "transform": {
+    "position": [
+     "-51 - PN/2 - W/2",
+     "-1*12",
+     0
+    ]
+   }
+  },
+  {
+   "id": "dowel2",
+   "type": "cylinder",
+   "name": "맞춤 핀 구멍 2 (1.75 필라멘트)",
+   "radius": 1.0,
+   "height": 4,
+   "op": "cut",
+   "transform": {
+    "position": [
+     "-17 - PN/2 - W/2",
+     "1*12",
+     0
+    ]
+   }
+  },
+  {
+   "id": "dowel3",
+   "type": "cylinder",
+   "name": "맞춤 핀 구멍 3 (1.75 필라멘트)",
+   "radius": 1.0,
+   "height": 4,
+   "op": "cut",
+   "transform": {
+    "position": [
+     "17 - PN/2 - W/2",
+     "1*12",
+     0
+    ]
+   }
+  },
+  {
+   "id": "dowel4",
+   "type": "cylinder",
+   "name": "맞춤 핀 구멍 4 (1.75 필라멘트)",
+   "radius": 1.0,
+   "height": 4,
+   "op": "cut",
+   "transform": {
+    "position": [
+     "51 - PN/2 - W/2",
+     "-1*12",
+     0
+    ]
+   }
+  }
+ ]
+}

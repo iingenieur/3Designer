@@ -1,0 +1,3001 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "explode": 0
+ },
+ "features": [
+  {
+   "id": "bankR_plate",
+   "name": "[오른쪽 뱅크] 뱅크 판",
+   "suppressed": false,
+   "op": "add",
+   "type": "box",
+   "size": [
+    108,
+    40,
+    3
+   ],
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     0
+    ],
+    "position": [
+     0,
+     "34.641 + 60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "bankR_sleeve1",
+   "name": "[오른쪽 뱅크] 실린더 1",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     0
+    ],
+    "position": [
+     -30.5,
+     "34.641 + 60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 16.3,
+   "height": 38
+  },
+  {
+   "id": "bankR_sleeve2",
+   "name": "[오른쪽 뱅크] 실린더 2",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     0
+    ],
+    "position": [
+     3.5,
+     "34.641 + 60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 16.3,
+   "height": 38
+  },
+  {
+   "id": "bankR_sleeve3",
+   "name": "[오른쪽 뱅크] 실린더 3",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     0
+    ],
+    "position": [
+     37.5,
+     "34.641 + 60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 16.3,
+   "height": 38
+  },
+  {
+   "id": "bankR_bore1",
+   "name": "[오른쪽 뱅크] 보어 1",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     0
+    ],
+    "position": [
+     -30.5,
+     "34.641 + 60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 14.8,
+   "height": 38
+  },
+  {
+   "id": "bankR_bore2",
+   "name": "[오른쪽 뱅크] 보어 2",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     0
+    ],
+    "position": [
+     3.5,
+     "34.641 + 60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 14.8,
+   "height": 38
+  },
+  {
+   "id": "bankR_bore3",
+   "name": "[오른쪽 뱅크] 보어 3",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     0
+    ],
+    "position": [
+     37.5,
+     "34.641 + 60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 14.8,
+   "height": 38
+  },
+  {
+   "id": "bankL_plate",
+   "name": "[왼쪽 뱅크] 뱅크 판",
+   "suppressed": false,
+   "op": "add",
+   "type": "box",
+   "size": [
+    108,
+    40,
+    3
+   ],
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     180
+    ],
+    "position": [
+     0,
+     "-34.641 + -60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "bankL_sleeve1",
+   "name": "[왼쪽 뱅크] 실린더 1",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     180
+    ],
+    "position": [
+     30.5,
+     "-34.641 + -60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 16.3,
+   "height": 38
+  },
+  {
+   "id": "bankL_sleeve2",
+   "name": "[왼쪽 뱅크] 실린더 2",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     180
+    ],
+    "position": [
+     -3.5,
+     "-34.641 + -60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 16.3,
+   "height": 38
+  },
+  {
+   "id": "bankL_sleeve3",
+   "name": "[왼쪽 뱅크] 실린더 3",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     180
+    ],
+    "position": [
+     -37.5,
+     "-34.641 + -60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 16.3,
+   "height": 38
+  },
+  {
+   "id": "bankL_bore1",
+   "name": "[왼쪽 뱅크] 보어 1",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     180
+    ],
+    "position": [
+     30.5,
+     "-34.641 + -60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 14.8,
+   "height": 38
+  },
+  {
+   "id": "bankL_bore2",
+   "name": "[왼쪽 뱅크] 보어 2",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     180
+    ],
+    "position": [
+     -3.5,
+     "-34.641 + -60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 14.8,
+   "height": 38
+  },
+  {
+   "id": "bankL_bore3",
+   "name": "[왼쪽 뱅크] 보어 3",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -60,
+     0,
+     180
+    ],
+    "position": [
+     -37.5,
+     "-34.641 + -60.622*explode",
+     "54 + 35.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 14.8,
+   "height": 38
+  },
+  {
+   "id": "pisR1_body",
+   "name": "[피스톤 R1] 피스톤",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 14.5,
+   "height": 20,
+   "transform": {
+    "rotation": [
+     120,
+     0,
+     0
+    ],
+    "position": [
+     -30.5,
+     "64.9519 + 34.641*explode",
+     "71.5 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "pisR1_slot",
+   "name": "[피스톤 R1] 커넥팅로드 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     120,
+     0,
+     0
+    ],
+    "position": [
+     -30.5,
+     "59.7558 + 34.641*explode",
+     "68.5 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    7,
+    31,
+    14
+   ]
+  },
+  {
+   "id": "pisR1_pinhole",
+   "name": "[피스톤 R1] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -46,
+     "53.6936 + 34.641*explode",
+     "65 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.05,
+   "height": 31
+  },
+  {
+   "id": "pisR2_body",
+   "name": "[피스톤 R2] 피스톤",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 14.5,
+   "height": 20,
+   "transform": {
+    "rotation": [
+     120,
+     0,
+     0
+    ],
+    "position": [
+     3.5,
+     "45.4174 + 34.641*explode",
+     "60.2218 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "pisR2_slot",
+   "name": "[피스톤 R2] 커넥팅로드 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     120,
+     0,
+     0
+    ],
+    "position": [
+     3.5,
+     "40.2213 + 34.641*explode",
+     "57.2218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    7,
+    31,
+    14
+   ]
+  },
+  {
+   "id": "pisR2_pinhole",
+   "name": "[피스톤 R2] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -12,
+     "34.1591 + 34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.05,
+   "height": 31
+  },
+  {
+   "id": "pisR3_body",
+   "name": "[피스톤 R3] 피스톤",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 14.5,
+   "height": 20,
+   "transform": {
+    "rotation": [
+     120,
+     0,
+     0
+    ],
+    "position": [
+     37.5,
+     "45.4174 + 34.641*explode",
+     "60.2218 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "pisR3_slot",
+   "name": "[피스톤 R3] 커넥팅로드 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     120,
+     0,
+     0
+    ],
+    "position": [
+     37.5,
+     "40.2213 + 34.641*explode",
+     "57.2218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    7,
+    31,
+    14
+   ]
+  },
+  {
+   "id": "pisR3_pinhole",
+   "name": "[피스톤 R3] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     22,
+     "34.1591 + 34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.05,
+   "height": 31
+  },
+  {
+   "id": "pisL1_body",
+   "name": "[피스톤 L1] 피스톤",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 14.5,
+   "height": 20,
+   "transform": {
+    "rotation": [
+     -120,
+     0,
+     0
+    ],
+    "position": [
+     -37.5,
+     "-45.4174 + -34.641*explode",
+     "60.2218 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "pisL1_slot",
+   "name": "[피스톤 L1] 커넥팅로드 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -120,
+     0,
+     0
+    ],
+    "position": [
+     -37.5,
+     "-40.2213 + -34.641*explode",
+     "57.2218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    7,
+    31,
+    14
+   ]
+  },
+  {
+   "id": "pisL1_pinhole",
+   "name": "[피스톤 L1] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -53,
+     "-34.1591 + -34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.05,
+   "height": 31
+  },
+  {
+   "id": "pisL2_body",
+   "name": "[피스톤 L2] 피스톤",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 14.5,
+   "height": 20,
+   "transform": {
+    "rotation": [
+     -120,
+     0,
+     0
+    ],
+    "position": [
+     -3.5,
+     "-64.9519 + -34.641*explode",
+     "71.5 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "pisL2_slot",
+   "name": "[피스톤 L2] 커넥팅로드 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -120,
+     0,
+     0
+    ],
+    "position": [
+     -3.5,
+     "-59.7558 + -34.641*explode",
+     "68.5 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    7,
+    31,
+    14
+   ]
+  },
+  {
+   "id": "pisL2_pinhole",
+   "name": "[피스톤 L2] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -19,
+     "-53.6936 + -34.641*explode",
+     "65 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.05,
+   "height": 31
+  },
+  {
+   "id": "pisL3_body",
+   "name": "[피스톤 L3] 피스톤",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 14.5,
+   "height": 20,
+   "transform": {
+    "rotation": [
+     -120,
+     0,
+     0
+    ],
+    "position": [
+     30.5,
+     "-45.4174 + -34.641*explode",
+     "60.2218 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "pisL3_slot",
+   "name": "[피스톤 L3] 커넥팅로드 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -120,
+     0,
+     0
+    ],
+    "position": [
+     30.5,
+     "-40.2213 + -34.641*explode",
+     "57.2218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    7,
+    31,
+    14
+   ]
+  },
+  {
+   "id": "pisL3_pinhole",
+   "name": "[피스톤 L3] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     15,
+     "-34.1591 + -34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.05,
+   "height": 31
+  },
+  {
+   "id": "rodR1_big",
+   "name": "[커넥팅로드 R1] 큰 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 11,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -33.5,
+     12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodR1_shank",
+   "name": "[커넥팅로드 R1] 몸통",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -33.5,
+     32.909,
+     53
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    48,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "rodR1_small",
+   "name": "[커넥팅로드 R1] 작은 끝",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -33.5,
+     53.6936,
+     65
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5.5,
+   "height": 6
+  },
+  {
+   "id": "rodR1_bigbore",
+   "name": "[커넥팅로드 R1] 크랭크 핀 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -33.5,
+     12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodR1_smallbore",
+   "name": "[커넥팅로드 R1] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -33.5,
+     53.6936,
+     65
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.2,
+   "height": 6
+  },
+  {
+   "id": "rodR2_big",
+   "name": "[커넥팅로드 R2] 큰 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 11,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     -15.3691,
+     90
+    ],
+    "position": [
+     0.5,
+     -12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodR2_shank",
+   "name": "[커넥팅로드 R2] 몸통",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -15.3691,
+     90
+    ],
+    "position": [
+     0.5,
+     11.0174,
+     47.3609
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    48,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "rodR2_small",
+   "name": "[커넥팅로드 R2] 작은 끝",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -15.3691,
+     90
+    ],
+    "position": [
+     0.5,
+     34.1591,
+     53.7217
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5.5,
+   "height": 6
+  },
+  {
+   "id": "rodR2_bigbore",
+   "name": "[커넥팅로드 R2] 크랭크 핀 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     -15.3691,
+     90
+    ],
+    "position": [
+     0.5,
+     -12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodR2_smallbore",
+   "name": "[커넥팅로드 R2] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -15.3691,
+     90
+    ],
+    "position": [
+     0.5,
+     34.1591,
+     53.7217
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.2,
+   "height": 6
+  },
+  {
+   "id": "rodR3_big",
+   "name": "[커넥팅로드 R3] 큰 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 11,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     -44.6309,
+     90
+    ],
+    "position": [
+     34.5,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "id": "rodR3_shank",
+   "name": "[커넥팅로드 R3] 몸통",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -44.6309,
+     90
+    ],
+    "position": [
+     34.5,
+     17.0795,
+     36.8609
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    48,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "rodR3_small",
+   "name": "[커넥팅로드 R3] 작은 끝",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -44.6309,
+     90
+    ],
+    "position": [
+     34.5,
+     34.1591,
+     53.7218
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5.5,
+   "height": 6
+  },
+  {
+   "id": "rodR3_bigbore",
+   "name": "[커넥팅로드 R3] 크랭크 핀 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     -44.6309,
+     90
+    ],
+    "position": [
+     34.5,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "id": "rodR3_smallbore",
+   "name": "[커넥팅로드 R3] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -44.6309,
+     90
+    ],
+    "position": [
+     34.5,
+     34.1591,
+     53.7218
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.2,
+   "height": 6
+  },
+  {
+   "id": "rodL1_big",
+   "name": "[커넥팅로드 L1] 큰 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 11,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     -90,
+     -15.3691,
+     -90
+    ],
+    "position": [
+     -40.5,
+     12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodL1_shank",
+   "name": "[커넥팅로드 L1] 몸통",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -15.3691,
+     -90
+    ],
+    "position": [
+     -40.5,
+     -11.0174,
+     47.3609
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    48,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "rodL1_small",
+   "name": "[커넥팅로드 L1] 작은 끝",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -15.3691,
+     -90
+    ],
+    "position": [
+     -40.5,
+     -34.1591,
+     53.7217
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5.5,
+   "height": 6
+  },
+  {
+   "id": "rodL1_bigbore",
+   "name": "[커넥팅로드 L1] 크랭크 핀 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     -90,
+     -15.3691,
+     -90
+    ],
+    "position": [
+     -40.5,
+     12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodL1_smallbore",
+   "name": "[커넥팅로드 L1] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -15.3691,
+     -90
+    ],
+    "position": [
+     -40.5,
+     -34.1591,
+     53.7217
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.2,
+   "height": 6
+  },
+  {
+   "id": "rodL2_big",
+   "name": "[커넥팅로드 L2] 큰 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 11,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -6.5,
+     -12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodL2_shank",
+   "name": "[커넥팅로드 L2] 몸통",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -6.5,
+     -32.909,
+     53
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    48,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "rodL2_small",
+   "name": "[커넥팅로드 L2] 작은 끝",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -6.5,
+     -53.6936,
+     65
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5.5,
+   "height": 6
+  },
+  {
+   "id": "rodL2_bigbore",
+   "name": "[커넥팅로드 L2] 크랭크 핀 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -6.5,
+     -12.1244,
+     41
+    ]
+   }
+  },
+  {
+   "id": "rodL2_smallbore",
+   "name": "[커넥팅로드 L2] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -6.5,
+     -53.6936,
+     65
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.2,
+   "height": 6
+  },
+  {
+   "id": "rodL3_big",
+   "name": "[커넥팅로드 L3] 큰 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 11,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     -90,
+     -44.6309,
+     -90
+    ],
+    "position": [
+     27.5,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "id": "rodL3_shank",
+   "name": "[커넥팅로드 L3] 몸통",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -44.6309,
+     -90
+    ],
+    "position": [
+     27.5,
+     -17.0795,
+     36.8609
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    48,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "rodL3_small",
+   "name": "[커넥팅로드 L3] 작은 끝",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -44.6309,
+     -90
+    ],
+    "position": [
+     27.5,
+     -34.1591,
+     53.7218
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 5.5,
+   "height": 6
+  },
+  {
+   "id": "rodL3_bigbore",
+   "name": "[커넥팅로드 L3] 크랭크 핀 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     -90,
+     -44.6309,
+     -90
+    ],
+    "position": [
+     27.5,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "id": "rodL3_smallbore",
+   "name": "[커넥팅로드 L3] 피스톤 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -44.6309,
+     -90
+    ],
+    "position": [
+     27.5,
+     -34.1591,
+     53.7218
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 2.2,
+   "height": 6
+  },
+  {
+   "id": "fly_disc",
+   "name": "[플라이휠] 플라이휠",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 22,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     30,
+     -90
+    ],
+    "position": [
+     "-61 + -10*explode",
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "fly_bore",
+   "name": "[플라이휠] 크랭크 축 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.1,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     90,
+     30,
+     -90
+    ],
+    "position": [
+     "-61 + -10*explode",
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "fly_horn",
+   "name": "[플라이휠] 서보 혼 자리",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     30,
+     -90
+    ],
+    "position": [
+     "-64.5 + -10*explode",
+     0,
+     34
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 10.5,
+   "height": 2.5
+  },
+  {
+   "id": "fly_holes",
+   "name": "[플라이휠] 경량 구멍",
+   "suppressed": false,
+   "op": "cut",
+   "pattern": {
+    "pattern": "circular",
+    "count": 6,
+    "diameter": 32,
+    "startAngle": 0
+   },
+   "type": "cylinder",
+   "radius": 3.5,
+   "height": 6,
+   "transform": {
+    "rotation": [
+     90,
+     30,
+     -90
+    ],
+    "position": [
+     "-61 + -10*explode",
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "bhF_foot",
+   "name": "[앞 베어링판] 발",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -54,
+     0,
+     8
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    96,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "bhF_post",
+   "name": "[앞 베어링판] 기둥",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -54,
+     0,
+     19
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    28,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "bhF_hub",
+   "name": "[앞 베어링판] 베어링 보스",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -54,
+     0,
+     34
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 12,
+   "height": 6
+  },
+  {
+   "id": "bhF_arm_오른쪽",
+   "name": "[앞 베어링판] 뱅크 받침 (오른쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     60,
+     90
+    ],
+    "position": [
+     -54,
+     32.0429,
+     52.5
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    40,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "bhF_strut_오른쪽",
+   "name": "[앞 베어링판] 받침 지지대 (오른쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     60,
+     90
+    ],
+    "position": [
+     -54,
+     15.5885,
+     43
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    10,
+    34,
+    6
+   ]
+  },
+  {
+   "id": "bhF_brace_오른쪽",
+   "name": "[앞 베어링판] 발 보강 (오른쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     4.299,
+     90
+    ],
+    "position": [
+     -54,
+     41.021,
+     18.59
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    8,
+    33.26,
+    6
+   ]
+  },
+  {
+   "id": "bhF_arm_왼쪽",
+   "name": "[앞 베어링판] 뱅크 받침 (왼쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -60,
+     90
+    ],
+    "position": [
+     -54,
+     -32.0429,
+     52.5
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    40,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "bhF_strut_왼쪽",
+   "name": "[앞 베어링판] 받침 지지대 (왼쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -60,
+     90
+    ],
+    "position": [
+     -54,
+     -15.5885,
+     43
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    10,
+    34,
+    6
+   ]
+  },
+  {
+   "id": "bhF_brace_왼쪽",
+   "name": "[앞 베어링판] 발 보강 (왼쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -4.299,
+     90
+    ],
+    "position": [
+     -54,
+     -41.021,
+     18.59
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    8,
+    33.26,
+    6
+   ]
+  },
+  {
+   "id": "bhF_bearing",
+   "name": "[앞 베어링판] 크랭크 축 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -54,
+     0,
+     34
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6
+  },
+  {
+   "id": "bhF_trimfoot",
+   "name": "[앞 베어링판] 발 아래 정리",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -54,
+     0,
+     -6
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    140,
+    20,
+    6
+   ]
+  },
+  {
+   "id": "bhR_foot",
+   "name": "[뒤 베어링판] 발",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     48,
+     0,
+     8
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    96,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "bhR_post",
+   "name": "[뒤 베어링판] 기둥",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     48,
+     0,
+     19
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    28,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "bhR_hub",
+   "name": "[뒤 베어링판] 베어링 보스",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     48,
+     0,
+     34
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 12,
+   "height": 6
+  },
+  {
+   "id": "bhR_arm_오른쪽",
+   "name": "[뒤 베어링판] 뱅크 받침 (오른쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     60,
+     90
+    ],
+    "position": [
+     48,
+     32.0429,
+     52.5
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    40,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "bhR_strut_오른쪽",
+   "name": "[뒤 베어링판] 받침 지지대 (오른쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     60,
+     90
+    ],
+    "position": [
+     48,
+     15.5885,
+     43
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    10,
+    34,
+    6
+   ]
+  },
+  {
+   "id": "bhR_brace_오른쪽",
+   "name": "[뒤 베어링판] 발 보강 (오른쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     4.299,
+     90
+    ],
+    "position": [
+     48,
+     41.021,
+     18.59
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    8,
+    33.26,
+    6
+   ]
+  },
+  {
+   "id": "bhR_arm_왼쪽",
+   "name": "[뒤 베어링판] 뱅크 받침 (왼쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -60,
+     90
+    ],
+    "position": [
+     48,
+     -32.0429,
+     52.5
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    40,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "bhR_strut_왼쪽",
+   "name": "[뒤 베어링판] 받침 지지대 (왼쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -60,
+     90
+    ],
+    "position": [
+     48,
+     -15.5885,
+     43
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    10,
+    34,
+    6
+   ]
+  },
+  {
+   "id": "bhR_brace_왼쪽",
+   "name": "[뒤 베어링판] 발 보강 (왼쪽)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -4.299,
+     90
+    ],
+    "position": [
+     48,
+     -41.021,
+     18.59
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    8,
+    33.26,
+    6
+   ]
+  },
+  {
+   "id": "bhR_bearing",
+   "name": "[뒤 베어링판] 크랭크 축 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     48,
+     0,
+     34
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.25,
+   "height": 6
+  },
+  {
+   "id": "bhR_trimfoot",
+   "name": "[뒤 베어링판] 발 아래 정리",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     48,
+     0,
+     -6
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    140,
+    20,
+    6
+   ]
+  },
+  {
+   "id": "base_plate",
+   "name": "[받침판 + 서보 브래킷] 받침판",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -16,
+     0,
+     "0 + -15*explode"
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    160,
+    160,
+    4
+   ]
+  },
+  {
+   "id": "base_bracket",
+   "name": "[받침판 + 서보 브래킷] 서보 브래킷",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -85,
+     0,
+     "0 + -15*explode"
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    4,
+    60,
+    80
+   ]
+  },
+  {
+   "id": "base_gusset",
+   "name": "[받침판 + 서보 브래킷] 브래킷 보강",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -75,
+     27,
+     "0 + -15*explode"
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    16,
+    6,
+    30
+   ]
+  },
+  {
+   "id": "base_gusset2",
+   "name": "[받침판 + 서보 브래킷] 브래킷 보강 2",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -75,
+     -27,
+     "0 + -15*explode"
+    ]
+   },
+   "op": "add",
+   "type": "box",
+   "size": [
+    16,
+    6,
+    30
+   ]
+  },
+  {
+   "id": "base_cutout",
+   "name": "[받침판 + 서보 브래킷] 서보 몸통 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -85,
+     0,
+     "23.5 + -15*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    8,
+    20.6,
+    41.300000000000004
+   ]
+  },
+  {
+   "id": "base_screw1",
+   "name": "[받침판 + 서보 브래킷] 서보 나사 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -90,
+     -5,
+     "19.4 + -15*explode"
+    ]
+   },
+   "op": "cut",
+   "pattern": {
+    "pattern": "linear",
+    "count": 2,
+    "spacing": 10,
+    "direction": "Y"
+   },
+   "type": "cylinder",
+   "radius": 2.1,
+   "height": 10
+  },
+  {
+   "id": "base_screw2",
+   "name": "[받침판 + 서보 브래킷] 서보 나사 구멍 (위)",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     -90,
+     -5,
+     "68.9 + -15*explode"
+    ]
+   },
+   "op": "cut",
+   "pattern": {
+    "pattern": "linear",
+    "count": 2,
+    "spacing": 10,
+    "direction": "Y"
+   },
+   "type": "cylinder",
+   "radius": 2.1,
+   "height": 10
+  },
+  {
+   "id": "base_mark_f",
+   "name": "[받침판 + 서보 브래킷] 앞 베어링판 자리",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     -51,
+     0,
+     "3 + -15*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    6.6,
+    98,
+    1
+   ]
+  },
+  {
+   "id": "base_mark_r",
+   "name": "[받침판 + 서보 브래킷] 뒤 베어링판 자리",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "position": [
+     51,
+     0,
+     "3 + -15*explode"
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    6.6,
+    98,
+    1
+   ]
+  },
+  {
+   "id": "chH1_web",
+   "name": "[크랭크 암 (구멍) 1] 크랭크 암",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -27,
+     0.866,
+     34.5
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 42,
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0
+  },
+  {
+   "id": "chH1_pinhole",
+   "name": "[크랭크 암 (구멍) 1] 크랭크 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -27,
+     12.1244,
+     41
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.1,
+   "height": 5
+  },
+  {
+   "id": "chH1_hex",
+   "name": "[크랭크 암 (구멍) 1] 육각 저널 구멍 (꼭짓점이 핀 쪽)",
+   "suppressed": false,
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 6.004442799572108
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -27,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "chH2_web",
+   "name": "[크랭크 암 (구멍) 2] 크랭크 암",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     7,
+     -0.866,
+     34.5
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 42,
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0
+  },
+  {
+   "id": "chH2_pinhole",
+   "name": "[크랭크 암 (구멍) 2] 크랭크 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     7,
+     -12.1244,
+     41
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.1,
+   "height": 5
+  },
+  {
+   "id": "chH2_hex",
+   "name": "[크랭크 암 (구멍) 2] 육각 저널 구멍 (꼭짓점이 핀 쪽)",
+   "suppressed": false,
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 6.004442799572108
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     7,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "chH3_web",
+   "name": "[크랭크 암 (구멍) 3] 크랭크 암",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     41,
+     0,
+     33
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 42,
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0
+  },
+  {
+   "id": "chH3_pinhole",
+   "name": "[크랭크 암 (구멍) 3] 크랭크 핀 구멍",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     41,
+     0,
+     20
+    ]
+   },
+   "op": "cut",
+   "type": "cylinder",
+   "radius": 6.1,
+   "height": 5
+  },
+  {
+   "id": "chH3_hex",
+   "name": "[크랭크 암 (구멍) 3] 육각 저널 구멍 (꼭짓점이 핀 쪽)",
+   "suppressed": false,
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 6.004442799572108
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     41,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "chP1_web",
+   "name": "[크랭크 암 (핀) 1] 크랭크 암",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -46,
+     0.866,
+     34.5
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 42,
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0
+  },
+  {
+   "id": "chP1_pin",
+   "name": "[크랭크 암 (핀) 1] 크랭크 핀",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -46,
+     12.1244,
+     41
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 6,
+   "height": 24
+  },
+  {
+   "id": "chP1_hex",
+   "name": "[크랭크 암 (핀) 1] 육각 저널 구멍 (꼭짓점이 핀 쪽)",
+   "suppressed": false,
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 6.004442799572108
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -46,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "chP1_mark",
+   "name": "[크랭크 암 (핀) 1] 위상 표시 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     -30,
+     90
+    ],
+    "position": [
+     -42,
+     -13.8564,
+     26
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    3,
+    1.2,
+    1
+   ]
+  },
+  {
+   "id": "chP2_web",
+   "name": "[크랭크 암 (핀) 2] 크랭크 암",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -12,
+     -0.866,
+     34.5
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 42,
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0
+  },
+  {
+   "id": "chP2_pin",
+   "name": "[크랭크 암 (핀) 2] 크랭크 핀",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -12,
+     -12.1244,
+     41
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 6,
+   "height": 24
+  },
+  {
+   "id": "chP2_hex",
+   "name": "[크랭크 암 (핀) 2] 육각 저널 구멍 (꼭짓점이 핀 쪽)",
+   "suppressed": false,
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 6.004442799572108
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -12,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "chP2_mark",
+   "name": "[크랭크 암 (핀) 2] 위상 표시 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -90,
+     -30,
+     -90
+    ],
+    "position": [
+     -8,
+     13.8564,
+     26
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    3,
+    1.2,
+    1
+   ]
+  },
+  {
+   "id": "chP3_web",
+   "name": "[크랭크 암 (핀) 3] 크랭크 암",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     22,
+     0,
+     33
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "rect",
+    "width": 42,
+    "height": 22,
+    "cornerRadius": 8
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0
+  },
+  {
+   "id": "chP3_pin",
+   "name": "[크랭크 암 (핀) 3] 크랭크 핀",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     22,
+     0,
+     20
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 6,
+   "height": 24
+  },
+  {
+   "id": "chP3_hex",
+   "name": "[크랭크 암 (핀) 3] 육각 저널 구멍 (꼭짓점이 핀 쪽)",
+   "suppressed": false,
+   "op": "cut",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 6.004442799572108
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     22,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "chP3_mark",
+   "name": "[크랭크 암 (핀) 3] 위상 표시 홈",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     26,
+     0,
+     50
+    ]
+   },
+   "op": "cut",
+   "type": "box",
+   "size": [
+    3,
+    1.2,
+    1
+   ]
+  },
+  {
+   "id": "link1_bar",
+   "name": "[육각 연결 저널 1] 육각 연결 저널",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     0
+    ],
+    "position": [
+     -27,
+     0,
+     34
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 5.773502691896257
+   },
+   "plane": "YZ",
+   "offset": 0,
+   "height": 20,
+   "twist": 0
+  },
+  {
+   "id": "link2_bar",
+   "name": "[육각 연결 저널 2] 육각 연결 저널",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     -150,
+     0,
+     0
+    ],
+    "position": [
+     7,
+     0,
+     34
+    ]
+   },
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 5.773502691896257
+   },
+   "plane": "YZ",
+   "offset": 0,
+   "height": 20,
+   "twist": 0
+  },
+  {
+   "id": "shaftF_hex",
+   "name": "[앞 끝 축] 육각 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 5.773502691896257
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     90,
+     30,
+     -90
+    ],
+    "position": [
+     -41,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "shaftF_round",
+   "name": "[앞 끝 축] 베어링 축",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     90,
+     30,
+     -90
+    ],
+    "position": [
+     -46,
+     0,
+     34
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 6,
+   "height": 18.5
+  },
+  {
+   "id": "shaftR_hex",
+   "name": "[뒤 끝 축] 육각 끝",
+   "suppressed": false,
+   "op": "add",
+   "type": "extrude",
+   "profile": {
+    "kind": "polygon",
+    "sides": 6,
+    "radius": 5.773502691896257
+   },
+   "plane": "XY",
+   "offset": 0,
+   "height": 5,
+   "twist": 0,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     41,
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "id": "shaftR_round",
+   "name": "[뒤 끝 축] 베어링 축",
+   "suppressed": false,
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     46,
+     0,
+     34
+    ]
+   },
+   "op": "add",
+   "type": "cylinder",
+   "radius": 6,
+   "height": 18.5
+  },
+  {
+   "id": "wpR1_pin",
+   "name": "[피스톤 핀 R1] 피스톤 핀",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2,
+   "height": 27,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -44,
+     "53.6936 + 34.641*explode",
+     "65 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "wpR2_pin",
+   "name": "[피스톤 핀 R2] 피스톤 핀",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2,
+   "height": 27,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -10,
+     "34.1591 + 34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "wpR3_pin",
+   "name": "[피스톤 핀 R3] 피스톤 핀",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2,
+   "height": 27,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     24,
+     "34.1591 + 34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "wpL1_pin",
+   "name": "[피스톤 핀 L1] 피스톤 핀",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2,
+   "height": 27,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -51,
+     "-34.1591 + -34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "wpL2_pin",
+   "name": "[피스톤 핀 L2] 피스톤 핀",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2,
+   "height": 27,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     -17,
+     "-53.6936 + -34.641*explode",
+     "65 + 20.000*explode"
+    ]
+   }
+  },
+  {
+   "id": "wpL3_pin",
+   "name": "[피스톤 핀 L3] 피스톤 핀",
+   "suppressed": false,
+   "op": "add",
+   "type": "cylinder",
+   "radius": 2,
+   "height": 27,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     90
+    ],
+    "position": [
+     17,
+     "-34.1591 + -34.641*explode",
+     "53.7218 + 20.000*explode"
+    ]
+   }
+  }
+ ]
+}

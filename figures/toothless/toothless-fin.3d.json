@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "finR": 5.5,
+  "finT": 2
+ },
+ "features": [
+  {
+   "id": "fin",
+   "type": "extrude",
+   "name": "의족 꼬리 지느러미",
+   "plane": "XY",
+   "height": "finT",
+   "profile": {
+    "kind": "polygon",
+    "sides": 3,
+    "radius": "finR"
+   }
+  }
+ ]
+}

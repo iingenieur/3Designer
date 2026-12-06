@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "headW": 57,
+    "headR": 23.5,
+    "headT": 38,
+    "fitClr": 0.4,
+    "handleD": 27,
+    "handleL": 95,
+    "handleClr": 0.5,
+    "slotW": 29,
+    "filterW": 60,
+    "filterT": 10,
+    "filterClr": 0.3,
+    "wall": 2,
+    "rearT": 2,
+    "gridBar": 2,
+    "gridPitch": 10,
+    "gridT": 2,
+    "funA": 40,
+    "funH": 32,
+    "funT": 2,
+    "flangeT": 2,
+    "skirtT": 1.6,
+    "skirtH": 8,
+    "skirtClr": 0.25,
+    "tilt": 30,
+    "baseT": 5,
+    "baseFront": 100,
+    "baseBack": 45,
+    "baseWidth": 110,
+    "cupL": 35,
+    "cupWall": 2.4,
+    "floorZ": 11,
+    "holeD": 16,
+    "winW": 14
+  },
+  "features": [
+    {
+      "id": "base",
+      "type": "extrude",
+      "name": "[받침] 바닥판",
+      "profile": {
+        "kind": "rect",
+        "width": "baseFront + baseBack",
+        "height": "baseWidth",
+        "cornerRadius": 12
+      },
+      "height": "baseT",
+      "transform": {
+        "position": [
+          "(baseFront - baseBack)/2",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cup",
+      "type": "box",
+      "name": "[받침] 손잡이 컵 (사각)",
+      "size": [
+        "2*(handleD/2 + handleClr + cupWall)",
+        "2*(handleD/2 + handleClr + cupWall)",
+        "cupL + 25"
+      ],
+      "transform": {
+        "position": [
+          "(-25)*sin(tilt)",
+          0,
+          "floorZ + (-25)*cos(tilt)"
+        ],
+        "rotation": [
+          0,
+          "tilt",
+          0
+        ]
+      }
+    },
+    {
+      "id": "clipBed",
+      "type": "box",
+      "name": "[받침] 바닥 아래 자르기",
+      "op": "cut",
+      "size": [
+        400,
+        400,
+        60
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          -60
+        ]
+      }
+    },
+    {
+      "id": "bore",
+      "type": "box",
+      "name": "[받침] 손잡이 구멍 (사각 27 + 여유)",
+      "op": "cut",
+      "size": [
+        "2*(handleD/2 + handleClr)",
+        "2*(handleD/2 + handleClr)",
+        "cupL + 5"
+      ],
+      "transform": {
+        "position": [
+          "(0)*sin(tilt)",
+          0,
+          "floorZ + (0)*cos(tilt)"
+        ],
+        "rotation": [
+          0,
+          "tilt",
+          0
+        ]
+      }
+    },
+    {
+      "id": "drain",
+      "type": "cylinder",
+      "name": "[받침] 바닥 관통 구멍",
+      "op": "cut",
+      "radius": "holeD/2",
+      "height": 45,
+      "transform": {
+        "position": [
+          "(-44)*sin(tilt)",
+          0,
+          "floorZ + (-44)*cos(tilt)"
+        ],
+        "rotation": [
+          0,
+          "tilt",
+          0
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "type": "box",
+      "name": "[받침] 컵 옆 창 (버튼·단자용)",
+      "op": "cut",
+      "size": [
+        "winW",
+        "(handleD/2 + handleClr + cupWall) + 2",
+        "cupL"
+      ],
+      "transform": {
+        "position": [
+          "6*sin(tilt)",
+          "((handleD/2 + handleClr + cupWall) + 2)/2",
+          "floorZ + 6*cos(tilt)"
+        ],
+        "rotation": [
+          0,
+          "tilt",
+          0
+        ]
+      }
+    }
+  ]
+}

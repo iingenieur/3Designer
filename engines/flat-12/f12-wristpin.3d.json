@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "d": 3.5,
+  "len": 22
+ },
+ "features": [
+  {
+   "id": "pin",
+   "type": "cylinder",
+   "name": "피스톤 핀",
+   "radius": "d/2",
+   "height": "len"
+  }
+ ]
+}

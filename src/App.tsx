@@ -3,7 +3,6 @@ import { ErrorBanner } from "./ui/ErrorBanner";
 import { Toolbar } from "./ui/Toolbar";
 import { FeatureTree } from "./ui/FeatureTree";
 import { Inspector } from "./ui/Inspector";
-import { ChatPanel } from "./ui/ChatPanel";
 import { ExplorerSection, useCurrentRel } from "./ui/ExplorerSection";
 import { ShowcaseBar } from "./ui/ShowcaseBar";
 import { useStore } from "./state/store";
@@ -14,10 +13,6 @@ export function App() {
   const mesh = useStore((s) => s.mesh);
   const connection = useStore((s) => s.connection);
   const filePath = useStore((s) => s.filePath);
-  const chat = useStore((s) => s.chat);
-  const chatBusy = useStore((s) => s.chatBusy);
-  const sendChat = useStore((s) => s.sendChat);
-  const resetChat = useStore((s) => s.resetChat);
   const filming = useStore((s) => s.filming);
   const setFilming = useStore((s) => s.setFilming);
   const turntable = useStore((s) => s.turntable);
@@ -56,18 +51,8 @@ export function App() {
       </header>
       <ErrorBanner />
       <div style={{ flex: 1, minHeight: 0, display: "flex" }}>
-        <aside style={{ width: 380, borderRight: "1px solid #ddd", minHeight: 0, display: "flex", flexDirection: "column" }}>
+        <aside style={{ width: 320, borderRight: "1px solid #ddd", minHeight: 0, display: "flex", flexDirection: "column" }}>
           <ExplorerSection />
-          <div style={{ flex: 1, minHeight: 0 }}>
-            <ChatPanel
-              turns={chat}
-              busy={chatBusy}
-              disabled={connection !== "open"}
-              large={filming}
-              onSend={sendChat}
-              onReset={resetChat}
-            />
-          </div>
         </aside>
         <div style={{ flex: 1, minWidth: 0, position: "relative" }}>
           <Viewport />

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "teeth": 36,
+    "knurlH": 12,
+    "neckR": 15,
+    "neckH": 2,
+    "threadM": 1,
+    "threadD": 9,
+    "backlash": 0.4,
+    "stemL": 13
+  },
+  "features": [
+    {
+      "id": "knurl",
+      "type": "extrude",
+      "name": "널링 손잡이",
+      "profile": {
+        "kind": "gear",
+        "teeth": "teeth",
+        "module": 1,
+        "pressureAngle": 20,
+        "backlash": 0,
+        "internal": false
+      },
+      "height": "knurlH",
+      "twist": 0
+    },
+    {
+      "id": "neck",
+      "type": "cylinder",
+      "name": "목",
+      "radius": "neckR",
+      "height": "knurlH+neckH"
+    },
+    {
+      "id": "stem",
+      "type": "extrude",
+      "name": "나사 축",
+      "profile": {
+        "kind": "worm",
+        "module": "threadM",
+        "starts": 1,
+        "diameter": "threadD",
+        "pressureAngle": 30,
+        "backlash": "backlash"
+      },
+      "offset": "knurlH+neckH",
+      "height": "stemL",
+      "twist": "360*stemL/(3.14159265*threadM)"
+    },
+    {
+      "id": "index",
+      "type": "box",
+      "name": "눈금 표시",
+      "transform": {
+        "position": [
+          0,
+          10,
+          -0.8
+        ]
+      },
+      "op": "cut",
+      "size": [
+        2.2,
+        10,
+        1.6
+      ]
+    }
+  ]
+}

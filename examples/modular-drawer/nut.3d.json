@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "hexR": 12,
+    "T": 6,
+    "threadM": 1,
+    "threadD": 9.6
+  },
+  "features": [
+    {
+      "id": "hex",
+      "type": "extrude",
+      "name": "육각 몸통",
+      "profile": {
+        "kind": "polygon",
+        "sides": 6,
+        "radius": "hexR"
+      },
+      "height": "T",
+      "twist": 0
+    },
+    {
+      "id": "thread",
+      "type": "extrude",
+      "name": "암나사",
+      "op": "cut",
+      "profile": {
+        "kind": "worm",
+        "module": "threadM",
+        "starts": 1,
+        "diameter": "threadD",
+        "pressureAngle": 30,
+        "backlash": 0
+      },
+      "offset": -1,
+      "height": "T+2",
+      "twist": "360*(T+2)/(3.14159265*threadM)"
+    }
+  ]
+}

@@ -1,0 +1,750 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {},
+  "features": [
+    {
+      "id": "f_plateYp",
+      "type": "box",
+      "name": "[깔때기] 벽 +Y",
+      "size": [
+        125.924,
+        2,
+        46.9947
+      ],
+      "transform": {
+        "position": [
+          148.0318,
+          0,
+          135.4986
+        ],
+        "rotation": [
+          100,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "f_plateYn",
+      "type": "box",
+      "name": "[깔때기] 벽 -Y",
+      "size": [
+        125.924,
+        2,
+        46.9947
+      ],
+      "transform": {
+        "position": [
+          89.697,
+          0,
+          34.4597
+        ],
+        "rotation": [
+          20,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "f_plateXp",
+      "type": "box",
+      "name": "[깔때기] 벽 +X",
+      "size": [
+        2,
+        125.924,
+        46.9947
+      ],
+      "transform": {
+        "position": [
+          118.8644,
+          -58.3348,
+          84.9791
+        ],
+        "rotation": [
+          66.1413,
+          -18.7472,
+          -126.0052
+        ]
+      }
+    },
+    {
+      "id": "f_plateXn",
+      "type": "box",
+      "name": "[깔때기] 벽 -X",
+      "size": [
+        2,
+        125.924,
+        46.9947
+      ],
+      "transform": {
+        "position": [
+          118.8644,
+          58.3348,
+          84.9791
+        ],
+        "rotation": [
+          66.1413,
+          18.7472,
+          -53.9948
+        ]
+      }
+    },
+    {
+      "id": "f_clipZ",
+      "type": "box",
+      "name": "[깔때기] 높이 자르기",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        32
+      ],
+      "transform": {
+        "position": [
+          117.1323,
+          0,
+          85.9791
+        ],
+        "rotation": [
+          60,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "f_clipYp",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 +Y",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          321.6265,
+          0,
+          14.8094
+        ],
+        "rotation": [
+          100,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "f_clipYn",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 -Y",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          281.0142,
+          0,
+          -55.5331
+        ],
+        "rotation": [
+          20,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "f_clipXp",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 +X",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          301.3203,
+          -40.6123,
+          -20.3619
+        ],
+        "rotation": [
+          66.1413,
+          -18.7472,
+          -126.0052
+        ]
+      }
+    },
+    {
+      "id": "f_clipXn",
+      "type": "box",
+      "name": "[깔때기] 모서리 다듬기 -X",
+      "op": "intersect",
+      "size": [
+        300,
+        300,
+        300
+      ],
+      "transform": {
+        "position": [
+          301.3203,
+          40.6123,
+          -20.3619
+        ],
+        "rotation": [
+          66.1413,
+          18.7472,
+          -53.9948
+        ]
+      }
+    },
+    {
+      "id": "f_guardX",
+      "type": "box",
+      "name": "[깔때기] 손가락 보호 격자 가로",
+      "size": [
+        114.7024,
+        2,
+        2
+      ],
+      "transform": {
+        "position": [
+          92.1323,
+          0,
+          42.6779
+        ],
+        "rotation": [
+          60,
+          0,
+          -90
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 11,
+        "spacing": 10,
+        "direction": "Y"
+      }
+    },
+    {
+      "id": "f_guardY",
+      "type": "box",
+      "name": "[깔때기] 손가락 보호 격자 세로",
+      "size": [
+        2,
+        114.7024,
+        2
+      ],
+      "transform": {
+        "position": [
+          117.1323,
+          50,
+          85.9791
+        ],
+        "rotation": [
+          60,
+          0,
+          -90
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 11,
+        "spacing": 10,
+        "direction": "X"
+      }
+    },
+    {
+      "id": "f_flange",
+      "type": "extrude",
+      "name": "[깔때기] 덕트 결합 플랜지",
+      "profile": {
+        "kind": "rect",
+        "width": 68.3,
+        "height": 68.3,
+        "cornerRadius": 5.85
+      },
+      "offset": 32,
+      "height": 10,
+      "transform": {
+        "position": [
+          117.1323,
+          0,
+          85.9791
+        ],
+        "rotation": [
+          60,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "f_skirtIn",
+      "type": "extrude",
+      "name": "[깔때기] 덕트 끼움 홈",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": 65.1,
+        "height": 65.1,
+        "cornerRadius": 4.25
+      },
+      "offset": 34,
+      "height": 9,
+      "transform": {
+        "position": [
+          117.1323,
+          0,
+          85.9791
+        ],
+        "rotation": [
+          60,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "f_throat",
+      "type": "extrude",
+      "name": "[깔때기] 목 (필터 누름 테)",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": 57,
+        "height": 57
+      },
+      "offset": 31,
+      "height": 4,
+      "transform": {
+        "position": [
+          117.1323,
+          0,
+          85.9791
+        ],
+        "rotation": [
+          60,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "d_ductBody",
+      "type": "extrude",
+      "name": "[덕트] 외곽",
+      "profile": {
+        "kind": "rect",
+        "width": 64.6,
+        "height": 64.6,
+        "cornerRadius": 4
+      },
+      "height": 51.3,
+      "transform": {
+        "position": [
+          43.2171,
+          0,
+          128.6541
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "d_fanPocket",
+      "type": "extrude",
+      "name": "[덕트] 선풍기 헤드 자리",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": 57.8,
+        "height": 57.8,
+        "cornerRadius": 23.9
+      },
+      "offset": 2,
+      "height": 38.81,
+      "transform": {
+        "position": [
+          43.2171,
+          0,
+          128.6541
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "d_filterPocket",
+      "type": "extrude",
+      "name": "[덕트] 활성탄 필터 자리",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": 60.6,
+        "height": 60.6,
+        "cornerRadius": 2
+      },
+      "offset": 40.8,
+      "height": 10.51,
+      "transform": {
+        "position": [
+          43.2171,
+          0,
+          128.6541
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "d_rearOpen",
+      "type": "extrude",
+      "name": "[덕트] 뒤 배기구",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": 51.8,
+        "height": 51.8,
+        "cornerRadius": 20.9
+      },
+      "offset": -1,
+      "height": 4,
+      "transform": {
+        "position": [
+          43.2171,
+          0,
+          128.6541
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "d_rearBarX",
+      "type": "box",
+      "name": "[덕트] 배기 격자 가로",
+      "size": [
+        53.8,
+        2,
+        2
+      ],
+      "transform": {
+        "position": [
+          33.2171,
+          0,
+          111.3336
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 5,
+        "spacing": 10,
+        "direction": "Y"
+      }
+    },
+    {
+      "id": "d_rearBarY",
+      "type": "box",
+      "name": "[덕트] 배기 격자 세로",
+      "size": [
+        2,
+        53.8,
+        2
+      ],
+      "transform": {
+        "position": [
+          43.2171,
+          -20,
+          128.6541
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 5,
+        "spacing": 10,
+        "direction": "X"
+      }
+    },
+    {
+      "id": "d_slotRound",
+      "type": "box",
+      "name": "[덕트] 손잡이 홈 (사각 끝)",
+      "op": "cut",
+      "size": [
+        29,
+        29,
+        12.4
+      ],
+      "transform": {
+        "position": [
+          51.75,
+          0,
+          100.6336
+        ],
+        "rotation": [
+          -150,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "d_slotStraight",
+      "type": "box",
+      "name": "[덕트] 손잡이 홈 (앞으로 열림)",
+      "op": "cut",
+      "size": [
+        29,
+        12.4,
+        29.91
+      ],
+      "transform": {
+        "position": [
+          48.65,
+          0,
+          95.2643
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "s_base",
+      "type": "extrude",
+      "name": "[받침] 바닥판",
+      "profile": {
+        "kind": "rect",
+        "width": 145,
+        "height": 110,
+        "cornerRadius": 12
+      },
+      "height": 5,
+      "transform": {
+        "position": [
+          27.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "s_cup",
+      "type": "box",
+      "name": "[받침] 손잡이 컵 (사각)",
+      "size": [
+        32.8,
+        32.8,
+        60
+      ],
+      "transform": {
+        "position": [
+          -12.5,
+          0,
+          -10.6506
+        ],
+        "rotation": [
+          0,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "s_clipBed",
+      "type": "box",
+      "name": "[받침] 바닥 아래 자르기",
+      "op": "cut",
+      "size": [
+        400,
+        400,
+        60
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          -60
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "s_bore",
+      "type": "box",
+      "name": "[받침] 손잡이 구멍 (사각 27 + 여유)",
+      "op": "cut",
+      "size": [
+        28,
+        28,
+        40
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          11
+        ],
+        "rotation": [
+          0,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "s_drain",
+      "type": "cylinder",
+      "name": "[받침] 바닥 관통 구멍",
+      "op": "cut",
+      "radius": 8,
+      "height": 45,
+      "transform": {
+        "position": [
+          -22,
+          0,
+          -27.1051
+        ],
+        "rotation": [
+          0,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "s_window",
+      "type": "box",
+      "name": "[받침] 컵 옆 창 (버튼·단자용)",
+      "op": "cut",
+      "size": [
+        14,
+        18.4,
+        35
+      ],
+      "transform": {
+        "position": [
+          3,
+          9.2,
+          16.1962
+        ],
+        "rotation": [
+          0,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f_tongue",
+      "type": "box",
+      "name": "[깔때기] 손잡이 홈 막음 혀",
+      "size": [
+        28.4,
+        2.45,
+        14.4
+      ],
+      "transform": {
+        "position": [
+          71.825,
+          0,
+          75.5045
+        ],
+        "rotation": [
+          60,
+          0,
+          -90
+        ]
+      }
+    },
+    {
+      "id": "x_fanHead",
+      "type": "extrude",
+      "name": "[선풍기 더미] 헤드",
+      "profile": {
+        "kind": "rect",
+        "width": 57,
+        "height": 57,
+        "cornerRadius": 23.5
+      },
+      "offset": 2.4,
+      "height": 38,
+      "transform": {
+        "position": [
+          43.2171,
+          0,
+          128.6541
+        ],
+        "rotation": [
+          120,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "x_fanHandle",
+      "type": "box",
+      "name": "[선풍기 더미] 손잡이 (사각 27)",
+      "size": [
+        27,
+        27,
+        123.5
+      ],
+      "transform": {
+        "position": [
+          61.75,
+          0,
+          117.9541
+        ],
+        "rotation": [
+          -150,
+          0,
+          90
+        ]
+      }
+    }
+  ]
+}

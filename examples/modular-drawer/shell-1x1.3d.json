@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "W": 120,
+    "H": 75,
+    "D": 240,
+    "wall": 2,
+    "back": 6,
+    "rOut": 7,
+    "rIn": 1,
+    "keyR": 4,
+    "keyIn": 7,
+    "keyNeck": 4,
+    "keyDepth": 4
+  },
+  "features": [
+    {
+      "id": "body",
+      "type": "extrude",
+      "name": "외형",
+      "profile": {
+        "kind": "rect",
+        "width": "W",
+        "height": "H",
+        "cornerRadius": "rOut"
+      },
+      "height": "D",
+      "twist": 0
+    },
+    {
+      "id": "cavity",
+      "type": "extrude",
+      "name": "서랍 공간",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "W-2*wall",
+        "height": "H-2*wall",
+        "cornerRadius": "rIn"
+      },
+      "offset": "back",
+      "height": "D",
+      "twist": 0
+    },
+    {
+      "id": "keyT",
+      "type": "extrude",
+      "name": "키 홈 위",
+      "transform": {
+        "position": [
+          0,
+          "H/2-keyIn",
+          0
+        ]
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "circle",
+        "radius": "keyR"
+      },
+      "offset": -1,
+      "height": "keyDepth+1",
+      "twist": 0
+    },
+    {
+      "id": "neckT",
+      "type": "box",
+      "name": "키 홈 목 위",
+      "transform": {
+        "position": [
+          0,
+          "H/2-keyIn/2+0.5",
+          -1
+        ]
+      },
+      "op": "cut",
+      "size": [
+        "keyNeck",
+        "keyIn+1",
+        "keyDepth+1"
+      ]
+    },
+    {
+      "id": "keyB",
+      "type": "extrude",
+      "name": "키 홈 아래",
+      "transform": {
+        "position": [
+          0,
+          "-(H/2-keyIn)",
+          0
+        ]
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "circle",
+        "radius": "keyR"
+      },
+      "offset": -1,
+      "height": "keyDepth+1",
+      "twist": 0
+    },
+    {
+      "id": "neckB",
+      "type": "box",
+      "name": "키 홈 목 아래",
+      "transform": {
+        "position": [
+          0,
+          "-(H/2-keyIn/2+0.5)",
+          -1
+        ]
+      },
+      "op": "cut",
+      "size": [
+        "keyNeck",
+        "keyIn+1",
+        "keyDepth+1"
+      ]
+    },
+    {
+      "id": "keyR_",
+      "type": "extrude",
+      "name": "키 홈 오른쪽",
+      "transform": {
+        "position": [
+          "W/2-keyIn",
+          0,
+          0
+        ]
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "circle",
+        "radius": "keyR"
+      },
+      "offset": -1,
+      "height": "keyDepth+1",
+      "twist": 0
+    },
+    {
+      "id": "neckR",
+      "type": "box",
+      "name": "키 홈 목 오른쪽",
+      "transform": {
+        "position": [
+          "W/2-keyIn/2+0.5",
+          0,
+          -1
+        ]
+      },
+      "op": "cut",
+      "size": [
+        "keyIn+1",
+        "keyNeck",
+        "keyDepth+1"
+      ]
+    },
+    {
+      "id": "keyL",
+      "type": "extrude",
+      "name": "키 홈 왼쪽",
+      "transform": {
+        "position": [
+          "-(W/2-keyIn)",
+          0,
+          0
+        ]
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "circle",
+        "radius": "keyR"
+      },
+      "offset": -1,
+      "height": "keyDepth+1",
+      "twist": 0
+    },
+    {
+      "id": "neckL",
+      "type": "box",
+      "name": "키 홈 목 왼쪽",
+      "transform": {
+        "position": [
+          "-(W/2-keyIn/2+0.5)",
+          0,
+          -1
+        ]
+      },
+      "op": "cut",
+      "size": [
+        "keyIn+1",
+        "keyNeck",
+        "keyDepth+1"
+      ]
+    }
+  ]
+}

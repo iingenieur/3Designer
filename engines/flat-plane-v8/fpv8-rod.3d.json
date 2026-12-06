@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "L": 48,
+  "T": 6,
+  "bigR": 11,
+  "bigHole": 12.5,
+  "smallR": 5.5,
+  "smallHole": 4.4,
+  "shank": 7
+ },
+ "features": [
+  {
+   "id": "big",
+   "type": "cylinder",
+   "name": "큰 끝",
+   "radius": "bigR",
+   "height": "T"
+  },
+  {
+   "id": "shank",
+   "type": "box",
+   "name": "몸통",
+   "size": [
+    "L",
+    "shank",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     "L/2",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "small",
+   "type": "cylinder",
+   "name": "작은 끝",
+   "radius": "smallR",
+   "height": "T",
+   "transform": {
+    "position": [
+     "L",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bigbore",
+   "type": "cylinder",
+   "name": "크랭크 핀 구멍",
+   "radius": "bigHole/2",
+   "height": "T",
+   "op": "cut"
+  },
+  {
+   "id": "smallbore",
+   "type": "cylinder",
+   "name": "피스톤 핀 구멍",
+   "radius": "smallHole/2",
+   "height": "T",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "L",
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

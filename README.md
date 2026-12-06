@@ -40,15 +40,12 @@
 
 서버 포트를 바꿨다면(`PORT=<번호> npm start …`) MCP 서버에도 같은 `PORT`를 줘야 감시 중인 파일과 스크린샷을 찾을 수 있다. `.mcp.json`의 서버 항목에 `"env": {"PORT": "<번호>"}`를 추가한다.
 
-### 웹 채팅 (터미널 없이)
+### 뷰어
 
-뷰어 왼쪽 채팅창에 "바닥을 더 넓게 해줘"처럼 쓰면 서버가 Claude Code를 대신 실행하고(Claude Agent SDK), 모델이 바뀌는 대로 3D 뷰가 따라 바뀐다. API 키 없이 이 Mac에 로그인된 Claude 구독을 쓴다. 로그인이 안 되어 있으면 터미널에서 `claude`를 한 번 실행해 로그인한다.
-
-- 웹 채팅의 Claude는 3designer MCP 도구만 쓴다. 셸·파일 접근은 없다(STL 슬라이싱·프린터 전송은 터미널 Claude Code에서). 레포 `CLAUDE.md`만 읽고 사용자 전역 설정은 읽지 않는다.
-- 대화는 서버에 하나다. 다음 메시지는 앞 대화를 이어 가고, "새 대화"로 맥락을 버린다.
 - 3D 뷰 아래 쇼케이스 툴바: ⟳ 회전(턴테이블), 정면·위·옆·아이소 시점, ⇆ 비교(바로 이전 버전을 주황 고스트로 겹침), ▶ 적층(바닥부터 높이를 따라 쌓이는 연출, 슬라이더로 조절). 형상이 바뀌면 모델이 잠깐 노랗게 빛난다. 모두 보여주는 방식만 바꾸고 파일은 건드리지 않는다.
-- "🕘 이력" 탭: 모델이 바뀔 때마다 버전이 `<모델 루트>/.3designer/history/`에 남는다(파일당 200개, git 제외). 채팅으로 바뀐 버전은 그 채팅 문장이 이름이 된다. 항목마다 [비교]·[되돌리기]. 되돌린 것도 새 버전으로 남는다.
-- 헤더의 "🎬 촬영 모드"는 오른쪽 트리/인스펙터와 서버·커널 상태 표시를 숨기고 채팅 글자를 키운다(브라우저에 기억됨).
+- "📦 프로젝트" 탭: 모델 루트의 최상위 폴더마다 카드(설명·부품 수·수정일·썸네일). 카드를 누르면 부품 목록(썸네일, 크기, 부피, 오류·STL 표시, 하위 폴더별 묶음). 검색과 "오류만" 필터는 모든 프로젝트를 가로지른다. 설명은 폴더의 README.md 또는 DESIGN.md 첫 문단. 썸네일·치수는 서버가 백그라운드로 평가해 `<모델 루트>/.3designer/catalog/`에 캐시한다.
+- "🕘 이력" 탭: 모델이 바뀔 때마다 버전이 `<모델 루트>/.3designer/history/`에 남는다(파일당 200개, git 제외). 항목마다 [비교]·[되돌리기]. 되돌린 것도 새 버전으로 남는다.
+- 헤더의 "🎬 촬영 모드"는 오른쪽 트리/인스펙터와 서버·커널 상태 표시를 숨긴다(브라우저에 기억됨).
 
 ## 피처 (현재)
 
@@ -60,7 +57,7 @@ box · cylinder · sphere · extrude(rect/circle/polygon/gear/rack/worm, XY/XZ/Y
 - `src/kernel/` replicad(OpenCascade WASM) 피처 평가, Web Worker, 오류 변환
 - `src/state/` Zustand 스토어, WebSocket 연결
 - `src/ui/` React + Three.js 뷰포트, 피처 트리, 인스펙터
-- `server/` 파일 감시 + WebSocket 서버, 웹 채팅(`chat.ts`, Agent SDK), MCP 서버(`mcp.ts` 진입점, `mcpServer.ts` 도구, `validate.ts` Node 검증, `relay.ts` 스크린샷 중계)
+- `server/` 파일 감시 + WebSocket 서버, MCP 서버(`mcp.ts` 진입점, `mcpServer.ts` 도구, `validate.ts` Node 검증, `relay.ts` 스크린샷 중계)
 - `examples/` 예제 모델. 모델마다 프로젝트 폴더 하나(`<프로젝트>/<파츠>.3d.json` + 내보낸 STL): flange, box-lid, bit-holder, phone-stand, bookmark, pi-plate, pi-cam-bracket, picam-stand, 여러 파츠를 조립하는 `ark/`(언약궤 미니어처, `assemble.mts`로 조립 미리보기)와 `pi-case/`(Raspberry Pi 케이스 본체·뚜껑)
 
 ## 개발

@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "pupilR": 3.3,
+  "pupilT": 1.4
+ },
+ "features": [
+  {
+   "id": "disc",
+   "type": "cylinder",
+   "name": "동공",
+   "radius": "pupilR",
+   "height": "pupilT"
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "DW": 115,
+    "DL": 232,
+    "DH": 70,
+    "t": 1.6,
+    "floor": 1.6,
+    "frontT": 4,
+    "ribH": 55,
+    "ribW": 1.2,
+    "slot": 1.6,
+    "pitch": 20,
+    "ribN": 10,
+    "holeD": 8,
+    "holePitch": 17,
+    "holeX": -30,
+    "dialX": 29,
+    "dialHole": 11.6,
+    "ringR": 23
+  },
+  "features": [
+    {
+      "id": "body",
+      "type": "extrude",
+      "name": "서랍 외형",
+      "profile": {
+        "kind": "rect",
+        "width": "DW",
+        "height": "DL",
+        "cornerRadius": 2
+      },
+      "height": "DH",
+      "twist": 0
+    },
+    {
+      "id": "foot",
+      "type": "chamfer",
+      "name": "바닥 모따기",
+      "distance": 0.8,
+      "edges": "bottom"
+    },
+    {
+      "id": "cavity",
+      "type": "box",
+      "name": "수납 공간",
+      "transform": {
+        "position": [
+          0,
+          "(frontT-t)/2",
+          "floor"
+        ]
+      },
+      "op": "cut",
+      "size": [
+        "DW-2*t",
+        "DL-frontT-t",
+        "DH"
+      ]
+    },
+    {
+      "id": "ribL1",
+      "type": "box",
+      "name": "칸막이 홈 왼쪽 앞",
+      "transform": {
+        "position": [
+          "-(DW/2-t-0.5)",
+          "-DL/2+frontT+pitch",
+          "floor"
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "ribN",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "size": [
+        1.4,
+        "ribW",
+        "ribH"
+      ]
+    },
+    {
+      "id": "ribL2",
+      "type": "box",
+      "name": "칸막이 홈 왼쪽 뒤",
+      "transform": {
+        "position": [
+          "-(DW/2-t-0.5)",
+          "-DL/2+frontT+pitch+ribW+slot",
+          "floor"
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "ribN",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "size": [
+        1.4,
+        "ribW",
+        "ribH"
+      ]
+    },
+    {
+      "id": "ribR1",
+      "type": "box",
+      "name": "칸막이 홈 오른쪽 앞",
+      "transform": {
+        "position": [
+          "DW/2-t-0.5",
+          "-DL/2+frontT+pitch",
+          "floor"
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "ribN",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "size": [
+        1.4,
+        "ribW",
+        "ribH"
+      ]
+    },
+    {
+      "id": "ribR2",
+      "type": "box",
+      "name": "칸막이 홈 오른쪽 뒤",
+      "transform": {
+        "position": [
+          "DW/2-t-0.5",
+          "-DL/2+frontT+pitch+ribW+slot",
+          "floor"
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "ribN",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "size": [
+        1.4,
+        "ribW",
+        "ribH"
+      ]
+    },
+    {
+      "id": "holes1",
+      "type": "extrude",
+      "name": "참 구멍 아랫줄",
+      "transform": {
+        "position": [
+          "holeX-holePitch",
+          "-DL/2+frontT+1",
+          "DH/2-holePitch"
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 3,
+        "spacing": "holePitch"
+      },
+      "profile": {
+        "kind": "circle",
+        "radius": "holeD/2"
+      },
+      "plane": "XZ",
+      "height": "frontT+2",
+      "twist": 0
+    },
+    {
+      "id": "holes2",
+      "type": "extrude",
+      "name": "참 구멍 가운뎃줄",
+      "transform": {
+        "position": [
+          "holeX-holePitch",
+          "-DL/2+frontT+1",
+          "DH/2"
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 3,
+        "spacing": "holePitch"
+      },
+      "profile": {
+        "kind": "circle",
+        "radius": "holeD/2"
+      },
+      "plane": "XZ",
+      "height": "frontT+2",
+      "twist": 0
+    },
+    {
+      "id": "holes3",
+      "type": "extrude",
+      "name": "참 구멍 윗줄",
+      "transform": {
+        "position": [
+          "holeX-holePitch",
+          "-DL/2+frontT+1",
+          "DH/2+holePitch"
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 3,
+        "spacing": "holePitch"
+      },
+      "profile": {
+        "kind": "circle",
+        "radius": "holeD/2"
+      },
+      "plane": "XZ",
+      "height": "frontT+2",
+      "twist": 0
+    },
+    {
+      "id": "ring",
+      "type": "extrude",
+      "name": "다이얼 자리 홈",
+      "transform": {
+        "position": [
+          "dialX",
+          "-DL/2+1",
+          "DH/2"
+        ]
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "circle",
+        "radius": "ringR"
+      },
+      "plane": "XZ",
+      "height": 2,
+      "twist": 0
+    },
+    {
+      "id": "dialHole",
+      "type": "extrude",
+      "name": "다이얼 구멍",
+      "transform": {
+        "position": [
+          "dialX",
+          "-DL/2+frontT+1",
+          "DH/2"
+        ]
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "circle",
+        "radius": "dialHole/2"
+      },
+      "plane": "XZ",
+      "height": "frontT+2",
+      "twist": 0
+    }
+  ]
+}

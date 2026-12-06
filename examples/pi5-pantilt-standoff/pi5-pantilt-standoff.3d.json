@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "holeSpX": 58,
+    "holeSpY": 49,
+    "soH": 25,
+    "soAF": 6,
+    "screwD": 2.2,
+    "footChamfer": 0.3
+  },
+  "features": [
+    {
+      "id": "soA",
+      "type": "extrude",
+      "name": "스탠드오프 앞줄 (육각)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "profile": {
+        "kind": "polygon",
+        "sides": 6,
+        "radius": "soAF/sqrt(3)"
+      },
+      "height": "soH",
+      "twist": 0
+    },
+    {
+      "id": "soB",
+      "type": "extrude",
+      "name": "스탠드오프 뒷줄 (육각)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "profile": {
+        "kind": "polygon",
+        "sides": 6,
+        "radius": "soAF/sqrt(3)"
+      },
+      "height": "soH",
+      "twist": 0
+    },
+    {
+      "id": "screws",
+      "type": "hole",
+      "name": "M2.5 셀프탭 관통 구멍",
+      "diameter": "screwD",
+      "positions": [
+        [
+          "-holeSpX/2",
+          "-holeSpY/2"
+        ],
+        [
+          "holeSpX/2",
+          "-holeSpY/2"
+        ],
+        [
+          "-holeSpX/2",
+          "holeSpY/2"
+        ],
+        [
+          "holeSpX/2",
+          "holeSpY/2"
+        ]
+      ]
+    },
+    {
+      "id": "foot",
+      "type": "chamfer",
+      "name": "바닥 모따기 (코끼리발 방지)",
+      "distance": "footChamfer",
+      "edges": "bottom"
+    }
+  ]
+}

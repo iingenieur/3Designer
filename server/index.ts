@@ -5,8 +5,8 @@ import { WebSocketServer, WebSocket } from "ws";
 import { ProjectFile } from "./projectFile";
 import { ScreenshotRelay, type Send } from "./relay";
 import { listModels, resolveModel, pickInitialModel } from "./modelDir";
-import { ChatSession } from "./chat";
 import { HistoryStore } from "./history";
+import { Catalog, createProcessAnalyzer } from "./catalog";
 import type { ClientMessage, HistorySource, ServerMessage } from "./protocol";
 
 const PORT = Number(process.env.PORT ?? 5174);
@@ -27,13 +27,7 @@ let file = new ProjectFile(initial);
 let fileWatcher: FSWatcher | null = null;
 const relay = new ScreenshotRelay();
 const history = new HistoryStore(dir);
-/** 채팅 이벤트를 받을 뷰어 연결들 (에이전트 연결은 받지 않는다) */
-const viewers = new Set<Send>();
-const chat = new ChatSession({
-  repoRoot: fileURLToPath(new URL("..", import.meta.url)),
-  port: PORT,
-  emit: (m) => viewers.forEach((send) => send(m)),
-});
+const catalog = new Catalog(dir, createProcessAnalyzer(fileURLToPath(new URL("..", import.meta.url))), () => scheduleCatalog());
 const wss = new WebSocketServer({
   port: PORT,
   // 다른 사이트의 페이지가 로컬 파일 서버에 붙지 못하게 한다. 브라우저가 보내는 Origin만 검사하고, 없으면(비브라우저 클라이언트) 통과.
@@ -86,6 +80,22 @@ function recordVersion(text: string, source: HistorySource, label: string) {
   }
 }
 
+function sendCatalog(to?: Send) {
+  const message: ServerMessage = { kind: "catalog", projects: catalog.projects() };
+  if (to) to(message);
+  else broadcast(message);
+}
+
+/** 연속된 변경·평가 완료를 모아 한 번만 다시 보낸다 */
+let catalogTimer: ReturnType<typeof setTimeout> | null = null;
+function scheduleCatalog() {
+  if (catalogTimer) return;
+  catalogTimer = setTimeout(() => {
+    catalogTimer = null;
+    sendCatalog();
+  }, 300);
+}
+
 function sendFiles(to?: Send) {
   const message: ServerMessage = { kind: "files", dir, files: listModels(dir) };
   if (to) to(message);
@@ -103,9 +113,7 @@ function onDiskChange() {
   if (file.isOwnContent(text)) return; // UI 편집이 되돌아온 것
   console.log("파일 변경 감지 → 브라우저에 전송");
   broadcast({ kind: "file", path: file.path, text });
-  const request = chat.currentRequest;
-  if (request !== null) recordVersion(text, "chat", request);
-  else recordVersion(text, "external", "외부 수정");
+  recordVersion(text, "external", "외부 수정");
 }
 
 /** 감시 대상을 바꾼다. 이전 파일의 감시를 멈추고 새 파일을 감시하며, 모두에게 새 내용을 보낸다. */
@@ -130,6 +138,7 @@ wss.on("connection", (socket) => {
   };
   sendFile(send);
   sendFiles(send);
+  sendCatalog(send);
   sendHistory(send);
   socket.on("message", (raw) => {
     let message: ClientMessage;
@@ -143,7 +152,6 @@ wss.on("connection", (socket) => {
       case "hello":
         if (message.role === "viewer") {
           relay.addViewer(send);
-          viewers.add(send);
           console.log("뷰어 연결");
         } else if (message.role === "agent") {
           console.log("에이전트 연결");
@@ -170,16 +178,6 @@ wss.on("connection", (socket) => {
         sendFile();
         break;
       }
-      case "chat":
-        if (typeof message.text === "string" && message.text.trim()) {
-          console.log(`채팅: ${message.text.trim().slice(0, 60)}`);
-          void chat.send(message.text.trim(), file.path);
-        }
-        break;
-      case "chatReset":
-        chat.reset();
-        console.log("채팅 새 대화");
-        break;
       case "historyGet": {
         const text = history.get(relOf(file.path), Number(message.id));
         if (text !== null) send({ kind: "historyVersion", id: Number(message.id), text });
@@ -215,17 +213,26 @@ wss.on("connection", (socket) => {
   });
   socket.on("close", () => {
     relay.removeClient(send);
-    viewers.delete(send);
   });
 });
 
 openFile(initial);
 
-// 폴더에 모델이 생기거나 사라지면 목록을 다시 보낸다. 내용 변경은 파일 감시가 맡는다.
+// 폴더에 모델이 생기거나 사라지면 목록을 다시 보낸다. 열린 파일의 내용 변경은 파일 감시가 맡고,
+// 탐색기(카탈로그)는 모든 모델·STL·설명 문서의 변경을 따라간다.
+const catalogFile = (p: string) => /\.(3d\.json|stl|md)$/.test(p);
 watch(dir, { ignoreInitial: true, depth: 3, ignored: (p) => /[\\/](\.[^\\/]+|node_modules)([\\/]|$)/.test(p.slice(dir.length)) })
-  .on("add", (p) => p.endsWith(".3d.json") && sendFiles())
-  .on("unlink", (p) => p.endsWith(".3d.json") && sendFiles());
+  .on("add", (p) => {
+    if (p.endsWith(".3d.json")) sendFiles();
+    if (catalogFile(p)) scheduleCatalog();
+  })
+  .on("change", (p) => catalogFile(p) && scheduleCatalog())
+  .on("unlink", (p) => {
+    if (p.endsWith(".3d.json")) sendFiles();
+    if (catalogFile(p)) scheduleCatalog();
+  });
 
 wss.on("listening", () => {
+  catalog.projects(); // 뷰어가 붙기 전에 썸네일·치수 평가를 시작한다
   console.log(`3Designer 서버: ws://localhost:${PORT}  감시 중: ${file.path}  (폴더 모델 ${listModels(dir).length}개)`);
 });

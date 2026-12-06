@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "T": 6,
+  "AX": 30,
+  "hole": 12.5
+ },
+ "features": [
+  {
+   "id": "foot",
+   "type": "box",
+   "name": "발",
+   "size": [
+    80,
+    8,
+    "T"
+   ],
+   "transform": {
+    "position": [
+     0,
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "post",
+   "type": "box",
+   "name": "기둥",
+   "size": [
+    28,
+    "AX",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     0,
+     "AX/2",
+     0
+    ]
+   }
+  },
+  {
+   "id": "hub",
+   "type": "cylinder",
+   "name": "베어링 보스",
+   "radius": 12,
+   "height": "T",
+   "transform": {
+    "position": [
+     0,
+     "AX",
+     0
+    ]
+   }
+  },
+  {
+   "id": "arm_오른쪽",
+   "type": "box",
+   "name": "뱅크 받침 (오른쪽)",
+   "size": [
+    40,
+    6,
+    "T"
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     -45
+    ],
+    "position": [
+     26.163,
+     "AX + 26.1630",
+     0
+    ]
+   }
+  },
+  {
+   "id": "strut_오른쪽",
+   "type": "box",
+   "name": "받침 지지대 (오른쪽)",
+   "size": [
+    10,
+    34,
+    "T"
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     -45
+    ],
+    "position": [
+     12.7279,
+     "AX + 12.7279",
+     0
+    ]
+   }
+  },
+  {
+   "id": "brace_오른쪽",
+   "type": "box",
+   "name": "발 보강 (오른쪽)",
+   "size": [
+    8,
+    44,
+    "T"
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     -25
+    ],
+    "position": [
+     30,
+     22,
+     0
+    ]
+   }
+  },
+  {
+   "id": "arm_왼쪽",
+   "type": "box",
+   "name": "뱅크 받침 (왼쪽)",
+   "size": [
+    40,
+    6,
+    "T"
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     45
+    ],
+    "position": [
+     -26.163,
+     "AX + 26.1630",
+     0
+    ]
+   }
+  },
+  {
+   "id": "strut_왼쪽",
+   "type": "box",
+   "name": "받침 지지대 (왼쪽)",
+   "size": [
+    10,
+    34,
+    "T"
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     45
+    ],
+    "position": [
+     -12.7279,
+     "AX + 12.7279",
+     0
+    ]
+   }
+  },
+  {
+   "id": "brace_왼쪽",
+   "type": "box",
+   "name": "발 보강 (왼쪽)",
+   "size": [
+    8,
+    44,
+    "T"
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     25
+    ],
+    "position": [
+     -30,
+     22,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bearing",
+   "type": "cylinder",
+   "name": "크랭크 축 구멍",
+   "radius": "hole/2",
+   "height": "T",
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     "AX",
+     0
+    ]
+   }
+  },
+  {
+   "id": "trimfoot",
+   "type": "box",
+   "name": "발 아래 정리",
+   "size": [
+    120,
+    20,
+    "T"
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     -10,
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1151 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "headR": 12,
+  "headSpread": 5.5,
+  "headZ": 11.5,
+  "eyeR": 7,
+  "eyeX": 9.5,
+  "eyeY": 16.5,
+  "eyeZ": 15.5,
+  "bodyR": 11,
+  "bodyY": -15,
+  "bodyZ": 9.5,
+  "slotT": 2.8,
+  "slotW": 8.6,
+  "slotTilt": 25,
+  "tailCx": 16,
+  "tailCy": -29,
+  "tailR": 16
+ },
+ "features": [
+  {
+   "id": "head_00",
+   "type": "sphere",
+   "name": "머리 1",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     22,
+     30,
+     44
+    ],
+    "position": [
+     "-2*headSpread",
+     "-1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_01",
+   "type": "sphere",
+   "name": "머리 2",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     39,
+     53,
+     85
+    ],
+    "position": [
+     "-1*headSpread",
+     "-1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_02",
+   "type": "sphere",
+   "name": "머리 3",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     56,
+     76,
+     126
+    ],
+    "position": [
+     "0*headSpread",
+     "-1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_03",
+   "type": "sphere",
+   "name": "머리 4",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     73,
+     29,
+     167
+    ],
+    "position": [
+     "1*headSpread",
+     "-1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_04",
+   "type": "sphere",
+   "name": "머리 5",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     10,
+     52,
+     208
+    ],
+    "position": [
+     "2*headSpread",
+     "-1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_10",
+   "type": "sphere",
+   "name": "머리 6",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     27,
+     75,
+     249
+    ],
+    "position": [
+     "-2*headSpread",
+     "0*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_11",
+   "type": "sphere",
+   "name": "머리 7",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     44,
+     28,
+     290
+    ],
+    "position": [
+     "-1*headSpread",
+     "0*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_12",
+   "type": "sphere",
+   "name": "머리 8",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     61,
+     51,
+     331
+    ],
+    "position": [
+     "0*headSpread",
+     "0*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_13",
+   "type": "sphere",
+   "name": "머리 9",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     78,
+     74,
+     12
+    ],
+    "position": [
+     "1*headSpread",
+     "0*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_14",
+   "type": "sphere",
+   "name": "머리 10",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     15,
+     27,
+     53
+    ],
+    "position": [
+     "2*headSpread",
+     "0*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_20",
+   "type": "sphere",
+   "name": "머리 11",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     32,
+     50,
+     94
+    ],
+    "position": [
+     "-2*headSpread",
+     "1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_21",
+   "type": "sphere",
+   "name": "머리 12",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     49,
+     73,
+     135
+    ],
+    "position": [
+     "-1*headSpread",
+     "1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_22",
+   "type": "sphere",
+   "name": "머리 13",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     66,
+     26,
+     176
+    ],
+    "position": [
+     "0*headSpread",
+     "1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_23",
+   "type": "sphere",
+   "name": "머리 14",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     83,
+     49,
+     217
+    ],
+    "position": [
+     "1*headSpread",
+     "1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "head_24",
+   "type": "sphere",
+   "name": "머리 15",
+   "radius": "headR",
+   "transform": {
+    "rotation": [
+     20,
+     72,
+     258
+    ],
+    "position": [
+     "2*headSpread",
+     "1*headSpread",
+     "headZ"
+    ]
+   }
+  },
+  {
+   "id": "ear_r",
+   "type": "extrude",
+   "name": "귀 지느러미 (오른쪽)",
+   "plane": "XZ",
+   "profile": {
+    "kind": "rect",
+    "width": 9,
+    "height": 24,
+    "cornerRadius": 4
+   },
+   "height": 3,
+   "transform": {
+    "rotation": [
+     20,
+     25,
+     0
+    ],
+    "position": [
+     10,
+     -6,
+     23
+    ]
+   }
+  },
+  {
+   "id": "nub_r",
+   "type": "extrude",
+   "name": "작은 지느러미 (오른쪽)",
+   "plane": "XZ",
+   "profile": {
+    "kind": "rect",
+    "width": 4,
+    "height": 10,
+    "cornerRadius": 1.8
+   },
+   "height": 2.5,
+   "transform": {
+    "rotation": [
+     10,
+     70,
+     0
+    ],
+    "position": [
+     18.5,
+     -2,
+     13
+    ]
+   }
+  },
+  {
+   "id": "ear_l",
+   "type": "extrude",
+   "name": "귀 지느러미 (왼쪽)",
+   "plane": "XZ",
+   "profile": {
+    "kind": "rect",
+    "width": 9,
+    "height": 24,
+    "cornerRadius": 4
+   },
+   "height": 3,
+   "transform": {
+    "rotation": [
+     20,
+     -25,
+     0
+    ],
+    "position": [
+     -10,
+     -6,
+     23
+    ]
+   }
+  },
+  {
+   "id": "nub_l",
+   "type": "extrude",
+   "name": "작은 지느러미 (왼쪽)",
+   "plane": "XZ",
+   "profile": {
+    "kind": "rect",
+    "width": 4,
+    "height": 10,
+    "cornerRadius": 1.8
+   },
+   "height": 2.5,
+   "transform": {
+    "rotation": [
+     10,
+     -70,
+     0
+    ],
+    "position": [
+     -18.5,
+     -2,
+     13
+    ]
+   }
+  },
+  {
+   "id": "eye_r",
+   "type": "sphere",
+   "name": "눈 자리 (오른쪽)",
+   "radius": "eyeR",
+   "transform": {
+    "rotation": [
+     37,
+     25,
+     299
+    ],
+    "position": [
+     "1*eyeX",
+     "eyeY",
+     "eyeZ"
+    ]
+   },
+   "op": "cut"
+  },
+  {
+   "id": "nostril_r",
+   "type": "sphere",
+   "name": "코 (오른쪽)",
+   "radius": 1.2,
+   "transform": {
+    "rotation": [
+     54,
+     48,
+     340
+    ],
+    "position": [
+     2.5,
+     17.1,
+     13
+    ]
+   },
+   "op": "cut"
+  },
+  {
+   "id": "eye_l",
+   "type": "sphere",
+   "name": "눈 자리 (왼쪽)",
+   "radius": "eyeR",
+   "transform": {
+    "rotation": [
+     71,
+     71,
+     21
+    ],
+    "position": [
+     "-1*eyeX",
+     "eyeY",
+     "eyeZ"
+    ]
+   },
+   "op": "cut"
+  },
+  {
+   "id": "nostril_l",
+   "type": "sphere",
+   "name": "코 (왼쪽)",
+   "radius": 1.2,
+   "transform": {
+    "rotation": [
+     8,
+     24,
+     62
+    ],
+    "position": [
+     -2.5,
+     17.1,
+     13
+    ]
+   },
+   "op": "cut"
+  },
+  {
+   "id": "mouth",
+   "type": "box",
+   "name": "입 선",
+   "size": [
+    20,
+    4,
+    1.2
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     16.5,
+     8
+    ]
+   }
+  },
+  {
+   "id": "chest",
+   "type": "sphere",
+   "name": "가슴",
+   "radius": 10,
+   "transform": {
+    "rotation": [
+     25,
+     47,
+     103
+    ],
+    "position": [
+     0,
+     -7,
+     9.5
+    ]
+   }
+  },
+  {
+   "id": "body",
+   "type": "sphere",
+   "name": "몸통",
+   "radius": "bodyR",
+   "transform": {
+    "rotation": [
+     42,
+     70,
+     144
+    ],
+    "position": [
+     0,
+     "bodyY",
+     "bodyZ"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_r",
+   "type": "sphere",
+   "name": "어깨 (오른쪽)",
+   "radius": 6,
+   "transform": {
+    "rotation": [
+     59,
+     23,
+     185
+    ],
+    "position": [
+     8,
+     -9,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "shoulder_l",
+   "type": "sphere",
+   "name": "어깨 (왼쪽)",
+   "radius": 6,
+   "transform": {
+    "rotation": [
+     76,
+     46,
+     226
+    ],
+    "position": [
+     -8,
+     -9,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "spike1",
+   "type": "extrude",
+   "name": "등 지느러미 1",
+   "plane": "YZ",
+   "profile": {
+    "kind": "polygon",
+    "sides": 3,
+    "radius": 3
+   },
+   "height": 1.6,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     0
+    ],
+    "position": [
+     -0.8,
+     -10,
+     20
+    ]
+   }
+  },
+  {
+   "id": "spike2",
+   "type": "extrude",
+   "name": "등 지느러미 2",
+   "plane": "YZ",
+   "profile": {
+    "kind": "polygon",
+    "sides": 3,
+    "radius": 3
+   },
+   "height": 1.6,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     0
+    ],
+    "position": [
+     -0.8,
+     -15,
+     20.5
+    ]
+   }
+  },
+  {
+   "id": "spike3",
+   "type": "extrude",
+   "name": "등 지느러미 3",
+   "plane": "YZ",
+   "profile": {
+    "kind": "polygon",
+    "sides": 3,
+    "radius": 3
+   },
+   "height": 1.6,
+   "transform": {
+    "rotation": [
+     90,
+     0,
+     0
+    ],
+    "position": [
+     -0.8,
+     -20,
+     19.5
+    ]
+   }
+  },
+  {
+   "id": "fleg_r",
+   "type": "cylinder",
+   "name": "앞다리 (오른쪽)",
+   "radius": 3.5,
+   "height": 17,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     8.5,
+     -2,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "fpaw_r",
+   "type": "sphere",
+   "name": "앞발 (오른쪽)",
+   "radius": 4.2,
+   "transform": {
+    "rotation": [
+     13,
+     69,
+     267
+    ],
+    "position": [
+     9,
+     16,
+     3.8
+    ]
+   }
+  },
+  {
+   "id": "claw_r0",
+   "type": "cylinder",
+   "name": "발톱 (오른쪽 1)",
+   "radius": 1.0,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     6.6,
+     17,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "claw_r1",
+   "type": "cylinder",
+   "name": "발톱 (오른쪽 2)",
+   "radius": 1.0,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     9,
+     17,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "claw_r2",
+   "type": "cylinder",
+   "name": "발톱 (오른쪽 3)",
+   "radius": 1.0,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     11.4,
+     17,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "haunch_r",
+   "type": "sphere",
+   "name": "뒷다리 허벅지 (오른쪽)",
+   "radius": 7,
+   "transform": {
+    "rotation": [
+     30,
+     22,
+     308
+    ],
+    "position": [
+     10.5,
+     -21,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "hpaw_r",
+   "type": "sphere",
+   "name": "뒷발 (오른쪽)",
+   "radius": 3.5,
+   "transform": {
+    "rotation": [
+     47,
+     45,
+     349
+    ],
+    "position": [
+     14,
+     -15,
+     3
+    ]
+   }
+  },
+  {
+   "id": "fleg_l",
+   "type": "cylinder",
+   "name": "앞다리 (왼쪽)",
+   "radius": 3.5,
+   "height": 17,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     -8.5,
+     -2,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "fpaw_l",
+   "type": "sphere",
+   "name": "앞발 (왼쪽)",
+   "radius": 4.2,
+   "transform": {
+    "rotation": [
+     64,
+     68,
+     30
+    ],
+    "position": [
+     -9,
+     16,
+     3.8
+    ]
+   }
+  },
+  {
+   "id": "claw_l0",
+   "type": "cylinder",
+   "name": "발톱 (왼쪽 1)",
+   "radius": 1.0,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     -11.4,
+     17,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "claw_l1",
+   "type": "cylinder",
+   "name": "발톱 (왼쪽 2)",
+   "radius": 1.0,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     -9,
+     17,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "claw_l2",
+   "type": "cylinder",
+   "name": "발톱 (왼쪽 3)",
+   "radius": 1.0,
+   "height": 3.5,
+   "transform": {
+    "rotation": [
+     -90,
+     0,
+     0
+    ],
+    "position": [
+     -6.6,
+     17,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "haunch_l",
+   "type": "sphere",
+   "name": "뒷다리 허벅지 (왼쪽)",
+   "radius": 7,
+   "transform": {
+    "rotation": [
+     81,
+     21,
+     71
+    ],
+    "position": [
+     -10.5,
+     -21,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "hpaw_l",
+   "type": "sphere",
+   "name": "뒷발 (왼쪽)",
+   "radius": 3.5,
+   "transform": {
+    "rotation": [
+     18,
+     44,
+     112
+    ],
+    "position": [
+     -14,
+     -15,
+     3
+    ]
+   }
+  },
+  {
+   "id": "tail01",
+   "type": "sphere",
+   "name": "꼬리 1",
+   "radius": 5.0,
+   "transform": {
+    "rotation": [
+     35,
+     67,
+     153
+    ],
+    "position": [
+     "tailCx + tailR*cos(180)",
+     "tailCy + tailR*sin(180)",
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "tail02",
+   "type": "sphere",
+   "name": "꼬리 2",
+   "radius": 4.66,
+   "transform": {
+    "rotation": [
+     52,
+     20,
+     194
+    ],
+    "position": [
+     "tailCx + tailR*cos(190)",
+     "tailCy + tailR*sin(190)",
+     4.16
+    ]
+   }
+  },
+  {
+   "id": "tail03",
+   "type": "sphere",
+   "name": "꼬리 3",
+   "radius": 4.31,
+   "transform": {
+    "rotation": [
+     69,
+     43,
+     235
+    ],
+    "position": [
+     "tailCx + tailR*cos(200)",
+     "tailCy + tailR*sin(200)",
+     3.81
+    ]
+   }
+  },
+  {
+   "id": "tail04",
+   "type": "sphere",
+   "name": "꼬리 4",
+   "radius": 3.97,
+   "transform": {
+    "rotation": [
+     6,
+     66,
+     276
+    ],
+    "position": [
+     "tailCx + tailR*cos(210)",
+     "tailCy + tailR*sin(210)",
+     3.47
+    ]
+   }
+  },
+  {
+   "id": "tail05",
+   "type": "sphere",
+   "name": "꼬리 5",
+   "radius": 3.63,
+   "transform": {
+    "rotation": [
+     23,
+     19,
+     317
+    ],
+    "position": [
+     "tailCx + tailR*cos(220)",
+     "tailCy + tailR*sin(220)",
+     3.13
+    ]
+   }
+  },
+  {
+   "id": "tail06",
+   "type": "sphere",
+   "name": "꼬리 6",
+   "radius": 3.29,
+   "transform": {
+    "rotation": [
+     40,
+     42,
+     358
+    ],
+    "position": [
+     "tailCx + tailR*cos(230)",
+     "tailCy + tailR*sin(230)",
+     2.79
+    ]
+   }
+  },
+  {
+   "id": "tail07",
+   "type": "sphere",
+   "name": "꼬리 7",
+   "radius": 2.94,
+   "transform": {
+    "rotation": [
+     57,
+     65,
+     39
+    ],
+    "position": [
+     "tailCx + tailR*cos(240)",
+     "tailCy + tailR*sin(240)",
+     2.44
+    ]
+   }
+  },
+  {
+   "id": "tail08",
+   "type": "sphere",
+   "name": "꼬리 8",
+   "radius": 2.6,
+   "transform": {
+    "rotation": [
+     74,
+     18,
+     80
+    ],
+    "position": [
+     "tailCx + tailR*cos(250)",
+     "tailCy + tailR*sin(250)",
+     2.1
+    ]
+   }
+  },
+  {
+   "id": "fin_r",
+   "type": "extrude",
+   "name": "꼬리 지느러미 (오른쪽)",
+   "plane": "XY",
+   "offset": -0.5,
+   "height": 2.5,
+   "profile": {
+    "kind": "polygon",
+    "sides": 3,
+    "radius": 5.5
+   },
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     295
+    ],
+    "position": [
+     "tailCx + tailR*cos(250) + 5*cos(340) + (1*2)*cos(250)",
+     "tailCy + tailR*sin(250) + 5*sin(340) + (1*2)*sin(250)",
+     0
+    ]
+   }
+  },
+  {
+   "id": "fin_l",
+   "type": "extrude",
+   "name": "꼬리 지느러미 (왼쪽, 의족 — 따로 출력)",
+   "plane": "XY",
+   "offset": -0.5,
+   "height": 2.5,
+   "profile": {
+    "kind": "polygon",
+    "sides": 3,
+    "radius": 5.5
+   },
+   "suppressed": true,
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     385
+    ],
+    "position": [
+     "tailCx + tailR*cos(250) + 5*cos(340) + (-1*2)*cos(250)",
+     "tailCy + tailR*sin(250) + 5*sin(340) + (-1*2)*sin(250)",
+     0
+    ]
+   }
+  },
+  {
+   "id": "slot_r",
+   "type": "box",
+   "name": "날개 슬롯 (오른쪽)",
+   "size": [
+    12,
+    "slotW",
+    "slotT"
+   ],
+   "op": "cut",
+   "transform": {
+    "rotation": [
+     0,
+     "-1*slotTilt",
+     0
+    ],
+    "position": [
+     4,
+     -9,
+     14
+    ]
+   }
+  },
+  {
+   "id": "slot_l",
+   "type": "box",
+   "name": "날개 슬롯 (왼쪽)",
+   "size": [
+    12,
+    "slotW",
+    "slotT"
+   ],
+   "op": "cut",
+   "transform": {
+    "rotation": [
+     0,
+     "1*slotTilt",
+     0
+    ],
+    "position": [
+     -16,
+     -9,
+     "14 + 12*sin(slotTilt)"
+    ]
+   }
+  },
+  {
+   "id": "ground",
+   "type": "box",
+   "name": "바닥 평면 자르기",
+   "size": [
+    200,
+    200,
+    10
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     0,
+     -10
+    ]
+   }
+  }
+ ]
+}

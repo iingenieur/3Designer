@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "D": 29,
+  "H": 20,
+  "crown": 6,
+  "slotW": 7,
+  "pinZ": 13,
+  "pinHole": 4.1
+ },
+ "features": [
+  {
+   "id": "body",
+   "type": "cylinder",
+   "name": "피스톤",
+   "radius": "D/2",
+   "height": "H"
+  },
+  {
+   "id": "slot",
+   "type": "box",
+   "name": "커넥팅로드 홈",
+   "size": [
+    "slotW",
+    "D + 2",
+    "H - crown"
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     0,
+     "crown"
+    ]
+   }
+  },
+  {
+   "id": "pinhole",
+   "type": "cylinder",
+   "name": "피스톤 핀 구멍",
+   "radius": "pinHole/2",
+   "height": "D + 2",
+   "op": "cut",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "-(D+2)/2",
+     0,
+     "pinZ"
+    ]
+   }
+  }
+ ]
+}

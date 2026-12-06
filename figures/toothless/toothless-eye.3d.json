@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "eyeR": 6.5,
+  "pupilR": 3.5,
+  "pupilDepth": 1.2
+ },
+ "features": [
+  {
+   "id": "dome",
+   "type": "sphere",
+   "name": "눈알 (돔)",
+   "radius": "eyeR",
+   "transform": {
+    "rotation": [
+     37,
+     11,
+     53
+    ],
+    "position": [
+     0,
+     0,
+     "eyeR/2"
+    ]
+   }
+  },
+  {
+   "id": "ground",
+   "type": "box",
+   "name": "바닥 평면 자르기",
+   "size": [
+    40,
+    40,
+    10
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     0,
+     -10
+    ]
+   }
+  },
+  {
+   "id": "pupil_recess",
+   "type": "cylinder",
+   "name": "동공 자리",
+   "radius": "pupilR",
+   "height": 6,
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     0,
+     "eyeR*1.5 - pupilDepth"
+    ]
+   }
+  }
+ ]
+}

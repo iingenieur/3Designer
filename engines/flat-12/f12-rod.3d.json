@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "L": 32,
+  "T": 5,
+  "bigR": 8.5,
+  "bigHole": 10.5,
+  "smallR": 4.5,
+  "smallHole": 3.9,
+  "shank": 6,
+  "earW": 20,
+  "earT": 3,
+  "screwY": 8.6,
+  "tapD": 1.8,
+  "clearD": 2.3
+ },
+ "features": [
+  {
+   "id": "big",
+   "type": "cylinder",
+   "name": "큰 끝",
+   "radius": "bigR",
+   "height": "T"
+  },
+  {
+   "id": "ear",
+   "type": "box",
+   "name": "캡 맞댐 귀",
+   "size": [
+    "earT",
+    "earW",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     "earT/2",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "shank",
+   "type": "box",
+   "name": "몸통",
+   "size": [
+    "L",
+    "shank",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     "L/2",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "small",
+   "type": "cylinder",
+   "name": "작은 끝",
+   "radius": "smallR",
+   "height": "T",
+   "transform": {
+    "position": [
+     "L",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "capside",
+   "type": "box",
+   "name": "캡 쪽 잘라내기",
+   "size": [
+    20,
+    30,
+    "T"
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     -10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bigbore",
+   "type": "cylinder",
+   "name": "크랭크 핀 구멍",
+   "radius": "bigHole/2",
+   "height": "T",
+   "op": "cut"
+  },
+  {
+   "id": "smallbore",
+   "type": "cylinder",
+   "name": "피스톤 핀 구멍",
+   "radius": "smallHole/2",
+   "height": "T",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "L",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "tap",
+   "type": "cylinder",
+   "name": "M2 나사 구멍 (탭)",
+   "radius": "tapD/2",
+   "height": 5,
+   "op": "cut",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     0,
+     "-screwY",
+     "T/2"
+    ]
+   },
+   "pattern": {
+    "pattern": "linear",
+    "count": 2,
+    "spacing": "2*screwY",
+    "direction": "Y"
+   }
+  }
+ ]
+}

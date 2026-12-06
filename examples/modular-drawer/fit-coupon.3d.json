@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "L": 70,
+    "frontT": 4,
+    "Hc": 36,
+    "holeD": 8,
+    "dialHole": 11.6,
+    "holeZ": 21
+  },
+  "features": [
+    {
+      "id": "base",
+      "type": "box",
+      "name": "받침",
+      "size": [
+        "L",
+        22,
+        2
+      ]
+    },
+    {
+      "id": "panel",
+      "type": "box",
+      "name": "앞판 조각",
+      "size": [
+        "L",
+        "frontT",
+        "Hc"
+      ]
+    },
+    {
+      "id": "dialHole",
+      "type": "extrude",
+      "name": "다이얼 구멍",
+      "transform": {
+        "position": [
+          18,
+          "frontT/2+1",
+          "holeZ"
+        ]
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "circle",
+        "radius": "dialHole/2"
+      },
+      "plane": "XZ",
+      "height": "frontT+2",
+      "twist": 0
+    },
+    {
+      "id": "holes",
+      "type": "extrude",
+      "name": "참 구멍",
+      "transform": {
+        "position": [
+          -25,
+          "frontT/2+1",
+          "holeZ"
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": 17
+      },
+      "profile": {
+        "kind": "circle",
+        "radius": "holeD/2"
+      },
+      "plane": "XZ",
+      "height": "frontT+2",
+      "twist": 0
+    }
+  ]
+}

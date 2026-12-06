@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "holeSpX": 58,
+    "holeSpY": 49,
+    "plateT": 3,
+    "bossH": 5,
+    "pcbT": 1.6,
+    "riseH": 25,
+    "frameT": 3,
+    "ringW": 8,
+    "baseT": 4
+  },
+  "features": [
+    {
+      "id": "footPlate",
+      "type": "extrude",
+      "name": "[발판] 바닥판",
+      "profile": {
+        "kind": "rect",
+        "width": 70,
+        "height": 61,
+        "cornerRadius": 2
+      },
+      "height": "plateT",
+      "twist": 0
+    },
+    {
+      "id": "footPadA",
+      "type": "cylinder",
+      "name": "[발판] 발 앞줄",
+      "transform": {
+        "position": [
+          -40,
+          -34,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": 80
+      },
+      "radius": 10,
+      "height": "plateT"
+    },
+    {
+      "id": "footPadB",
+      "type": "cylinder",
+      "name": "[발판] 발 뒷줄",
+      "transform": {
+        "position": [
+          -40,
+          34,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": 80
+      },
+      "radius": 10,
+      "height": "plateT"
+    },
+    {
+      "id": "footBossA",
+      "type": "cylinder",
+      "name": "[발판] 보스 앞줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": 3,
+      "height": "plateT + bossH"
+    },
+    {
+      "id": "footBossB",
+      "type": "cylinder",
+      "name": "[발판] 보스 뒷줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": 3,
+      "height": "plateT + bossH"
+    },
+    {
+      "id": "piPcb",
+      "type": "box",
+      "name": "[라즈베리파이 5] 기판 (더미)",
+      "transform": {
+        "position": [
+          10,
+          0,
+          "plateT + bossH"
+        ]
+      },
+      "size": [
+        85,
+        56,
+        "pcbT"
+      ]
+    },
+    {
+      "id": "piPorts",
+      "type": "box",
+      "name": "[라즈베리파이 5] USB·이더넷 (더미)",
+      "transform": {
+        "position": [
+          43.5,
+          0,
+          "plateT + bossH + pcbT"
+        ]
+      },
+      "size": [
+        22,
+        53,
+        16
+      ]
+    },
+    {
+      "id": "piGpio",
+      "type": "box",
+      "name": "[라즈베리파이 5] GPIO 헤더 (더미)",
+      "transform": {
+        "position": [
+          0,
+          24.5,
+          "plateT + bossH + pcbT"
+        ]
+      },
+      "size": [
+        51,
+        5,
+        8.5
+      ]
+    },
+    {
+      "id": "piCooler",
+      "type": "box",
+      "name": "[라즈베리파이 5] 액티브 쿨러 (더미)",
+      "transform": {
+        "position": [
+          0,
+          0,
+          "plateT + bossH + pcbT"
+        ]
+      },
+      "size": [
+        56,
+        30,
+        10
+      ]
+    },
+    {
+      "id": "riserLegA",
+      "type": "cylinder",
+      "name": "[지지대] 기둥 앞줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          "plateT + bossH + pcbT"
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": 3,
+      "height": "riseH - frameT"
+    },
+    {
+      "id": "riserLegB",
+      "type": "cylinder",
+      "name": "[지지대] 기둥 뒷줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          "plateT + bossH + pcbT"
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": 3,
+      "height": "riseH - frameT"
+    },
+    {
+      "id": "riserFrame",
+      "type": "extrude",
+      "name": "[지지대] 상판 링",
+      "profile": {
+        "kind": "rect",
+        "width": 65,
+        "height": 56,
+        "cornerRadius": 4
+      },
+      "offset": "plateT + bossH + pcbT + riseH - frameT",
+      "height": "frameT",
+      "twist": 0
+    },
+    {
+      "id": "riserWindow",
+      "type": "extrude",
+      "name": "[지지대] 케이블 통로 (cut)",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "65 - 2*ringW",
+        "height": "56 - 2*ringW",
+        "cornerRadius": 2
+      },
+      "offset": "plateT + bossH + pcbT + riseH - frameT - 0.01",
+      "height": "frameT + 0.02",
+      "twist": 0
+    },
+    {
+      "id": "servoBase",
+      "type": "extrude",
+      "name": "[서보캠 받침] 기존 받침대 (참고)",
+      "profile": {
+        "kind": "rect",
+        "width": 65,
+        "height": 56,
+        "cornerRadius": 4
+      },
+      "offset": "plateT + bossH + pcbT + riseH",
+      "height": "baseT",
+      "twist": 0
+    }
+  ]
+}

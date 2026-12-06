@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "L": 32,
+  "T": 5,
+  "bigR": 8.5,
+  "bigHole": 10.5,
+  "smallR": 4.5,
+  "smallHole": 3.9,
+  "shank": 6,
+  "earW": 20,
+  "earT": 3,
+  "screwY": 8.6,
+  "tapD": 1.8,
+  "clearD": 2.3
+ },
+ "features": [
+  {
+   "id": "big",
+   "type": "cylinder",
+   "name": "큰 끝 캡",
+   "radius": "bigR",
+   "height": "T"
+  },
+  {
+   "id": "ear",
+   "type": "box",
+   "name": "캡 맞댐 귀",
+   "size": [
+    "earT",
+    "earW",
+    "T"
+   ],
+   "transform": {
+    "position": [
+     "-earT/2",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "rodside",
+   "type": "box",
+   "name": "몸통 쪽 잘라내기",
+   "size": [
+    20,
+    30,
+    "T"
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bigbore",
+   "type": "cylinder",
+   "name": "크랭크 핀 구멍",
+   "radius": "bigHole/2",
+   "height": "T",
+   "op": "cut"
+  },
+  {
+   "id": "clear",
+   "type": "cylinder",
+   "name": "M2 나사 구멍",
+   "radius": "clearD/2",
+   "height": "earT + 0.2",
+   "op": "cut",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "-earT - 0.1",
+     "-screwY",
+     "T/2"
+    ]
+   },
+   "pattern": {
+    "pattern": "linear",
+    "count": 2,
+    "spacing": "2*screwY",
+    "direction": "Y"
+   }
+  }
+ ]
+}

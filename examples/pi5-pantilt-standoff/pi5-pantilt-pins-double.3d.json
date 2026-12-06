@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "count": 4,
+    "pitch": 9,
+    "flat": 0.2,
+    "lead": 0.6,
+    "longD": 2.4,
+    "longL": 21.1,
+    "collarD": 6,
+    "collarT": 2,
+    "shortD": 3,
+    "shortL": 8.3
+  },
+  "features": [
+    {
+      "id": "longTip",
+      "type": "cylinder",
+      "name": "긴 쪽 끝 (삽입 안내)",
+      "transform": {
+        "position": [
+          0,
+          "-(count-1)*pitch/2",
+          "longD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "longD/2 - 0.25",
+      "height": "lead"
+    },
+    {
+      "id": "longShank",
+      "type": "cylinder",
+      "name": "긴 쪽 핀 (지지대 구멍)",
+      "transform": {
+        "position": [
+          "lead",
+          "-(count-1)*pitch/2",
+          "longD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "longD/2",
+      "height": "longL - lead"
+    },
+    {
+      "id": "collar",
+      "type": "cylinder",
+      "name": "가운데 턱",
+      "transform": {
+        "position": [
+          "longL",
+          "-(count-1)*pitch/2",
+          "longD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "collarD/2",
+      "height": "collarT"
+    },
+    {
+      "id": "shortShank",
+      "type": "cylinder",
+      "name": "짧은 쪽 핀 (받침대 구멍)",
+      "transform": {
+        "position": [
+          "longL + collarT",
+          "-(count-1)*pitch/2",
+          "longD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "shortD/2",
+      "height": "shortL - lead"
+    },
+    {
+      "id": "shortTip",
+      "type": "cylinder",
+      "name": "짧은 쪽 끝 (삽입 안내)",
+      "transform": {
+        "position": [
+          "longL + collarT + shortL - lead",
+          "-(count-1)*pitch/2",
+          "longD/2 - flat"
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": "count",
+        "spacing": "pitch",
+        "direction": "Y"
+      },
+      "radius": "shortD/2 - 0.25",
+      "height": "lead"
+    },
+    {
+      "id": "bedFlat",
+      "type": "box",
+      "name": "바닥 평면 깎기 (cut)",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -10
+        ]
+      },
+      "op": "cut",
+      "size": [
+        100,
+        120,
+        10
+      ]
+    }
+  ]
+}

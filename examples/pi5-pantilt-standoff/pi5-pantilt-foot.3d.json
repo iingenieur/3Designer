@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "holeSpX": 58,
+    "holeSpY": 49,
+    "plateW": 70,
+    "plateD": 61,
+    "plateT": 3,
+    "cornerR": 2,
+    "padR": 10,
+    "padX": 40,
+    "padY": 34,
+    "bossD": 6,
+    "bossH": 5,
+    "screwD": 2.9,
+    "headD": 5,
+    "headH": 2,
+    "mountD": 3.4,
+    "footChamfer": 0.4
+  },
+  "features": [
+    {
+      "id": "plate",
+      "type": "extrude",
+      "name": "바닥판",
+      "profile": {
+        "kind": "rect",
+        "width": "plateW",
+        "height": "plateD",
+        "cornerRadius": "cornerR"
+      },
+      "height": "plateT",
+      "twist": 0
+    },
+    {
+      "id": "padA",
+      "type": "cylinder",
+      "name": "발 앞줄",
+      "transform": {
+        "position": [
+          "-padX",
+          "-padY",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "2*padX"
+      },
+      "radius": "padR",
+      "height": "plateT"
+    },
+    {
+      "id": "padB",
+      "type": "cylinder",
+      "name": "발 뒷줄",
+      "transform": {
+        "position": [
+          "-padX",
+          "padY",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "2*padX"
+      },
+      "radius": "padR",
+      "height": "plateT"
+    },
+    {
+      "id": "foot",
+      "type": "chamfer",
+      "name": "바닥 모따기",
+      "distance": "footChamfer",
+      "edges": "bottom"
+    },
+    {
+      "id": "bossA",
+      "type": "cylinder",
+      "name": "Pi 받침 보스 앞줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "bossD/2",
+      "height": "plateT + bossH"
+    },
+    {
+      "id": "bossB",
+      "type": "cylinder",
+      "name": "Pi 받침 보스 뒷줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "bossD/2",
+      "height": "plateT + bossH"
+    },
+    {
+      "id": "screws",
+      "type": "hole",
+      "name": "M2.5 관통 구멍",
+      "diameter": "screwD",
+      "positions": [
+        [
+          "-holeSpX/2",
+          "-holeSpY/2"
+        ],
+        [
+          "holeSpX/2",
+          "-holeSpY/2"
+        ],
+        [
+          "-holeSpX/2",
+          "holeSpY/2"
+        ],
+        [
+          "holeSpX/2",
+          "holeSpY/2"
+        ]
+      ]
+    },
+    {
+      "id": "cbA",
+      "type": "cylinder",
+      "name": "나사 머리 카운터보어 앞줄 (cut)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          -1
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "headD/2",
+      "height": "headH + 1"
+    },
+    {
+      "id": "cbB",
+      "type": "cylinder",
+      "name": "나사 머리 카운터보어 뒷줄 (cut)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          -1
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "headD/2",
+      "height": "headH + 1"
+    },
+    {
+      "id": "mount",
+      "type": "hole",
+      "name": "책상 고정 구멍 (M3)",
+      "diameter": "mountD",
+      "positions": [
+        [
+          "-padX",
+          "-padY"
+        ],
+        [
+          "padX",
+          "-padY"
+        ],
+        [
+          "-padX",
+          "padY"
+        ],
+        [
+          "padX",
+          "padY"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "T": 2.5
+ },
+ "features": [
+  {
+   "id": "membrane",
+   "type": "extrude",
+   "name": "날개막",
+   "plane": "XY",
+   "height": "T",
+   "profile": {
+    "kind": "rect",
+    "width": 56,
+    "height": 26,
+    "cornerRadius": 4
+   },
+   "transform": {
+    "position": [
+     -28,
+     -4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "tab",
+   "type": "box",
+   "name": "어깨 슬롯 탭",
+   "size": [
+    12,
+    8,
+    "T"
+   ],
+   "transform": {
+    "position": [
+     6,
+     2.5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "tipcut",
+   "type": "cylinder",
+   "name": "날개 끝 곡선",
+   "radius": 26,
+   "height": 10,
+   "op": "cut",
+   "transform": {
+    "position": [
+     -66,
+     14,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "scallop1",
+   "type": "cylinder",
+   "name": "뒷전 홈 1",
+   "radius": 7,
+   "height": 10,
+   "op": "cut",
+   "transform": {
+    "position": [
+     -13,
+     -19.5,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "scallop2",
+   "type": "cylinder",
+   "name": "뒷전 홈 2",
+   "radius": 7,
+   "height": 10,
+   "op": "cut",
+   "transform": {
+    "position": [
+     -28,
+     -19.5,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "scallop3",
+   "type": "cylinder",
+   "name": "뒷전 홈 3",
+   "radius": 7,
+   "height": 10,
+   "op": "cut",
+   "transform": {
+    "position": [
+     -43,
+     -19.5,
+     -1
+    ]
+   }
+  },
+  {
+   "id": "rib1",
+   "type": "box",
+   "name": "손가락 뼈 1",
+   "size": [
+    26.953663943887108,
+    1.6,
+    1.2
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     49.513988458001265
+    ],
+    "position": [
+     -11.75,
+     -5.25,
+     "T"
+    ]
+   }
+  },
+  {
+   "id": "rib2",
+   "type": "box",
+   "name": "손가락 뼈 2",
+   "size": [
+    38.4252521136817,
+    1.6,
+    1.2
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     32.24246783912333
+    ],
+    "position": [
+     -19.25,
+     -5.25,
+     "T"
+    ]
+   }
+  },
+  {
+   "id": "rib3",
+   "type": "box",
+   "name": "손가락 뼈 3",
+   "size": [
+    52.55473337388365,
+    1.6,
+    1.2
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     21.194056481542287
+    ],
+    "position": [
+     -27.5,
+     -4.5,
+     "T"
+    ]
+   }
+  },
+  {
+   "id": "rib4",
+   "type": "box",
+   "name": "손가락 뼈 4",
+   "size": [
+    37.013511046643494,
+    1.6,
+    1.2
+   ],
+   "transform": {
+    "rotation": [
+     0,
+     0,
+     -1.5481576989779677
+    ],
+    "position": [
+     -21.5,
+     5.5,
+     "T"
+    ]
+   }
+  }
+ ]
+}

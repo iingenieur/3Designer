@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "headT": 3,
+    "s": 8.5,
+    "pegD": 8.1,
+    "pegL": 5.5,
+    "boreD": 5.2,
+    "slotW": 1.2
+  },
+  "features": [
+    {
+      "id": "sq",
+      "type": "extrude",
+      "name": "하트 아래",
+      "transform": {
+        "position": [
+          0,
+          -1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          45
+        ]
+      },
+      "profile": {
+        "kind": "rect",
+        "width": "s",
+        "height": "s"
+      },
+      "height": "headT",
+      "twist": 0
+    },
+    {
+      "id": "lobeL",
+      "type": "cylinder",
+      "name": "하트 왼쪽",
+      "transform": {
+        "position": [
+          -3.1,
+          2.1,
+          0
+        ]
+      },
+      "radius": "s/2+0.2",
+      "height": "headT"
+    },
+    {
+      "id": "lobeR",
+      "type": "cylinder",
+      "name": "하트 오른쪽",
+      "transform": {
+        "position": [
+          3.1,
+          2.1,
+          0
+        ]
+      },
+      "radius": "s/2+0.2",
+      "height": "headT"
+    },
+    {
+      "id": "peg",
+      "type": "cylinder",
+      "name": "기둥",
+      "radius": "pegD/2",
+      "height": "headT+pegL"
+    },
+    {
+      "id": "bore",
+      "type": "cylinder",
+      "name": "기둥 속",
+      "transform": {
+        "position": [
+          0,
+          0,
+          "headT"
+        ]
+      },
+      "op": "cut",
+      "radius": "boreD/2",
+      "height": "pegL+1"
+    },
+    {
+      "id": "slot",
+      "type": "box",
+      "name": "기둥 갈라짐",
+      "transform": {
+        "position": [
+          0,
+          0,
+          "headT+1"
+        ]
+      },
+      "op": "cut",
+      "size": [
+        "slotW",
+        10,
+        "pegL"
+      ]
+    }
+  ]
+}

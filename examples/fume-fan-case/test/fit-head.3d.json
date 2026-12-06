@@ -1,0 +1,4 @@
+{"version":1,"units":"mm","parameters":{"head":57,"headR":23.5,"fit":0.4,"outer":64.6,"outerR":26.5,"h":8},
+ "features":[
+  {"id":"outer","type":"extrude","name":"헤드 자리 시험 바깥","profile":{"kind":"rect","width":"outer","height":"outer","cornerRadius":"outerR"},"height":"h"},
+  {"id":"pocket","type":"extrude","name":"헤드 자리 57.8 □ R23.9","op":"cut","profile":{"kind":"rect","width":"head+2*fit","height":"head+2*fit","cornerRadius":"headR+fit"},"offset":-1,"height":"h+2"}]}

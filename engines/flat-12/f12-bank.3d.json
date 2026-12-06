@@ -1,0 +1,195 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "ID": 23.6,
+  "wall": 1.4,
+  "H": 23
+ },
+ "features": [
+  {
+   "id": "plate",
+   "type": "box",
+   "name": "뱅크 판",
+   "size": [
+    190,
+    30,
+    2.5
+   ]
+  },
+  {
+   "id": "sleeve1",
+   "type": "cylinder",
+   "name": "실린더 1",
+   "radius": "ID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "-70 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sleeve2",
+   "type": "cylinder",
+   "name": "실린더 2",
+   "radius": "ID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "-42 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sleeve3",
+   "type": "cylinder",
+   "name": "실린더 3",
+   "radius": "ID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "-14 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sleeve4",
+   "type": "cylinder",
+   "name": "실린더 4",
+   "radius": "ID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "14 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sleeve5",
+   "type": "cylinder",
+   "name": "실린더 5",
+   "radius": "ID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "42 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "sleeve6",
+   "type": "cylinder",
+   "name": "실린더 6",
+   "radius": "ID/2 + wall",
+   "height": "H",
+   "transform": {
+    "position": [
+     "70 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore1",
+   "type": "cylinder",
+   "name": "보어 1",
+   "radius": "ID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "-70 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore2",
+   "type": "cylinder",
+   "name": "보어 2",
+   "radius": "ID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "-42 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore3",
+   "type": "cylinder",
+   "name": "보어 3",
+   "radius": "ID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "-14 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore4",
+   "type": "cylinder",
+   "name": "보어 4",
+   "radius": "ID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "14 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore5",
+   "type": "cylinder",
+   "name": "보어 5",
+   "radius": "ID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "42 + 3",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bore6",
+   "type": "cylinder",
+   "name": "보어 6",
+   "radius": "ID/2",
+   "height": "H",
+   "op": "cut",
+   "transform": {
+    "position": [
+     "70 + 3",
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

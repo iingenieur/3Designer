@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "units": "mm",
+  "parameters": {
+    "holeSpX": 58,
+    "holeSpY": 49,
+    "frameW": 65,
+    "frameD": 56,
+    "frameR": 4,
+    "ringW": 8,
+    "frameT": 3,
+    "extH": 13,
+    "legD": 6,
+    "boreD": 2.7,
+    "footChamfer": 0.3
+  },
+  "features": [
+    {
+      "id": "frame",
+      "type": "extrude",
+      "name": "연장 링 (기존 지지대 다리가 올라앉는 면, 출력 시 베드면)",
+      "profile": {
+        "kind": "rect",
+        "width": "frameW",
+        "height": "frameD",
+        "cornerRadius": "frameR"
+      },
+      "height": "frameT",
+      "twist": 0
+    },
+    {
+      "id": "window",
+      "type": "extrude",
+      "name": "케이블 통로 (cut)",
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": "frameW - 2*ringW",
+        "height": "frameD - 2*ringW",
+        "cornerRadius": 2
+      },
+      "offset": -1,
+      "height": "frameT + 2",
+      "twist": 0
+    },
+    {
+      "id": "legA",
+      "type": "cylinder",
+      "name": "기둥 앞줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "legD/2",
+      "height": "extH"
+    },
+    {
+      "id": "legB",
+      "type": "cylinder",
+      "name": "기둥 뒷줄",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          0
+        ]
+      },
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "legD/2",
+      "height": "extH"
+    },
+    {
+      "id": "boreA",
+      "type": "cylinder",
+      "name": "핀 관통 구멍 앞줄 (cut)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "-holeSpY/2",
+          -1
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "boreD/2",
+      "height": "extH + 2"
+    },
+    {
+      "id": "boreB",
+      "type": "cylinder",
+      "name": "핀 관통 구멍 뒷줄 (cut)",
+      "transform": {
+        "position": [
+          "-holeSpX/2",
+          "holeSpY/2",
+          -1
+        ]
+      },
+      "op": "cut",
+      "pattern": {
+        "pattern": "linear",
+        "count": 2,
+        "spacing": "holeSpX"
+      },
+      "radius": "boreD/2",
+      "height": "extH + 2"
+    },
+    {
+      "id": "foot",
+      "type": "chamfer",
+      "name": "바닥 모따기",
+      "distance": "footChamfer",
+      "edges": "bottom"
+    }
+  ]
+}

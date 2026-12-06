@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "D": 44,
+  "T": 6,
+  "bore": 12.2,
+  "boreDepth": 3.5,
+  "horn": 21,
+  "hornDepth": 2.5
+ },
+ "features": [
+  {
+   "id": "disc",
+   "type": "cylinder",
+   "name": "플라이휠",
+   "radius": "D/2",
+   "height": "T"
+  },
+  {
+   "id": "bore",
+   "type": "cylinder",
+   "name": "크랭크 축 구멍",
+   "radius": "bore/2",
+   "height": "boreDepth",
+   "op": "cut"
+  },
+  {
+   "id": "horn",
+   "type": "cylinder",
+   "name": "서보 혼 자리",
+   "radius": "horn/2",
+   "height": "hornDepth",
+   "op": "cut",
+   "transform": {
+    "position": [
+     0,
+     0,
+     "T - hornDepth"
+    ]
+   }
+  },
+  {
+   "id": "holes",
+   "type": "cylinder",
+   "name": "경량 구멍",
+   "radius": 3.5,
+   "height": "T",
+   "op": "cut",
+   "pattern": {
+    "pattern": "circular",
+    "count": 6,
+    "diameter": 32,
+    "startAngle": 0
+   }
+  }
+ ]
+}

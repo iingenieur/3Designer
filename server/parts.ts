@@ -1,8 +1,9 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { query, type Options } from "@anthropic-ai/claude-agent-sdk";
-import type { RunQuery } from "./chat";
+import { query, type Options, type SDKMessage } from "@anthropic-ai/claude-agent-sdk";
+
+export type RunQuery = (args: { prompt: string; options: Options }) => AsyncIterable<SDKMessage>;
 import { validatePart, type Measurements } from "./validate";
 import { exportStl } from "./exportStl";
 import { writeFileAtomic } from "./atomicWrite";

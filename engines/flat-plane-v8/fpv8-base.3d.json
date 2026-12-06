@@ -1,0 +1,190 @@
+{
+ "version": 1,
+ "units": "mm",
+ "parameters": {
+  "ZC": 34,
+  "brX": -112,
+  "bodyL": 40.7,
+  "bodyW": 20,
+  "shaftFromEnd": 10.2,
+  "holeSpan": 49.5,
+  "holeGap": 10,
+  "holeD": 4.2
+ },
+ "features": [
+  {
+   "id": "plate",
+   "type": "box",
+   "name": "받침판",
+   "size": [
+    230,
+    100,
+    4
+   ],
+   "transform": {
+    "position": [
+     -15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bracket",
+   "type": "box",
+   "name": "서보 브래킷",
+   "size": [
+    4,
+    60,
+    80
+   ],
+   "transform": {
+    "position": [
+     "brX",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "gusset",
+   "type": "box",
+   "name": "브래킷 보강",
+   "size": [
+    16,
+    6,
+    30
+   ],
+   "transform": {
+    "position": [
+     "brX + 10",
+     27,
+     0
+    ]
+   }
+  },
+  {
+   "id": "gusset2",
+   "type": "box",
+   "name": "브래킷 보강 2",
+   "size": [
+    16,
+    6,
+    30
+   ],
+   "transform": {
+    "position": [
+     "brX + 10",
+     -27,
+     0
+    ]
+   }
+  },
+  {
+   "id": "cutout",
+   "type": "box",
+   "name": "서보 몸통 구멍",
+   "size": [
+    8,
+    "bodyW + 0.6",
+    "bodyL + 0.6"
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     "brX",
+     0,
+     "ZC - shaftFromEnd - 0.3"
+    ]
+   }
+  },
+  {
+   "id": "screw1",
+   "type": "cylinder",
+   "name": "서보 나사 구멍",
+   "radius": "holeD/2",
+   "height": 10,
+   "op": "cut",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "brX - 5",
+     "-holeGap/2",
+     "ZC - shaftFromEnd + bodyL/2 - holeSpan/2"
+    ]
+   },
+   "pattern": {
+    "pattern": "linear",
+    "count": 2,
+    "spacing": "holeGap",
+    "direction": "Y"
+   }
+  },
+  {
+   "id": "screw2",
+   "type": "cylinder",
+   "name": "서보 나사 구멍 (위)",
+   "radius": "holeD/2",
+   "height": 10,
+   "op": "cut",
+   "transform": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "position": [
+     "brX - 5",
+     "-holeGap/2",
+     "ZC - shaftFromEnd + bodyL/2 + holeSpan/2"
+    ]
+   },
+   "pattern": {
+    "pattern": "linear",
+    "count": 2,
+    "spacing": "holeGap",
+    "direction": "Y"
+   }
+  },
+  {
+   "id": "mark_f",
+   "type": "box",
+   "name": "앞 베어링판 자리",
+   "size": [
+    6.6,
+    82,
+    1
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     -78,
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "id": "mark_r",
+   "type": "box",
+   "name": "뒤 베어링판 자리",
+   "size": [
+    6.6,
+    82,
+    1
+   ],
+   "op": "cut",
+   "transform": {
+    "position": [
+     78,
+     0,
+     3
+    ]
+   }
+  }
+ ]
+}
